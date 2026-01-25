@@ -1,0 +1,245 @@
+<mvc:View 
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:tnt="sap.tnt"
+	xmlns:f="sap.f"
+	xmlns:commons="sap.ui.commons"
+	xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionPOAddOrEdit"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="moSectionPanel">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Physician Order"/>
+				<ToolbarSpacer/>
+				<Button text="Add/Update" type="Accept"/>
+				<Button text="Clear"/>
+				<Button text="Discard" type="Reject"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		
+		<!--Hidden Fields-->
+		
+		<!-- Detail //-->
+		<l:Grid vSpacing="0" hSpacing="0">
+			<l:content>
+				<VBox id="moDetailInputSection" visible="true">
+					
+					<!--Line1: Priority & OU // Order Type, Order Status, Order To //-->
+					<HBox id="Line1">
+						<VBox width="20%">
+							<Label text="Priority" class="boldFont sapUiTinyMarginTop"/>
+								<RadioButtonGroup id="multiplePORadioRiority" selectedIndex="0" columns="3" class="sapUiTinyMarginBeginEnd"
+								enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+									<RadioButton id="ELT" text="Elective"/>
+									<RadioButton id="URG" text="Urgent"/>
+									<RadioButton id="EMR" text="Emergency"/>
+								</RadioButtonGroup>
+						</VBox>
+						<VBox width="10%" class="sapUiTinyMarginEnd">
+							<Label text="Department OU" class="boldFont sapUiTinyMarginTop"/>
+							<Input id="inputPODeptOU" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></Input>
+						</VBox>
+						<VBox width="10%" class="sapUiTinyMarginEnd">
+							<Label text="Nursing OU" class="boldFont sapUiTinyMarginTop"/>
+							<Input id="inputPONursOU" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></Input>
+						</VBox>
+						<VBox width="10%" class="sapUiTinyMarginEnd">
+							<Label text="Order Type" class="boldFont sapUiTinyMarginTop"></Label>
+							<Select id="filterOrderType" items="{/POHelpOrderTypeSet}" visible="true" width="100%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+	        					<core:Item key="{PorderTypId}" text="{PorderTypTxt}" />
+	    					</Select>
+						</VBox>
+						<VBox width="10%" class="sapUiTinyMarginEnd">
+							<Label text="Order Status" class="boldFont sapUiTinyMarginTop"></Label>
+							<Select id="inputPOOrderStatus"
+								width="100%"
+								enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+	            				<core:Item key="PRE" text="Prepared"/>
+	            				<core:Item key="REL" text="Released" />
+	            			</Select>
+						</VBox>
+						<VBox width="10%" class="sapUiTinyMarginEnd">
+							<Label text="Order To" class="boldFont sapUiTinyMarginTop"></Label>
+							<Select id="inputPOOrderTo"
+								width="100%"
+								enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+	            				<core:Item key="NURS" text="Nurse" />
+	            				<core:Item key="ADMN" text="Administration"/>
+	            				<core:Item key="DOCT" text="Physician" />
+	            				<core:Item key="PHYS" text="Physiotherapy" />
+	            				<core:Item key="ZPHA" text="Pharmacist" />
+	            				<core:Item key="OTHE" text="Other"/>
+							</Select>
+						</VBox>
+					</HBox>	
+					
+					<!--Line2: Order Description//-->
+					<VBox>
+						<Label text="Order Description" class="boldFont sapUiTinyMarginTop"></Label>
+						<HBox>
+							<Input id="inputPODesc" maxLength="250" width="72%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+								<layoutData>
+									<FlexItemData growFactor="1"/>
+								</layoutData>
+							</Input>
+						</HBox>
+						<layoutData>
+							<l:GridData span="{=${device>/system/tablet} ? 'L12 M12 S12' : 'L5 M5 S12'}"/>
+						</layoutData>
+					</VBox>
+					
+					<!--Line3: Date & Time // One Day & Cont. //-->
+					<HBox id="Line3">
+						<VBox width="10%">
+							<Label text="Start Date" required="true" class="boldFont sapUiTinyMarginTop"></Label>
+							<DatePicker id="inputPODateFrom" displayFormat="dd/MM/yyyy" width="95%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></DatePicker>
+						</VBox>
+						<VBox width="10%">
+							<Label text="Start Time" required="true" class="boldFont sapUiTinyMarginTop"></Label>
+							<TimePicker id="inputPOTimeFrom" valueFormat="HH:mm:ss" displayFormat="HH:mm" width="95%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></TimePicker>
+						</VBox>
+						<VBox width="10%">
+							<Label text="End Date" required="false" class="boldFont sapUiTinyMarginTop"></Label>
+							<DatePicker id="inputPODateTo" displayFormat="dd/MM/yyyy" width="95%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></DatePicker>
+						</VBox>
+						<VBox width="10%">
+							<Label text="End Time" required="false" class="boldFont sapUiTinyMarginTop"></Label>
+							<TimePicker id="inputPOTimeTo" valueFormat="HH:mm:ss" displayFormat="HH:mm" width="95%" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}"></TimePicker>
+						</VBox>
+						<VBox width="20%" class="sapUiMediumMarginTop sapUiSmallMarginBegin">
+							<HBox>
+								<RadioButton id="inputPOOneDay" text="One Day Order" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}" select=".onRadio1DayChange" ></RadioButton>
+								<RadioButton id="inputPOCon" text="Continuous Order" enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}" class="sapUiLargeMarginBegin" select=".onRadioConChange"></RadioButton>
+							</HBox>
+						</VBox>
+					</HBox>
+					
+					<!--Line4: Comment //-->
+					<VBox>
+						<Label text="Comment" class="boldFont sapUiTinyMarginTop"></Label>
+						<HBox>
+							<Input id="inputPOComment" maxLength="250" width="72%"
+							enabled="{path : 'jsonmodel>/statusModel/POmode', formatter: '.formatter.setVisibleForStatus'}">
+								<layoutData>
+									<FlexItemData growFactor="1"/>
+								</layoutData>
+							</Input>
+						</HBox>
+						<layoutData>
+							<l:GridData span="{=${device>/system/tablet} ? 'L12 M12 S12' : 'L5 M5 S12'}"/>
+						</layoutData>
+					</VBox>
+					
+					<!--Change Log //-->
+					<Panel expandable="true" headerText="Change Log" width="100%" class="panelHeader">
+						<content>
+							<!--Created By, Date, Time //-->
+							<HBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Created By" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<input id="inputPOCreateBy" enabled="false">
+										</input>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Created Date" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<DatePicker id="inputPOCreateDate" displayFormat="dd/MM/yyyy" placeholder="Enter date" enabled="false" change="onDateFromChangeForMultiDialog" class="paddingLeftTiny"
+											value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Created Time" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<TimePicker id="inputPOCreateTime" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" enabled="false" change="onTimeFromChange"/>
+									</HBox>
+								</VBox>
+							</HBox>
+							
+							<!--Off By, Date, Time //-->
+							<HBox class="sapUiTinyMarginTop">
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Off By" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<input id="inputPOOffBy" enabled="false">
+										</input>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Off Date" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<DatePicker id="inputPOOffDate" displayFormat="dd/MM/yyyy" placeholder="Enter date" enabled="false" change="onDateFromChangeForMultiDialog" class="paddingLeftTiny"
+											value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Off Time" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<TimePicker id="inputPOOffTime" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" enabled="false" change="onTimeFromChange"/>
+									</HBox>
+								</VBox>
+							</HBox>
+							
+							<!--Reviewed By, Date, Time //-->
+							<HBox class="sapUiTinyMarginTop">
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Reviewed By" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<input id="inputPORevBy" enabled="false">
+										</input>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Reviewed Date" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<DatePicker id="inputPORevDate" displayFormat="dd/MM/yyyy" placeholder="Enter date" enabled="false" change="onDateFromChangeForMultiDialog" class="paddingLeftTiny"
+											value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiSmallMarginBegin" width="10%">
+									<HBox>
+										<Label text="Reviewed Time" class="boldFont"></Label>
+									</HBox>
+									<HBox>
+										<TimePicker id="inputPORevTime" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" enabled="false" change="onTimeFromChange"/>
+									</HBox>
+								</VBox>
+							</HBox>
+							
+						</content>
+					</Panel>
+					
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+				</VBox>
+			</l:content>
+		</l:Grid>
+	    
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

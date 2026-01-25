@@ -1,0 +1,99 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:table="sap.ui.table"
+  xmlns:core="sap.ui.core">
+  <layout:Grid vSpacing="0" hSpacing="0">
+		<layout:content>
+			<HBox>
+				<Label text="Drug Name" class="sapUiTinyMarginTop"/>
+				<Input type="Text" id="multipleMOSearchInput" placeholder="Search for Medical Order..." startSuggestion="3"  width="100%"
+					maxLength="50" suggest="multiHandleVHItemDesc" suggestionItemSelected="handleMultiVHMedOrderQuickSelect" showSuggestion="true"
+					showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="60%" enabled="true" class="blackFont sapUiTinyMarginBegin">
+					<suggestionColumns>
+						<Column hAlign="Begin" width="70%" demandPopin="true">
+							<Label text="Description"/>
+						</Column>
+						<Column hAlign="Begin" width="30%" demandPopin="true">
+							<Label text="Template Group"/>
+						</Column>
+					</suggestionColumns>
+					<dependents>
+						<ColumnListItem id="multipleMOSuggestList">
+							<cells>
+								<Text text="{DrugDesc}"/>
+								<Text text="{TP_group}"/>
+							</cells>
+						</ColumnListItem>
+					</dependents>
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+				</Input>
+				<RadioButtonGroup id="multipleMORadioIPDOPD" selectedIndex="0" columns="2" class="sapUiTinyMarginBeginEnd">
+					<RadioButton id="IPD" text="IPD"/>
+					<RadioButton id="OPD" text="OPD"/>
+				</RadioButtonGroup>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</HBox>
+			<ScrollContainer width="100%">
+			<table:Table enableColumnReordering="false" width="100%"
+				rows="{jsonmodel>/AddMultipleDialogData/moList}"
+				selectionMode="None"
+				visibleRowCount="10">
+				<table:columns>
+					<table:Column width="78%">
+						<table:multiLabels>
+							<Label text="Material Number" design="Bold"/>
+							<Label text="Drug Name" design="Bold"/>
+							<Label text="Admin Route/Dosage Form" design="Bold"/>
+						</table:multiLabels>
+						<table:template>
+							<VBox>
+								<customData>
+									<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+								</customData>
+								<Text text="{= Number(${jsonmodel>MaterialNo}) }"/>
+								<Text text="{jsonmodel>Motx}" class="boldFont"/>
+								<Text text="{jsonmodel>AprouidText}/{jsonmodel>DoseUnitDesc}"/>
+							</VBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="22%">
+						<table:multiLabels>
+							<Label text="" design="Bold"/>
+							<Label text="Unit Price" design="Bold"/>
+							<Label text="Total Price" design="Bold"/>
+						</table:multiLabels>
+						<table:template>
+							<VBox>
+								<HBox>
+									<core:Icon
+										visible="{= ${jsonmodel>isValidated}}"
+										class="sapUiTinyMargin"
+										src="sap-icon://flag"
+										color="#3A7E3F" >
+									</core:Icon>
+									<Button icon="sap-icon://edit-outside" press="onMOEditItemForMultiDialog" class="sapUiTinyMarginEnd"/>
+									<Button icon="sap-icon://delete" type="Reject" press="onDeleteItemForMultiDialog"/>
+								</HBox>
+								<Text text="{jsonmodel>Price}{jsonmodel>Currency}"/>
+								<Text text="{jsonmodel>TotalPrice}{jsonmodel>Currency}" class="boldFont"/>
+							</VBox>
+						</table:template>
+					</table:Column>
+				</table:columns>
+				<table:layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</table:layoutData>
+			</table:Table>
+			<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</ScrollContainer>
+		</layout:content>
+	</layout:Grid>
+</core:FragmentDefinition>

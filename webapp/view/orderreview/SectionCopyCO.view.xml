@@ -1,0 +1,109 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:common="sap.ui.commons" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionCopyCO" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="copyCOSectionPanel">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Copy CO Order"/>
+				<Button text="Group by Physician" class="btnBlack" press="onPressSortBy">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow"/>
+					</layoutData>
+				</Button>
+				<Button text="Group by Admission Date" class="btnBlack" press="onPressSortBy">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow"/>
+					</layoutData>
+				</Button>
+				<Button text="Group by Order Type" class="btnBlack" press="onPressSortBy">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow"/>
+					</layoutData>
+				</Button>
+				<Switch id="CopyCODisplayAll" state="false" change="onDisplayAllChange">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+				</Switch>
+				<Label text="Display All (Max. 999 entries)"></Label>
+				<ToolbarSpacer/>
+				<Button text="Copy Order" class="btnBlack" press="onPressCOCopyOrder">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow"/>
+					</layoutData>
+				</Button>
+			</OverflowToolbar>
+		</headerToolbar>
+		<content>
+			<table:TreeTable id="TreeTableCopyCO" selectionMode="None" enableSelectAll="false" width="100%"
+				visibleRowCount="{parts : [{path : 'jsonmodel>/FullHD'}], formatter: '.formatter.setVisibleRowCountforCopy'}"
+				rows="{path:'jsonmodel>/dataForCopying', parameters: {arrayNames:['children']}}" firstVisibleRowChanged="onFirstVisibleRowChanged"
+				columnResize="fillBGColor" toggleOpenState="fillBGColor" class="sapUiSizeCompact tableHeaderBlue">
+				<table:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ClinicalOrder}"/>
+						<ToolbarSpacer/>
+						<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+						<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+					</Toolbar>
+				</table:toolbar>
+				<table:columns>
+					<table:Column width="8%">
+						<table:template>
+							<FlexBox width="100%">
+								<HBox justifyContent="Center" visible="{= ${jsonmodel>color} === 'first'}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInCopy" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"/>
+									<core:Icon src="sap-icon://custom/folder-open" color="#F8D775" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+								</HBox>
+								<HBox justifyContent="End" visible="{= ${jsonmodel>color} === 'second'}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInCopy" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"/>
+									<core:Icon src="sap-icon://custom/folder-open" color="#F8D775" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+								</HBox>
+								<HBox justifyContent="End" visible="{= !${jsonmodel>isFolder}}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInCopy" selectionState="{jsonmodel>triCBState}"/>
+								</HBox>
+							</FlexBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="30%">
+						<Label text="Clinical Order" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<customData>
+									<core:CustomData key="folder" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+								</customData>
+								<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+								<!--<HBox visible="{= !${jsonmodel>isFolder} }">-->
+								<!--	<Text text="{jsonmodel>ServiceText}"/>-->
+								<!--</HBox>-->
+								<VBox visible="{= !${jsonmodel>isFolder} }">
+									<Text text="{jsonmodel>ServiceText}"/>
+								</VBox>
+							</HBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="15%">
+						<Label text="Perform Date" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<Text text="{parts : [{path : 'jsonmodel>OrderDate'}], formatter: '.formatter.convertDateToThaiFormat'}"/>
+								<!--<Text text="{jsonmodel>OrderDate}"/>-->
+							</HBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="35%">
+						<Label text="Comment" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<Text text="{jsonmodel>SupplementaryTxt}"/>
+							</HBox>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:TreeTable>
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

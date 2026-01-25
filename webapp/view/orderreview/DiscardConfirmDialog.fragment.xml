@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="discardDialog" type="Message" icon="sap-icon://sys-cancel-2" 
+			state="Error"
+			title="{i18n>discardDialogTitle}" initialFocus="sIdOK">
+		<buttons>
+			<Button id="sIdOK" icon="sap-icon://accept" text="Confirm" press="onOKDiscardDialog" type="Accept"/>
+			<Button id="sIdClose" icon="sap-icon://decline" text="Cancel" press="onCloseDiscardDialog" type="Reject"/>
+		</buttons>
+		<content>
+			<Text text="{i18n>discardDialogMsg}"/>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

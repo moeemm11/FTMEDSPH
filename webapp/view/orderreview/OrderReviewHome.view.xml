@@ -1,0 +1,886 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns="sap.m" controllerName="com.siph.orderset.entry.controller.orderreview.OrderReviewHome"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:tnt="sap.tnt">
+	<App>
+		<pages>
+			<Page id="orderReviewHomePageId" title="Doctor’s Order" enableScrolling="false">
+				<customHeader>
+					<Bar>
+						<contentLeft>
+							<!--<Button text="{i18n>btn.refresh}" icon="sap-icon://synchronize" press="fnOnRefresh"/>-->
+						</contentLeft>
+						<contentMiddle>
+							<Text id="sIdTextTitle" text="Doctor’s Order"></Text>
+						</contentMiddle>
+						<contentRight>
+							<SegmentedButton selectedKey="100" visible="false">
+								<items>
+									<SegmentedButtonItem icon="sap-icon://zoom-out" text="80%" key="80" press="setZoomLevel"/>
+									<SegmentedButtonItem icon="sap-icon://less" text="90%" key="90" press="setZoomLevel"/>
+									<SegmentedButtonItem icon="sap-icon://zoom-in" text="100%" key="100" press="setZoomLevel"/>
+								</items>
+							</SegmentedButton>
+							<!--<Button text="Patient History" icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>-->
+							<Button text="Order History" icon="sap-icon://activity-items"
+								enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Ordh'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="gotoHistoryPage"/>
+							<SegmentedButton id="sIdLayout" selectedKey="middle">
+								<items>
+									<SegmentedButtonItem icon="sap-icon://inbox" key="upper" press="maxUpperPane"/>
+									<SegmentedButtonItem icon="sap-icon://resize-vertical" key="middle" press="show5050Pane"/>
+									<SegmentedButtonItem icon="sap-icon://outbox" key="lower" press="maxLowerPane"/>
+								</items>
+							</SegmentedButton>
+							<Button icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>
+						</contentRight>
+					</Bar>
+				</customHeader>
+				<!--<headerContent>-->
+				<!--	<SegmentedButton selectedKey="100" visible="false">-->
+				<!--		<items>-->
+				<!--			<SegmentedButtonItem icon="sap-icon://zoom-out" text="80%" key="80" press="setZoomLevel"/>-->
+				<!--			<SegmentedButtonItem icon="sap-icon: //less" text="90%" key="90" press="setZoomLevel"/>-->
+				<!--			<SegmentedButtonItem icon="sap-icon://zoom-in" text="100%" key="100" press="setZoomLevel"/>-->
+				<!--		</items>-->
+				<!--	</SegmentedButton>-->
+				<!--<Button text="Patient History" icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>-->
+				<!--	<Button text="Order History" icon="sap-icon://activity-items"-->
+				<!--		enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Ordh'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="gotoHistoryPage"/>-->
+				<!--	<SegmentedButton id="sIdLayout" selectedKey="middle">-->
+				<!--		<items>-->
+				<!--			<SegmentedButtonItem icon="sap-icon://inbox" key="upper" press="maxUpperPane"/>-->
+				<!--			<SegmentedButtonItem icon="sap-icon://resize-vertical" key="middle" press="show5050Pane"/>-->
+				<!--			<SegmentedButtonItem icon="sap-icon://outbox" key="lower" press="maxLowerPane"/>-->
+				<!--		</items>-->
+				<!--	</SegmentedButton>-->
+				<!--	<Button icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>-->
+				<!--</headerContent>-->
+				<content>
+					<!-- Common Patient Info //-->
+					<Panel id="patInfoPanel" class="reducePaddingButtom">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<!--<layout:Grid vSpacing="0">-->
+									<!--<layout:content>-->
+									<Image
+										src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+										width="55px">
+										<layoutData>
+											<layout:GridData span="L2 M2 S2"/>
+										</layoutData>
+									</Image>
+									<VBox class="sapUiTinyMarginBegin">
+										<HBox class="" alignItems="Center">
+											<core:Icon class="sapUiTinyMarginBegin" src="sap-icon://manu/tomb" tooltip="{i18n>tooltipDeadPatient}"
+												visible="{jsonmodel>/patientInfo/DthInd}"/>
+											<Text text=" {jsonmodel>/patientInfo/Fullname}" class="bigFontForHeader" id="patientInfoFullname"/>
+											<Text text=" {jsonmodel>/patientInfo/Gschl}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<!--<Text text=" {jsonmodel>/patientInfo/Gbdat}" class="sapUiTinyMarginBegin bigFontForHeader"/> -->
+											<Text text=" {jsonmodel>/patientInfo/Dob}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text="Patient No." class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Patnr}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Department}" class="sapUiTinyMarginBegin"/>
+											<core:Icon class="sapUiTinyMarginBegin" color="Critical" src="sap-icon://bell" tooltip="{i18n>notificationReviewTooltip}"
+												visible="{jsonmodel>/patientInfo/Notification}"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+										<HBox class="sapUiSmallMarginTop">
+											<Text text="Age:" class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Age} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Weight: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Weight} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Height: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Height} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" BMI: " class="boldFont"/>
+											<Text
+												text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"
+												class="sapUiTinyMarginBeginEnd"/>
+											<Button id="BMIPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Allergy: " class="boldFont"/>-->
+											<Text id="AllergyText" text="{jsonmodel>/patientInfo/AllergyText}" class="boldFont sapUiTinyMarginEnd"/>
+											<Text visible="{=!${jsonmodel>/patientInfo/AllergyMoreVisible}}" text="{jsonmodel>/patientInfo/Allergie}"
+												class="boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text="{jsonmodel>/patientInfo/Allergie}" class="redFont sapUiTinyMarginBeginEnd"/>-->
+											<!--<Button id="AllergyPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AllergyMoreVisible}"/>-->
+											<Button id="AllergyPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AllergyMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Risk Factor: " class="boldFont"/>-->
+											<Text text="{jsonmodel>/patientInfo/RiskFactorText}" class="boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="sapUiTinyMarginBeginEnd"/>-->
+											<Button id="RiskFactorPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/RiskFactorMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Precaution: " class="boldFont"/>-->
+											<Text text="{jsonmodel>/patientInfo/PrecautionText}" class="boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text=" {jsonmodel>/patientInfo/Precaution}" class="sapUiTinyMarginBeginEnd"/>-->
+											<Button id="PrecautionPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/PrecautionMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<!--<Text text=" Anaphylactic: " class="boldFont redFont" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>-->
+											<Text text="{jsonmodel>/patientInfo/AnaphylacticText}" class="boldFont redFont sapUiTinyMarginEnd"
+												visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<Button id="AnaphylacticPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+									</VBox>
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</HBox>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<!-- Main Content Area //-->
+					<layout:Splitter orientation="Vertical" id="mainPaneContainer" resize="fnOnResize">
+						<Page enableScrolling="false">
+							<customHeader>
+								<OverflowToolbar>
+									<Title level="H1" text="Doctor's Order" class="boldFont"/>
+									<ToolbarSpacer/>
+									<!--<Text text="30" class=""/>-->
+									<!--<Slider value="{jsonmodel>/reviewModel/heightRowsPatient}" width="10%" min="30" max="80" showAdvancedTooltip="true" showHandleTooltip="false"/>-->
+									<!--<Text text="80" class=""/>-->
+									<!--<Button text="Review" class="btnBlue" icon="sap-icon://inspection" press="onReviewActiveOrder"-->
+									<!--	enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Revo'}], formatter: '.formatter.convertABAPFlagToBoolean'}"-->
+									<!--	visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">-->
+									<!--	<layoutData>-->
+									<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+									<!--	</layoutData>-->
+									<!--</Button>-->
+									<ToggleButton id="sIdReviewMode" text="Review Treatment within 10 Days" class="btnDisplayEditOffColor" icon="sap-icon://inspection"
+										press="fnOnReviewOrderModePress" pressed="{jsonmodel>/reviewOrderMode}"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Revo'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<Button text="Pre-Print" icon="sap-icon://print" class="btnBrown"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Prev'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === ''}" press="onOpenPrintPreviewDialog">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button id="btnFilterByType" text="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}], formatter: '.formatter.fnFindTextforFilterBy'}"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === ''}" type="Transparent" icon="sap-icon://filter" press="onFilterByType">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<CheckBox id="showInactiveCheckBox" text="Show Inactive" valueState="Information" selected="{jsonmodel>/reviewModel/showInactive}"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Disp'}], formatter: '.formatter.convertABAPFlagToBoolean'}" select="onFilterOrder">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</CheckBox>
+									<Select id="listPeriod"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Disp'},{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.fnEnablePeriodButton'}"
+										change="onFilterPeriodChange" selectedKey="{jsonmodel>/1stLoadOrdDays}">
+										<core:Item key="1" text="Since Yesterday"/>
+										<core:Item key="3" text="In Past 3 Days"/>
+										<core:Item key="7" text="In Past Week"/>
+										<core:Item key="14" text="In Past 2 Weeks"/>
+										<core:Item key="30" text="In Past Month"/>
+										<core:Item key="90" text="In Past 3 Months"/>
+										<core:Item key="180" text="In Past 6 Months"/>
+										<core:Item key="365" text="In Past Year"/>
+										<core:Item key="9999" text="Overall"/>
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Select>
+								</OverflowToolbar>
+							</customHeader>
+							<content>
+								<layout:Splitter height="100%">
+									<!--visibleRowCountMode="Auto"-->
+									<!--rowHeight="{jsonmodel>/reviewModel/heightRowsPatient}"-->
+									<Page enableScrolling="false" showHeader="false" showFooter="false" showSubHeader="false">
+										<table:Table id="OneDayTable" width="100%" rows="{jsonmodel>/reviewModel/orderListOneDay}" selectionMode="None" visibleRowCount="8"
+											minAutoRowCount="2" visibleRowCountMode="Auto" firstVisibleRowChanged="onFirstVisibleRowChanged" enableColumnReordering="false"
+											class="sapUiSizeCompact tableHeaderBlue" columnResize="fillBGColor" columnHeaderHeight="30" alternateRowColors="false" sort="sortTable">
+											<table:columns>
+												<!--3rem-->
+												<table:Column width="6%">
+													<Label text="" class="whiteBoldFont"/>
+													<table:template>
+														<VBox>
+															<Text text='' visible="{= ${jsonmodel>type} === 'DUMMY'}">
+																<customData>
+																	<core:CustomData key="mydata" value="DUMMYROW" writeToDom="true"></core:CustomData>
+																</customData>
+															</Text>
+															<HBox>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9C9C9C" src="sap-icon://disconnected"
+																	visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; ${jsonmodel>DrugInactiveInd} === 'X'}" tooltip="{i18n>tooltipDrugInactive}"/>
+																<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" tooltip="New" visible="{= ${jsonmodel>IsNew}}"/>
+																<Text text='MR' class="bigRedNormalFont sapUiTinyMarginBegin marginTop5px" tooltip="{i18n>tooltipReviewMR}"
+																	visible="{= ${jsonmodel>DocordType} === 'DMR' || ${jsonmodel>DocordType} === 'ADM'}"/>
+																<Text text='MR' class="bigGreenNormalFont sapUiTinyMarginBegin marginTop5px" tooltip="{i18n>medRec}"
+																	visible="{= ${jsonmodel>DocordType} === 'PMR'}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9c9c9c" src="sap-icon://cancel"
+																	visible="{= ${jsonmodel>ActiveFlag} === ''}" tooltip="{i18n>tooltipOffOrder}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#3a7d9c" src="sap-icon://home"
+																	visible="{= ${jsonmodel>DocordType} === 'DIS'}" tooltip="{i18n>tooltipDischarge}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#50A853" src="sap-icon://pushpin-on"
+																	visible="{= ${jsonmodel>Purpose} === '1'}" tooltip="{i18n>tooltipOPDIcon}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9C9C9C" src="sap-icon://BusinessSuiteInAppSymbols/icon-alert-groups"
+																	visible="{= ${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>type} === 'MO'}" tooltip="{i18n>medRecTH}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#28557D" src="sap-icon://locked" tooltip="{i18n>tooltipRestrictedDrug}"
+																	visible="{= ${jsonmodel>RestrictDrug} === 'X' &amp;&amp; ${jsonmodel>type} === 'MO'}"/>
+																<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" tooltip="{i18n>tooltipPendingPharmacistValgen}" color="#28557D"
+																	src="sap-icon://customer-history"
+																	visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>IsNew} &amp;&amp; ${jsonmodel>Mosid} === '100' &amp;&amp; ${jsonmodel>type} === 'MO'}"/>
+															</HBox>
+															<HBox>
+																<Text text="{i18n>currentMed}" class="bigRedFont sapUiTinyMarginBegin" visible="{= ${jsonmodel>CurrentMed} === 'X'}"/>
+															</HBox>
+														</VBox>
+													</table:template>
+												</table:Column>
+												<!--4rem-->
+												<table:Column
+													width="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}, {value:'6%'}, {value:'5%'}], formatter: '.formatter.fnWidthforColumnByMode'}"
+													sortProperty="CreateDate" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+													<Label text="Date" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<Text text="{jsonmodel>date}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--2rem-->
+												<table:Column width="5%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+													<Label text="Time" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>time}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="10%">
+													<Label text="Action" class="whiteBoldFont"/>
+													<table:template>
+														<HBox visible="{= ${jsonmodel>type} !== 'DUMMY'}">
+															<Button icon="sap-icon://display" id="orderDisplayBtn"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Disp'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="onOrderDisplay"
+																class="btnDisplayEditOffColor"/>
+															<ToggleButton icon="sap-icon://edit-outside" id="orderEditOneBtn" press="onOrderEdit" class="btnDisplayEditOffColor"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'},{path : 'jsonmodel>/ScreenAttribute/Cmod'},{path : 'jsonmodel>/ScreenAttribute/Pmod'},{path : 'jsonmodel>type'},{path : 'jsonmodel>editingFlag'},{path : 'jsonmodel>IsNew'},{path : 'jsonmodel>Mosid'},{path : 'jsonmodel>PorderStatus'},{path : 'jsonmodel>OrderStatus'},{path : 'jsonmodel>pendingOff'},{path : 'jsonmodel>Sldose'},{path : 'jsonmodel>Motypid'},{path : 'jsonmodel>/patientDetail/MODE'},{path : 'jsonmodel>/ScreenAttribute/Mrec'},{path : 'jsonmodel>/medReconcileMode'},{path : 'jsonmodel>DocordType'},{path : 'jsonmodel>/reviewOrderMode'},{path : 'jsonmodel>IsOff'},{path : 'jsonmodel>ValidationTime'},{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setEditButtonEnableState'}"
+																pressed="{jsonmodel>editingFlag}"/>
+															<ToggleButton icon="sap-icon://delete" press="onOrderDelete" id="orderDeleteOneDayBtn" pressed="{jsonmodel>pendingOff}"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Moff'},{path : 'jsonmodel>/ScreenAttribute/Coff'},{path : 'jsonmodel>/ScreenAttribute/Poff'},{path : 'jsonmodel>type'},{path : 'jsonmodel>editingFlag'},{path : 'jsonmodel>IsNew'},{path : 'jsonmodel>Mosid'},{path : 'jsonmodel>PorderStatus'},{path : 'jsonmodel>OrderStatus'},{path : 'jsonmodel>ActiveFlag'},{path : 'jsonmodel>IsOff'}, {path : 'jsonmodel>Motypid'},{path : 'jsonmodel>/patientDetail/MODE'},{path : 'jsonmodel>/ScreenAttribute/Mrec'},{path : 'jsonmodel>/medReconcileMode'},{path : 'jsonmodel>DocordType'}], formatter: '.formatter.setOffButtonEnableState'}"
+																class="btnDisplayEditOffColor"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="25%" sortProperty="onedayType">
+													<Label text="One Day Order" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<core:Icon class="sapUiTinyMargin" color="#4aa72c" src="sap-icon://stethoscope" tooltip="{i18n>tooltipPO}"
+																visible="{= ${jsonmodel>type} === 'PO'}"/>
+															<core:Icon class="sapUiTinyMargin" color="#b8860b" src="sap-icon://clinical-order" tooltip="{i18n>tooltipCO}"
+																visible="{= ${jsonmodel>type} === 'CO'}"/>
+															<core:Icon class="sapUiTinyMargin" color="#3099b9" src="sap-icon://pharmacy" tooltip="{i18n>tooltipMO}"
+																visible="{= ${jsonmodel>type} === 'MO'}"/>
+															<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+																<!--<Text text="{jsonmodel>Motx}" class="boldFont">-->
+																<!--<Text text="{jsonmodel>DrugName}" class="boldFont fontSize75">-->
+																<Text
+																	text="{parts : [{path : 'jsonmodel>CpoeType'},{path : 'jsonmodel>Motypid'},{path : 'jsonmodel>DrugName'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.setDrugNamePatientOrder'}"
+																	class="boldFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>descrText} {jsonmodel>AdminPeriod}" class="greyFont">-->
+																<Text text="{jsonmodel>descrText}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--text="{jsonmodel>PrncstxLtx}"-->
+																<Text text="With STAT dose"
+																	visible="{= ${jsonmodel>Prncstx} === '' &amp;&amp; ${jsonmodel>PrncstxLtx} === '' &amp;&amp; ${jsonmodel>FirstDoseInd} === true}"
+																	class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<Text text="{parts : [{path : 'jsonmodel>FirstDoseInd'},{path : 'jsonmodel>PrncstxLtx'}], formatter: '.formatter.fnTextforLongTextMO'}"
+																	visible="{= ${jsonmodel>Prncstx} !== '' &amp;&amp; ${jsonmodel>PrncstxLtx} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+															</VBox>
+															<VBox visible="{= ${jsonmodel>type} === 'CO'}">
+																<HBox>
+																	<!--<Text text="{jsonmodel>line1}" class="boldFont fontSize75">-->
+																	<!--	<customData>-->
+																	<!--		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"-->
+																	<!--			writeToDom="true"/>-->
+																	<!--	</customData>-->
+																	<!--</Text>-->
+																	<Text id="sIdCOText" text="{jsonmodel>COText}" class="fontSize75" width="100%">
+																		<customData>
+																			<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																				writeToDom="true"/>
+																			<core:CustomData key="type" value="co" writeToDom="true"/>
+																		</customData>
+																	</Text>
+																</HBox>
+																<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+																<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+															</VBox>
+															<VBox visible="{= ${jsonmodel>type} === 'PO'}">
+																<Text text="{jsonmodel>PorderTxt}" class="boldFont fontSize75">
+																	<!--sapUiTinyMarginTop-->
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+																<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+															</VBox>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="7%" sortProperty="issueBy">
+													<Label text="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}], formatter: '.formatter.fnColumnNameIssueBy'}" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>issueBy}" class="fontSize75">
+																<customData>
+																	<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																		writeToDom="true"/>
+																</customData>
+															</Text>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--4rem-->
+												<table:Column width="7%" sortProperty="CreateDate" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+													<Label text="Date" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<Text text="{jsonmodel>date}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--2rem-->
+												<table:Column width="5%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+													<Label text="Time" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>time}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+											</table:columns>
+											<table:layoutData><layout:SplitterLayoutData size="43%"/></table:layoutData>
+										</table:Table>
+									</Page>
+									<!--visibleRowCountMode="Auto"-->
+									<!--rowHeight="{jsonmodel>/reviewModel/heightRowsPatient}"-->
+									<Page enableScrolling="false" showHeader="false" showFooter="false" showSubHeader="false">
+										<table:Table id="ContTable" width="100%" rows="{jsonmodel>/reviewModel/orderListContinuous}" selectionMode="None" visibleRowCount="8"
+											minAutoRowCount="2" visibleRowCountMode="Auto" firstVisibleRowChanged="onFirstVisibleRowChanged" enableColumnReordering="false"
+											columnResize="fillBGColor" class="sapUiSizeCompact tableHeaderBlue" columnHeaderHeight="30" alternateRowColors="false" sort="sortTable">
+											<table:columns>
+												<!--2rem-->
+												<table:Column
+													width="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}, {value:'5%'}, {value:'6%'}], formatter: '.formatter.fnWidthforColumnByMode'}">
+													<Label text="" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<!--<Text text="{jsonmodel>seq}"/>-->
+															<Text text='' visible="{= ${jsonmodel>type} === 'DUMMY'}">
+																<customData>
+																	<core:CustomData key="mydata" value="DUMMYROW" writeToDom="true"></core:CustomData>
+																</customData>
+															</Text>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9C9C9C" src="sap-icon://disconnected"
+																visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; ${jsonmodel>DrugInactiveInd} === 'X'}" tooltip="{i18n>tooltipDrugInactive}"/>
+															<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" tooltip="New" visible="{= ${jsonmodel>IsNew}}"/>
+															<Text text='MR' class="bigRedNormalFont sapUiTinyMarginBegin marginTop5px" tooltip="{i18n>tooltipReviewMR}"
+																visible="{= ${jsonmodel>DocordType} === 'DMR' || ${jsonmodel>DocordType} === 'ADM'}"/>
+															<Text text='MR' class="bigGreenNormalFont sapUiTinyMarginBegin marginTop5px" tooltip="{i18n>medRec}"
+																visible="{= ${jsonmodel>DocordType} === 'PMR'}"/>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9c9c9c" src="sap-icon://cancel"
+																visible="{= ${jsonmodel>ActiveFlag} === ''}" tooltip="{i18n>tooltipOffOrder}"/>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#50A853" src="sap-icon://pushpin-on"
+																visible="{= ${jsonmodel>Purpose} === '1'}" tooltip="{i18n>tooltipOPDIcon}"/>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9C9C9C" src="sap-icon://BusinessSuiteInAppSymbols/icon-alert-groups"
+																visible="{= ${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>type} === 'MO'}" tooltip="{i18n>medRecTH}"/>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#28557D" src="sap-icon://locked" tooltip="{i18n>tooltipRestrictedDrug}"
+																visible="{= ${jsonmodel>RestrictDrug} === 'X' &amp;&amp; ${jsonmodel>type} === 'MO'}"/>
+															<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#28557D" src="sap-icon://customer-history"
+																tooltip="{i18n>tooltipPendingPharmacistValgen}"
+																visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>IsNew} &amp;&amp; ${jsonmodel>Mosid} === '100' &amp;&amp; ${jsonmodel>type} === 'MO'}"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--4rem-->
+												<table:Column width="5%" sortProperty="CreateDate" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+													<Label text="Date" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<Text text="{jsonmodel>date}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--2rem-->
+												<table:Column width="5%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+													<Label text="Time" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>time}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--2rem-->
+												<table:Column width="3%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+													<Label text="Days" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>activeDays}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="7%">
+													<Label text="Action" class="whiteBoldFont"/>
+													<table:template>
+														<HBox visible="{= ${jsonmodel>type} !== 'DUMMY'}">
+															<Button icon="sap-icon://display" id="orderDisplayConBtn"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Disp'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="onOrderDisplay"
+																class="btnDisplayEditOffColor"/>
+															<ToggleButton icon="sap-icon://edit-outside" id="orderEditConBtn" press="onOrderEdit" class="btnDisplayEditOffColor"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'},{path : 'jsonmodel>/ScreenAttribute/Cmod'},{path : 'jsonmodel>/ScreenAttribute/Pmod'},{path : 'jsonmodel>type'},{path : 'jsonmodel>editingFlag' },{path : 'jsonmodel>IsNew' },{path : 'jsonmodel>Mosid' },{path : 'jsonmodel>PorderStatus' },{path : 'jsonmodel>OrderStatus' },{path : 'jsonmodel>pendingOff' },{path : 'jsonmodel>Sldose' },{path : 'jsonmodel>Motypid' },{path : 'jsonmodel>/patientDetail/MODE'},{path : 'jsonmodel>/ScreenAttribute/Mrec'},{path : 'jsonmodel>/medReconcileMode'},{path : 'jsonmodel>DocordType'},{path : 'jsonmodel>/reviewOrderMode'},{path : 'jsonmodel>IsOff'},{path : 'jsonmodel>ValidationTime'},{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setEditButtonEnableState' }"
+																pressed="{jsonmodel>editingFlag}"/>
+															<ToggleButton icon="sap-icon://delete" id="orderDeleteConBtn" press="onOrderDelete" pressed="{jsonmodel>pendingOff}"
+																enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Moff'},{path : 'jsonmodel>/ScreenAttribute/Coff'},{path : 'jsonmodel>/ScreenAttribute/Poff'},{path : 'jsonmodel>type'},{path : 'jsonmodel>editingFlag'},{path : 'jsonmodel>IsNew'},{path : 'jsonmodel>Mosid'},{path : 'jsonmodel>PorderStatus'},{path : 'jsonmodel>OrderStatus'},{path : 'jsonmodel>ActiveFlag'},{path : 'jsonmodel>IsOff'}, {path : 'jsonmodel>Motypid'},{path : 'jsonmodel>/patientDetail/MODE'},{path : 'jsonmodel>/ScreenAttribute/Mrec'},{path : 'jsonmodel>/medReconcileMode'},{path : 'jsonmodel>DocordType'}], formatter: '.formatter.setOffButtonEnableState'}"
+																class="btnDisplayEditOffColor"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="23%" sortProperty="contType">
+													<Label text="Continuous Order" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<core:Icon class="sapUiTinyMargin" color="#4aa72c" src="sap-icon://stethoscope" visible="{= ${jsonmodel>type} === 'PO'}"
+																tooltip="{i18n>tooltipPO}"/>
+															<core:Icon class="sapUiTinyMargin" color="#b8860b" src="sap-icon://clinical-order" visible="{= ${jsonmodel>type} === 'CO'}"
+																tooltip="{i18n>tooltipCO}"/>
+															<core:Icon class="sapUiTinyMargin" color="#3099b9" src="sap-icon://pharmacy" visible="{= ${jsonmodel>type} === 'MO'}"
+																tooltip="{i18n>tooltipMO}"/>
+															<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+																<!--<Text text="{jsonmodel>Motx}" class="boldFont">-->
+																<!--<Text text="{jsonmodel>DrugName}" class="boldFont fontSize75">-->
+																<Text
+																	text="{parts : [{path : 'jsonmodel>CpoeType'},{path : 'jsonmodel>Motypid'},{path : 'jsonmodel>DrugName'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.setDrugNamePatientOrder'}"
+																	class="boldFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>descrText} {jsonmodel>AdminPeriod}" class="greyFont"/>-->
+																<Text text="{jsonmodel>descrText}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<Text text="With STAT dose"
+																	visible="{= ${jsonmodel>Prncstx} === '' &amp;&amp; ${jsonmodel>PrncstxLtx} === '' &amp;&amp; ${jsonmodel>FirstDoseInd} === true}"
+																	class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<Text text="{parts : [{path : 'jsonmodel>FirstDoseInd'},{path : 'jsonmodel>PrncstxLtx'}], formatter: '.formatter.fnTextforLongTextMO'}"
+																	visible="{= ${jsonmodel>Prncstx} !== '' &amp;&amp; ${jsonmodel>PrncstxLtx} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>PrncstxLtx}" visible="{= ${jsonmodel>Prncstx} !== '' &amp;&amp; ${jsonmodel>PrncstxLtx} !== ''}"-->
+																<!--	class="greyFont fontSize75">-->
+																<!--	<customData>-->
+																<!--		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"-->
+																<!--			writeToDom="true"/>-->
+																<!--	</customData>-->
+																<!--</Text>-->
+															</VBox>
+															<VBox visible="{= ${jsonmodel>type} === 'PO'}">
+																<Text text="{jsonmodel>PorderTxt}" class="boldFont fontSize75">
+																	<!--sapUiTinyMarginTop-->
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+																<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+															</VBox>
+															<VBox visible="{= ${jsonmodel>type} === 'CO'}">
+																<Text text="{jsonmodel>line1}" class="boldFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<Text text="{jsonmodel>line2}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+																<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+																<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont fontSize75">
+																	<customData>
+																		<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																			writeToDom="true"/>
+																	</customData>
+																</Text>
+															</VBox>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<!--{parts : [{path : 'jsonmodel>/patientDetail/MODE'}, {value:'5%'}, {value:'8%'}], formatter: '.formatter.fnWidthforColumnByMode'}-->
+												<table:Column width="7%" sortProperty="issueBy">
+													<Label text="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}], formatter: '.formatter.fnColumnNameIssueBy'}" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>issueBy}" class="fontSize75">
+																<customData>
+																	<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+																		writeToDom="true"/>
+																</customData>
+															</Text>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="5%" sortProperty="CreateDate" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+													<Label text="Date" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<customData>
+																<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+															</customData>
+															<Text text="{jsonmodel>date}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="5%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+													<Label text="Time" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>time}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+												<table:Column width="5%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+													<Label text="Days" class="whiteBoldFont"/>
+													<table:template>
+														<HBox>
+															<Text text="{jsonmodel>activeDays}" class="fontSize75" wrapping="false"/>
+														</HBox>
+													</table:template>
+												</table:Column>
+											</table:columns>
+											<table:layoutData><layout:SplitterLayoutData size="auto"/></table:layoutData>
+										</table:Table>
+									</Page>
+								</layout:Splitter>
+							</content>
+						</Page>
+						<Page id="newOrderPage">
+							<customHeader>
+								<OverflowToolbar>
+									<Title id="headerTitle" level="H1" text="New Order" class="boldFont"/>
+									<core:Icon src="sap-icon://media-pause"/>
+									<!--<ToggleButton text="{i18n>newOrder}" icon="sap-icon://edit"-->
+									<!--	enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"-->
+									<!--	press="fnOnNewReviewOrderPress" id="sIdNewReviewOrderBtn" class="btnDisplayEditOffColor"-->
+									<!--	visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; ${jsonmodel>/reviewOrderMode}}">-->
+									<!--	<layoutData>-->
+									<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+									<!--	</layoutData>-->
+									<!--</ToggleButton>-->
+									<ToggleButton text="{i18n>newOrder}" icon="sap-icon://edit"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="fnOnNewOrderPress" id="sIdNewOrderBtn" class="btnDisplayEditOffColor"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC' || ${jsonmodel>/medReconcileMode} || (${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; ${jsonmodel>/reviewOrderMode})}">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<ToggleButton text="One Day Order" icon="sap-icon://present"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onOpenAddEditSection" id="OneDayBtn" class="btnDisplayEditOffColor"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/medReconcileMode} &amp;&amp; !${jsonmodel>/dischargeMode} &amp;&amp; !${jsonmodel>/reviewOrderMode} }">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<ToggleButton text="Continuous Order" icon="sap-icon://future"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onOpenAddEditSection" id="ContBtn" class="btnDisplayEditOffColor"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/medReconcileMode} &amp;&amp; !${jsonmodel>/dischargeMode} &amp;&amp; !${jsonmodel>/reviewOrderMode} }">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<!--Discharge-->
+									<!--<Button id="DischargeNewOrderBtn" class="btnGreen" text="New Order" icon="sap-icon://edit" press="onDischargeNewOrder" visible="false">-->
+									<!--	<layoutData>-->
+									<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+									<!--	</layoutData>-->
+									<!--</Button>-->
+									<ToggleButton id="DischargeNewOrderBtn" text="New Order" class="btnDisplayEditOffColor" icon="sap-icon://edit"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onDischargeNewOrder" visible="false">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<!--<Button id="DischargeCopyOrderMO" text="Copy Order" press="onPressDischargeCopy" type="Reject" icon="sap-icon://copy" visible="false">-->
+									<!--	<layoutData>-->
+									<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+									<!--	</layoutData>-->
+									<!--</Button>-->
+									<ToggleButton id="DischargeCopyOrderMO" text="Copy Order"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onPressDischargeCopy" class="btnDisplayEditOffColor" icon="sap-icon://copy" visible="false">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<core:Icon visible="{jsonmodel>/dischargeMode}" src="sap-icon://media-pause"/>
+									<ToggleButton text="Copy Order" icon="sap-icon://copy"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onOpenAddEditSection" id="CopyBtn" class="btnDisplayEditOffColor">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<!--Discharge-->
+									<Button id="DischargeAllMed" text="Import All Med Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="onDischargeImport"
+										class="btnPurple" visible="false">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button id="DischargeMyMed" text="Import My Med Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="onDischargeImport"
+										class="btnPurple" visible="false">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<ToggleButton id="sIdMRImport" text="Import MR" icon="sap-icon://sys-first-page"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="onMRImport"
+										class="btnDisplayEditOffColor" visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; ${jsonmodel>/medReconcileMode}}">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<!--<Button text="CopyOrder (Pop Up)" class="btnBrown" icon="sap-icon://copy" press="onOpenCopyOrder" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>-->
+									<!--<Button id="OffOrder" text="Off Order" type="Reject" icon="sap-icon://delete" press="showSection" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<ToggleButton id="EditOrder" class="btnYellow" text="Edit Order" icon="sap-icon://edit" press="onOpenAddEditSection" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>-->
+									<ToolbarSpacer/>
+									<Button text="Standing Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										press="onOpenImportStdOrd" class="btnPurple"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/medReconcileMode}}">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<ToggleButton id="sIdMRReview" text="{i18n>mrReview}" class="btnDisplayEditOffColor"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Remr'},{path : 'jsonmodel>/PMDReleased'},{path : 'jsonmodel>/DoctorReleased'} ], formatter: '.formatter.fnEnableMRReviewBTN'}"
+										pressed="{jsonmodel>/medReconcileMode}" icon="sap-icon://home" press="onPressedMedRecileReview"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/reviewOrderMode} }" tooltip="{i18n>mrReview}">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<ToggleButton id="DischargeOrder" text="Discharge Order" class="btnDisplayEditOffColor"
+										enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Editable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"
+										pressed="{jsonmodel>/dischargeMode}" icon="sap-icon://home" press="onPressedDischargeOrder"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/reviewOrderMode} }" tooltip="Discharge Medication Order">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<ToggleButton id="sIdMRMode" text="{i18n>medRec}" class="btnDisplayEditOffColor" enabled="true" pressed="true" icon="sap-icon://home"
+										visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}" tooltip="{i18n>medRec}" press="onPressedMedicationReconcileMode">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</ToggleButton>
+									<!--Medication Reconciliation-->
+								</OverflowToolbar>
+							</customHeader>
+							<content>
+								<!--	<layout:FixFlex vertical="false" fixContentSize="125px">
+											<layout:fixContent>
+												<VBox class="sapUiTinyMarginBeginEnd" id="leftMenu">
+													<Button icon="sap-icon://stethoscope" text="Physician" width="100%" press="showSection" id="PO"/>
+													<Button icon="sap-icon://clinical-order" text="Clinical" width="100%" type="Accept" press="showSection" id="CO"/>
+													<Button icon="sap-icon://pharmacy" text="Medication" width="100%" type="Reject" press="showSection" id="MO"/>
+												</VBox>
+											</layout:fixContent>
+											<layout:flexContent>
+											// MO/PO/CO/Copy Sections
+												<ScrollContainer
+													id="fixFlexLayout"
+													height="100%"
+													width="100%"
+													vertical="true"
+													focusable="true">
+													
+												</ScrollContainer>
+											</layout:flexContent>
+										</layout:FixFlex>-->
+								<HBox height="100%">
+									<VBox class="sapUiTinyMarginBeginEnd" id="leftMenu">
+										<ToggleButton icon="sap-icon://stethoscope" text="Physician" width="100%"
+											enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Pmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="showSection"
+											id="PO" class="btnDisplayEditOffColor" visible="{= ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/medReconcileMode}}"/>
+										<ToggleButton icon="sap-icon://clinical-order" text="Clinical" width="100%"
+											enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Cmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="showSection"
+											id="CO"
+											visible="{= !${jsonmodel>/reviewModel/ContinuousOrd} &amp;&amp; ${jsonmodel>/patientDetail/MODE} === '' &amp;&amp; !${jsonmodel>/medReconcileMode} &amp;&amp; !${jsonmodel>/reviewOrderMode}}"
+											class="btnDisplayEditOffColor"/>
+										<ToggleButton icon="sap-icon://pharmacy" text="Medication" width="100%"
+											enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Mmod'}], formatter: '.formatter.convertABAPFlagToBoolean'}" press="showSection"
+											id="MO" class="btnDisplayEditOffColor"/>
+									</VBox>
+									<VBox width="95%">
+										<!--<VBox width="auto">-->
+										<!--<Page id="fixFlexLayout" enableScrolling="false"/>-->
+										<ScrollContainer id="fixFlexLayout" height="100%" width="100%" vertical="false" horizontal="false" focusable="true"></ScrollContainer>
+									</VBox>
+								</HBox>
+							</content>
+						</Page>
+						<layout:customData>
+							<core:CustomData key="mydata" value="MAJORSPLIT" writeToDom="true"></core:CustomData>
+						</layout:customData>
+					</layout:Splitter>
+				</content>
+				<footer>
+					<Bar>
+						<contentLeft>
+							<HBox>
+								<!-- Zatosabap04 -->
+								<!--New CDS-->
+								<!--<Button icon="sap-icon://message-popup" text="Error/Warning: {= ${jsonmodel>/messageListDoctor}.length}" type="Reject" id="messagePopoverId"-->
+								<!--	press="onMessagePopoverPressNew"/>-->
+								<Button icon="sap-icon://message-popup"
+									text="{parts : [{path : 'jsonmodel>/messageListDoctor'}], formatter: '.formatter.fnShowButtonCDSText'}" type="Reject" id="messagePopoverId"
+									press="onMessagePopoverPressNew"/>
+								<!-- zatosabap04 add message favorite -->
+								<FlexBox id="footerMessage" alignItems="Start" justifyContent="Start" visible="{jsonmodel>/footerMessage/visible}">
+									<core:Icon id="footerIconMsg" class="sapUiTinyMarginBegin sapUiTinyMarginTop" src="{jsonmodel>/footerMessage/icon}"
+										color="{jsonmodel>/footerMessage/color}"/>
+									<Label id="footerTextMsg" class="sapUiTinyMarginBegin" text="{jsonmodel>/footerMessage/message}"/>
+								</FlexBox>
+							</HBox>
+							<!-- zatosabap04 add message favorite -->
+						</contentLeft>
+						<contentMiddle></contentMiddle>
+						<contentRight>
+							<!--<CheckBox text="Order Summary" valueState="Information"/>-->
+							<!--<Button text="Release Order" class="btnGreen" icon="sap-icon://cart-approval"-->
+							<!--	enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Confirmable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"-->
+							<!--	press="onDoctorOrdConfirm"/>-->
+							<!--<Button text="{parts : [{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.fnTextButtonRelease'}" class="btnGreen"-->
+							<!--	icon="{parts : [{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.fnIconButtonRelease'}"-->
+							<!--	enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Confirmable'}], formatter: '.formatter.convertABAPFlagToBoolean'}"-->
+							<!--	press="onDoctorOrdConfirm"/>-->
+							<Button id="sIdBTNAddUpdate" text="Add/Update" type="Accept"
+								enabled="{parts : [{path : 'jsonmodel>/reviewModel/editPOList'},{path : 'jsonmodel>/reviewModel/editCOList'},{path : 'jsonmodel>/reviewModel/editMOList'}], formatter: '.formatter.isEnableAddUpdateButton'}"
+								press="fnOnAddUpdate"/>
+							<Button id="sIdBTNDiscard" text="Discard" type="Reject"
+								enabled="{parts : [{path : 'jsonmodel>/reviewModel/editPOList'},{path : 'jsonmodel>/reviewModel/editCOList'},{path : 'jsonmodel>/reviewModel/editMOList'}], formatter: '.formatter.isEnableDiscardButton'}"
+								press="fnOnDiscard"/>
+							<Button id="sIdBTNRelease" text="{parts : [{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.fnTextButtonRelease'}"
+								class="btnGreen" icon="{parts : [{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.fnIconButtonRelease'}"
+								enabled="{parts : [{path : 'jsonmodel>/ScreenAttribute/Confirmable'},{path : 'jsonmodel>/reviewModel/editPOList'},{path : 'jsonmodel>/reviewModel/editCOList'},{path : 'jsonmodel>/reviewModel/editMOList'},{path : 'jsonmodel>/reviewModel/orderListOneDay'},{path : 'jsonmodel>/reviewModel/orderListContinuous'},{path : 'jsonmodel>/reviewOrderMode'}], formatter: '.formatter.isEnableReleaseButton'}"
+								press="onDoctorOrdConfirm"/>
+							<!--<Button text="Close" type="Reject" icon="sap-icon://decline" press="fnOnClose"/>-->
+						</contentRight>
+					</Bar>
+				</footer>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

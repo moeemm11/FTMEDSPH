@@ -1,0 +1,112 @@
+<core:FragmentDefinition 
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:tnt="sap.tnt"
+	xmlns:f="sap.f"
+	xmlns:commons="sap.ui.commons"
+	xmlns:core="sap.ui.core">
+	<OverflowToolbar design="Transparent" height="3rem" id="MultipleCOEditToolbar" class="sapUiSmallMarginBegin" visible="false">
+		<Title text="{i18n>mulCOedit.header1}"/>
+		<ToolbarSpacer/>
+		<Button icon="sap-icon://save" text="{i18n>btn.Save}" press="onConfirmCOForMultiDialog"/>
+		<Button icon="sap-icon://cancel" text="{i18n>btn.Cancel}" press="onCancelCOForMultiDialog"/>
+	</OverflowToolbar>	
+	
+	<layout:Grid hSpacing="0." vSpacing="0.5" class="sapUiTinyMargin" visible="false" id="MultipleCOEditSection">
+		<layout:content>
+
+			<!--Line1: Order Type //-->
+			<HBox class="sapUiSmallMarginBegin">
+				<RadioButton id="inputCOOneD" text="{i18n>mulCOedit.typeOneD}" enabled="false"></RadioButton>
+				<RadioButton id="inputCOConD" text="{i18n>mulCOedit.typeConD}" enabled="false" class="sapUiTinyMarginBegin"></RadioButton>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</HBox>
+
+
+			<!--Line2 & 3: Hierarchy text & Hierarchy Desc //-->		
+			<VBox class="sapUiSmallMarginBegin">
+			<HBox>
+				<Label text="{i18n>mulCOedit.header2}" class="sapUiTinyMarginTop boldFont"/>		
+			</HBox>
+			<HBox>
+				<Input type="text" id="inputCOhierarchy" enabled="false" class="bigBlackFont" width="100%">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>					
+				</Input>
+			</HBox>
+			<layoutData>
+				<layout:GridData span="L12 M12 S12"/>
+			</layoutData>			
+			</VBox>
+			
+
+			<!--Line4: Order Quantity //-->
+			<VBox>
+				<HBox class="sapUiSmallMarginBegin">
+					<Label text="{i18n>mulCOedit.detail1}" class="boldFont"/>
+				</HBox>
+				<HBox class="sapUiSmallMarginBegin">
+					<Input id="inputCOquan" enabled="true" class="blackFont" width="30%">
+						<layoutData>
+							<FlexItemData growFactor="1"/>
+						</layoutData>					
+					</Input>
+				</HBox>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>								
+			</VBox>
+
+			<!--Line5 & 6: Date From // Date To -->
+			<HBox class="sapUiSmallMarginBegin">
+				<VBox>
+					<HBox>
+						<Label text="{i18n>mulCOedit.detail2}" class="boldFont"/>	
+					</HBox>
+					<HBox>
+						<DatePicker id="inputCODateFrom" displayFormat="dd MMM yyyy" placeholder="Enter date" enabled="true" change="onDateFromChangeForMultiDialog"
+						value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+						<TimePicker id="inputCOTimeFrom" class="sapUiTinyMarginBegin" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" enabled="false"/>
+					</HBox>
+				</VBox>
+				<VBox class="sapUiSmallMarginBegin">
+					<HBox>
+						<Label text="{i18n>mulCOedit.detail3}" class="boldFont"/>
+					</HBox>
+					<HBox>
+						<DatePicker id="inputCODateTo" displayFormat="dd MMM yyyy" placeholder="Enter date" enabled="true" change="onDateFromChangeForMultiDialog"
+						value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+						<TimePicker id="inputCOTimeTo" class="sapUiTinyMarginBegin" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" enabled="false"/>
+					</HBox>
+				</VBox>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>	
+			</HBox>
+
+			<!--Line7: Comment -->
+			<VBox class="sapUiSmallMarginBegin">
+				<Label text="Comment" class="boldFont"></Label>
+				<HBox>
+					<Input id="inputCOComment" maxLength="250" width="100%"
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+					</Input>
+				</HBox>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</VBox>
+			
+		</layout:content>
+	</layout:Grid>
+
+</core:FragmentDefinition>

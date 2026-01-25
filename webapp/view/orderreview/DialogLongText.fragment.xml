@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="sIdDialogLongText" contentHeight="23%" contentWidth="40%" type="Message" title="{Text>/Title}">
+		<buttons>
+			<Button icon="sap-icon://accept" text="Save" press="fnOnOKLongTextDialog" type="Accept"/>
+			<Button icon="sap-icon://decline" text="Cancel" press="fnOnCloseLongTextDialog" type="Reject"/>
+		</buttons>
+		<content>
+			<TextArea value="{jsonmodel>/editingModel/PrncstxLtx}" width="100%" rows="10"/>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

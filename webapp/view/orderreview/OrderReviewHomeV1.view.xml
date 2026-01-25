@@ -1,0 +1,383 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns="sap.m" controllerName="com.siph.orderset.entry.controller.orderreview.OrderReviewHome"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page id="orderReviewHomePageId" title="Patient Information">
+				<headerContent>
+					<Button icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>
+				</headerContent>
+				<content>
+					<!-- Common Patient Info //-->
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<layout:Grid vSpacing="0">
+										<layout:content>
+											<VBox>
+												<HBox><Text text="Name:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Fullname}"/></HBox>
+												<HBox><Text text="Patient No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Patnr}"/></HBox>
+												<HBox><Text text="Case No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Falnr}"/></HBox>
+												<HBox><Text text="DoB:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Dob}"/>
+													<Text text="Age:" class="boldFont sapUiSmallMarginBeginEnd"/><Text text=" {jsonmodel>/patientInfo/Age}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Date Time:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+												<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+												<HBox>
+													<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+													<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+												</HBox>
+												<HBox>
+													<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+														text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+												</HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true" class="redFont"/></HBox>
+												<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}" class="redFont"/></HBox>
+												<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="redFont"/></HBox>
+												<layoutData>
+													<layout:GridData span="L12 M12 S12"/>
+												</layoutData>
+											</VBox>
+										</layout:content>
+									</layout:Grid>
+									<layoutData>
+										<layout:GridData span="L10 M10 S10"/>
+									</layoutData>
+								</HBox>
+								<Image
+									src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+									width="125px">
+									<layoutData>
+										<layout:GridData span="L2 M2 S2"/>
+									</layoutData>
+								</Image>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<!-- Main Content Area //-->
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<!-- Main Content Area - Upper Tables //-->
+								<OverflowToolbar>
+									<Title level="H1" text="Order Review" class="boldFont"/>
+									<Button text="Discharge Order" type="Emphasized" icon="sap-icon://home"/>
+									<Button text="Copy Order" type="Accept" icon="sap-icon://copy" press="onOpenCopyOrder">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<ToolbarSpacer/>
+									<Button text="Review" type="Accept" icon="sap-icon://inspection" press="onReviewNewOrder">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button text="Print Preview" icon="sap-icon://print" class="btnBrown" press="onOpenPrintPreviewDialog">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button id="btnFilterByType" text="All" type="Transparent" icon="sap-icon://filter" press="onFilterByType">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<CheckBox text="Show Inactive" valueState="Information">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</CheckBox>
+									<Select id="listPeriod" change="onFilterPeriodChange">
+										<core:Item key="1" text="Since Yesterday"/>
+										<core:Item key="2" text="In Past 3 Days"/>
+										<core:Item key="3" text="In Past Week"/>
+										<core:Item key="4" text="In Past 2 Weeks"/>
+										<core:Item key="5" text="In Past Month"/>
+										<core:Item key="6" text="In Past 3 Months"/>
+										<core:Item key="7" text="In Past 6 Months"/>
+										<core:Item key="8" text="In Past Year"/>
+										<core:Item key="9" text="Overall"/>
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Select>
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</OverflowToolbar>
+								<layout:ResponsiveSplitter defaultPane="default">
+									<layout:PaneContainer>
+										<layout:SplitPane requiredParentWidth="800">
+											<table:Table
+												width="100%"
+												rows="{jsonmodel>/reviewModel/currentListOneDay}"
+												selectionMode="None"
+												visibleRowCount="10"
+												enableColumnReordering="false"
+												>
+												<table:columns>
+													<table:Column width="9rem">
+														<Label text="Date" />
+														<table:template>
+															<Text text="{a}" wrapping="false" />
+														</table:template>
+													</table:Column>
+													<table:Column width="20rem">
+														<Label text="One Day Order" />
+														<table:template>
+															<Input value="{b}"/>
+														</table:template>
+													</table:Column>
+													<table:Column width="15rem">
+														<Label text="Comment" />
+														<table:template>
+															<Text text="{c}" wrapping="false" />
+														</table:template>
+													</table:Column>
+												</table:columns>
+											</table:Table>
+										</layout:SplitPane>
+										<layout:SplitPane requiredParentWidth="800">
+											<table:Table
+												width="100%"
+												rows="{jsonmodel>/reviewModel/currentListContinuous}"
+												selectionMode="None"
+												visibleRowCount="10"
+												enableColumnReordering="false"
+												>
+												<table:columns>
+													<table:Column width="9rem">
+														<Label text="Date" />
+														<table:template>
+															<Text text="{a}" wrapping="false" />
+														</table:template>
+													</table:Column>
+													<table:Column width="20rem">
+														<Label text="Continuous Order" />
+														<table:template>
+															<Input value="{b}"/>
+														</table:template>
+													</table:Column>
+													<table:Column width="15rem">
+														<Label text="Actions" />
+														<table:template>
+															<Text text="{c}" wrapping="false" />
+														</table:template>
+													</table:Column>
+												</table:columns>
+											</table:Table>
+										</layout:SplitPane>
+									</layout:PaneContainer>
+									<layout:layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layout:layoutData>
+								</layout:ResponsiveSplitter>
+								<!-- Main Content Area - Bottom Tables //-->
+								<OverflowToolbar>
+									<Title level="H1" text="New Order" class="boldFont"/>
+									<Button text="One Day Med" type="Accept" icon="sap-icon://pharmacy" press="onOpenAddMultipleOrder" id="OneDayBtnMO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button text="One Day C/O" icon="sap-icon://clinical-order" class="btnOrange" press="onOpenAddMultipleOrder" id="OneDayBtnCO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button text="One Day P/O" icon="sap-icon://stethoscope" press="onOpenAddMultipleOrder" id="OneDayBtnPO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<layoutData>
+										<layout:GridData span="L6 M6 S6"/>
+									</layoutData>
+								</OverflowToolbar>
+								<OverflowToolbar>
+									<Button text="Continuous Med" type="Accept" icon="sap-icon://pharmacy" press="onOpenAddMultipleOrder" id="ContinuousBtnMO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button text="Continuous C/O" icon="sap-icon://clinical-order" class="btnOrange" press="onOpenAddMultipleOrder" id="ContinuousBtnCO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<Button text="Continuous P/O" icon="sap-icon://stethoscope" press="onOpenAddMultipleOrder" id="ContinuousBtnPO">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<ToolbarSpacer/>
+									<Button text="Import Standing Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" 
+											press="onOpenImportStdOrd"
+											class="btnPurple">
+										<layoutData>
+											<OverflowToolbarLayoutData priority="NeverOverflow"/>
+										</layoutData>
+									</Button>
+									<layoutData>
+										<layout:GridData span="L6 M6 S6"/>
+									</layoutData>
+								</OverflowToolbar>
+								
+								<layout:ResponsiveSplitter defaultPane="default">
+									<layout:PaneContainer>
+										<layout:SplitPane requiredParentWidth="800">
+											<table:Table
+												width="100%"
+												rows="{jsonmodel>/reviewModel/newListOneDay}"
+												selectionMode="None"
+												visibleRowCount="10"
+												enableColumnReordering="false"
+												id="oneDayOrderTable"
+												enableGrouping="true"
+												>
+												<table:columns>
+													<table:Column width="9rem">
+														<Label text="Date"/>
+														<table:template>
+															<HBox>
+																<Text class="sapUiTinyMarginEnd" visible="{= ${jsonmodel>Type} === 'MO'}" text="{parts : [{path : 'jsonmodel>DateFrom'}], formatter: '.formatter.formatShortDateLocal'}"/>
+																<Text class="sapUiTinyMarginEnd" visible="{= ${jsonmodel>Type} === 'CO'}" text="{parts : [{path : 'jsonmodel>orderDate'}], formatter: '.formatter.formatShortDateLocal'}"/>
+																<Text class="sapUiTinyMarginEnd" visible="{= ${jsonmodel>Type} === 'PO'}" text="{parts : [{path : 'jsonmodel>orderDate'}], formatter: '.formatter.formatShortDateLocal'}" />
+																<core:Icon src="sap-icon://pharmacy" color="#c3d2e6" visible="{= ${jsonmodel>Type} === 'MO'}"/>
+																<core:Icon src="sap-icon://clinical-order" color="#95adcf" visible="{= ${jsonmodel>Type} === 'CO'}"/>
+																<core:Icon src="sap-icon://stethoscope" color="#95adcf" visible="{= ${jsonmodel>Type} === 'PO'}"/>
+															</HBox>
+														</table:template>
+													</table:Column>
+													
+													<table:Column width="25rem">
+														<Label text="One Day Order" />
+														<table:template>
+															<HBox>
+																<HBox visible="{= ${jsonmodel>Type} === 'MO'}">
+																	<VBox>
+																		<Text text="{jsonmodel>Motx}"/>
+																		<Text text="{jsonmodel>descrText}"/>
+																	</VBox>
+																</HBox>	
+																<HBox visible="{= ${jsonmodel>Type} === 'CO'}">
+																	<Text text="{jsonmodel>desc}"/>
+																</HBox>
+																<HBox visible="{= ${jsonmodel>Type} === 'PO'}">
+																	<Text text="{jsonmodel>desc}"/>
+																</HBox>
+															</HBox>
+														</table:template>
+													</table:Column>
+													
+													<table:Column width="15rem">
+														<Label text="Actions" design="Bold"/>
+														<table:template>
+															<HBox>
+																<Button icon="sap-icon://edit-outside" press="onEditSingleItem" tooltip="Edit Item" class="sapUiTinyMarginEnd"/>
+																<Button icon="sap-icon://delete" press="onDeleteItem" tooltip="Delete Item" type="Reject"/>
+															</HBox>
+														</table:template>
+													</table:Column>
+												</table:columns>
+											</table:Table>
+										</layout:SplitPane>
+										
+										<layout:SplitPane requiredParentWidth="800">
+											<table:Table
+												width="100%"
+												rows="{jsonmodel>/reviewModel/newListContinuous}"
+												selectionMode="None"
+												visibleRowCount="10"
+												enableColumnReordering="false"
+												id="ContinuousOrderTable"
+												>
+												<table:columns>
+													<table:Column width="9rem">
+														<Label text="Date" />
+														<table:template>
+															<HBox>
+																<Text class="sapUiTinyMarginEnd" text="{parts : [{path : 'jsonmodel>orderDate'}], formatter: '.formatter.formatShortDateLocal'}"/>
+																<core:Icon src="sap-icon://pharmacy" color="#c3d2e6" visible="{= ${jsonmodel>Type} === 'MO'}"/>
+																<core:Icon src="sap-icon://clinical-order" color="#95adcf" visible="{= ${jsonmodel>Type} === 'CO'}"/>
+																<core:Icon src="sap-icon://stethoscope" color="#95adcf" visible="{= ${jsonmodel>Type} === 'PO'}"/>
+															</HBox>
+														</table:template>
+													</table:Column>
+													<table:Column width="25rem">
+														<Label text="Continuous Order" />
+														<table:template>
+															<HBox>
+																<HBox visible="{= ${jsonmodel>Type} === 'MO'}">
+																	<VBox>
+																		<Text text="{jsonmodel>Motx}"/>
+																		<Text text="{jsonmodel>descrText}"/>
+																	</VBox>
+																</HBox>	
+																<HBox visible="{= ${jsonmodel>Type} === 'CO'}">
+																	<Text text="{jsonmodel>desc}"/>
+																</HBox>
+																<HBox visible="{= ${jsonmodel>Type} === 'PO'}">
+																	<Text text="{jsonmodel>desc}"/>
+																</HBox>
+															</HBox>
+														</table:template>
+													</table:Column>
+													
+													<table:Column width="15rem">
+														<Label text="Actions" design="Bold"/>
+														<table:template>
+															<HBox>
+																<Button icon="sap-icon://edit-outside" press="onEditSingleItem" tooltip="Edit Item" class="sapUiTinyMarginEnd"/>
+																<Button icon="sap-icon://delete" press="onDeleteItem" tooltip="Delete Item" type="Reject"/>
+															</HBox>
+														</table:template>
+													</table:Column>
+													
+												</table:columns>
+											</table:Table>
+										</layout:SplitPane>
+									</layout:PaneContainer>
+									<layout:layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layout:layoutData>
+								</layout:ResponsiveSplitter>
+							</layout:content>
+						</layout:Grid>
+						
+					
+					<!-- For fix bug on iPad //-->
+					<FlexBox id="FlexBoxBottomIPad" height="400px" visible="{device>/system/tablet}"></FlexBox>
+				</content>
+				<footer>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://message-popup" text="Error/Warning: {= ${jsonmodel>/messageList}.length}"
+									type="{parts : [{path : 'jsonmodel>/messageList'}], formatter: '.formatter.setPopoverBtnType'}" id="messagePopoverId"
+									press="onMessagePopoverPress"/>
+						</contentLeft>
+						<contentMiddle>
+						</contentMiddle>
+						<contentRight>
+							<Button text="Confirm" type="Accept" icon="sap-icon://accept"/>
+							<Button text="Close" type="Reject" icon="sap-icon://decline" press="onNavBack"/>
+						</contentRight>
+					</Bar>
+				</footer>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

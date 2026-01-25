@@ -1,0 +1,31 @@
+{
+  "name": "zorder-set-entry",
+  "version": "1.0.0",
+  "description": "Hospital Order Set Entry - Fiori Application",
+  "scripts": {
+    "start": "ui5 serve --port 8080 --open index.html",
+    "build": "ui5 build --all",
+    "serve": "ui5 serve",
+    "serve:dist": "ui5 serve --config ui5-dist.yaml"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.0.0",
+    "@sap/ui5-builder-webide-extension": "^1.1.8",
+    "ui5-middleware-simpleproxy": "^3.0.0"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-middleware-simpleproxy"
+    ]
+  },
+  "keywords": [
+    "ui5",
+    "sapui5",
+    "fiori",
+    "hospital",
+    "order-entry"
+  ],
+  "author": "SIPH Development Team",
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,201 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionEditOrder" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="editOrderSectionPanel">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Edit Order"/>
+				<ToolbarSpacer/>
+				<Button text="Update" type="Accept"/>
+				<Button text="Clear"/>
+				<Button text="Discard" type="Reject"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<content>
+			<l:Grid vSpacing="0" hSpacing="0">
+				<l:content>
+					<VBox width="120%">
+						<!--<HBox>
+							<ToggleButton text="General Drug" press="onPressMODrugType" id="editGeneralDrug" type="Reject" class="sapUiTinyMarginEnd"/>
+							<ToggleButton text="Infusion/Injection" press="onPressMODrugType" id="editInfusion" type="Reject" class="sapUiTinyMarginEnd"/>
+							<ToggleButton text="Infusion/Injection" press="onPressMODrugType" id="editIVFluid" type="Reject" class="sapUiTinyMarginEnd"/>
+						</HBox>-->
+						<HBox>
+							<table:Table width="100%" rows="{jsonmodel>/reviewModel/editMOList}" selectionMode="None" visibleRowCount="9" enableColumnReordering="false"
+								columnHeaderHeight="3" class="sapUiSmallMarginTop sapUiSizeCompact">
+								<table:columns>
+									<table:Column width="6%">
+										<Label text="Actions"/>
+										<table:template>
+											<HBox>
+												<Button icon="sap-icon://sys-minus" press="onOrderDeleteFromList"/>
+												<Button icon="sap-icon://edit" press="onOrderEditDialog"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="18%">
+										<Label text="Order Description"/>
+										<table:template>
+											<HBox>
+												<Text text="{jsonmodel>Motx}" wrapping="false"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="10%">
+										<Label text="Dosage"/>
+										<table:template>
+											<HBox>
+												<Input value="{jsonmodel>Dose}" class="adjustmentsZeroWidthItems">
+													<layoutData>
+														<FlexItemData growFactor="1"/>
+													</layoutData>
+												</Input>
+												<ComboBox value="{jsonmodel>DoseUnit}" class="adjustmentsZeroWidthItems">
+													<core:Item text="ML"/>
+													<layoutData>
+														<FlexItemData growFactor="2"/>
+													</layoutData>
+												</ComboBox>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="10%">
+										<Label text="Admin. Route"/>
+										<table:template>
+											<HBox>
+												<ComboBox items="{ path: 'jsonmodel>/cacheAdmitRoute', sorter: { path: 'Aprouid' }, templateShareable:true }" width="100%" showSecondaryValues="true">
+													<core:ListItem key="{jsonmodel>Aprouid}" text="{jsonmodel>Aprou}" additionalText="{jsonmodel>Descr}"/>
+												</ComboBox>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="3%">
+										<Label text="Skip"/>
+										<table:template>
+											<HBox>
+												<CheckBox selected="{jsonmodel>bolusDose}"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="25%">
+										<Label text="Flow Rate"/>
+										<table:template>
+											<HBox alignItems="Center">
+												<Input value="{jsonmodel>DurstrOut}"></Input>
+												<Select items="{ path: 'jsonmodel>/AddMultipleDialogData/flowrateADRate', templateShareable:true}" width="30%">
+													<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>Unit}"/>
+												</Select>
+												<Text text="/" class="sapUiTinyMarginBeginEnd"/>
+												<Input value="{jsonmodel>Calcdur}"></Input>
+												<Select items="{ path: 'jsonmodel>/AddMultipleDialogData/flowrateDurUnit', templateShareable:true }" width="30%">
+													<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+												</Select>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="3%">
+										<Label text="STAT"/>
+										<table:template>
+											<HBox>
+												<CheckBox selected="{jsonmodel>Moprint}"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="3%">
+										<Label text="PRN"/>
+										<table:template>
+											<HBox>
+												<CheckBox selected="{jsonmodel>Moprn}"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="17%">
+										<Label text="Cycle"/>
+										<table:template>
+											<HBox class="border">
+												<ComboBox items="{ path: 'jsonmodel>/cacheCycle', sorter: { path: 'N1id' }, templateShareable:true }" selectionChange="onCycleSelected" showSecondaryValues="true"
+													width="85px" selectedKey="{jsonmodel>CycleCode}">
+													<core:ListItem key="{jsonmodel>N1id}" text="{jsonmodel>N1id}" additionalText="{jsonmodel>N1ztxt}"/>
+													<layoutData>
+														<FlexItemData growFactor="1"/>
+													</layoutData>
+												</ComboBox>
+												<Input value="{jsonmodel>CycleText}" enabled="false" width="100%" class="border">
+													<layoutData>
+														<FlexItemData growFactor="3"/>
+													</layoutData>
+												</Input>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="10%">
+										<Label text="Duration"/>
+										<table:template>
+											<HBox>
+												<Input value="{jsonmodel>Ordur}" class="adjustmentsZeroWidthItems">
+													<layoutData>
+														<FlexItemData growFactor="1"/>
+													</layoutData>
+												</Input>
+												<Input value="DAY" enabled="false" class="adjustmentsZeroWidthItems">
+													<layoutData>
+														<FlexItemData growFactor="3"/>
+													</layoutData>
+												</Input>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="10%">
+										<Label text="Qty."/>
+										<table:template>
+											<HBox>
+												<Input value="{jsonmodel>Dispquan}" class="adjustmentsZeroWidthItems">
+													<layoutData>
+														<FlexItemData growFactor="1"/>
+													</layoutData>
+												</Input>
+												<Input value="{jsonmodel>Dispquanu}" enabled="false" class="adjustmentsZeroWidthItems">
+													<layoutData>
+														<FlexItemData growFactor="3"/>
+													</layoutData>
+												</Input>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="10%">
+										<Label text="Start. Date"/>
+										<table:template>
+											<HBox>
+												<DatePicker displayFormat="dd/MM/yyyy" placeholder="Enter date" change="onDateFromChangeForMultiDialog" class="paddingLeftTiny"
+													value="{path: 'fromDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+													enabled="{path : 'jsonmodel>/statusModel/MOmode', formatter: '.formatter.setVisibleForStatus'}"/>
+											</HBox>
+										</table:template>
+									</table:Column>
+									<table:Column width="19%">
+										<Label text="Check Condition"/>
+										<table:template>
+											<HBox class="border">
+												<Input value="{jsonmodel>Prncstx}" class="border">
+													<layoutData>
+														<FlexItemData growFactor="1"/>
+													</layoutData>
+												</Input>
+											</HBox>
+										</table:template>
+									</table:Column>
+								</table:columns>
+							</table:Table>
+						</HBox>
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</VBox>
+				</l:content>
+			</l:Grid>
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

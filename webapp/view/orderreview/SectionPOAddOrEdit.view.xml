@@ -1,0 +1,170 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionPOAddOrEdit" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="poSectionPanel" class="sapUiSizeCompact reducePaddingTop">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Physician Order (Max. 117 ตัวอักษร)"/>
+				<ToolbarSpacer/>
+				<!--<Button text="Add/Update" type="Accept" press="onAddMultiplePO"/>-->
+				<!--<Button text="Discard" type="Reject" press="onDiscardMultiplePO"/>-->
+			</OverflowToolbar>
+		</headerToolbar>
+		<l:Grid vSpacing="0" hSpacing="0">
+			<l:content>
+				<VBox width="100%">
+					<!--class="sapUiTinyMarginBottom"-->
+					<!--visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"-->
+					<HBox alignItems="Center">
+						<Label text="Order Description" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"/>
+						<Input placeholder="Search for Physician Order..." visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}" maxLength="117" type="Text"
+							id="inputPOSearch" startSuggestion="1" suggest="handleVHItemDesc" suggestionItemSelected="handleVHPhysicianOrderSelect"
+							showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false" suggestionRows="{/POHelpNameSet}" maxSuggestionWidth="40%"
+							submit="onSubmitPOSearch" class="sapUiTinyMarginBegin">
+							<suggestionColumns>
+								<Column hAlign="Begin" demandPopin="true" width="70%">
+									<Label text="Order Description"/>
+								</Column>
+								<Column hAlign="Begin" demandPopin="true" width="30%">
+									<Label text="Order Type"/>
+								</Column>
+							</suggestionColumns>
+							<suggestionRows>
+								<ColumnListItem class="sapUiSizeCompact" id="poColumnList">
+									<cells>
+										<Text text="{PorderTxt}"/>
+										<Text text="{Porder_typ_txt}"/>
+									</cells>
+								</ColumnListItem>
+							</suggestionRows>
+							<layoutData>
+								<FlexItemData growFactor="0.1"/>
+							</layoutData>
+						</Input>
+						<Button id="sIdFavoritePO" icon="sap-icon://favorite-list" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}" press="onDisplayFavList"
+							class="sapUiTinyMarginBeginEnd"/>
+						<Label text="{i18n>performon}" class="sapUiTinyMarginEnd"/>
+						<DatePicker id="sIdPOPerformOnMass" displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date"
+							minDate="{jsonmodel>/CurrentDate}" dateValue="" class="sapUiTinyMarginEnd"/>
+						<Button text="{i18n>btn.UpdateAll}" press="onUpdateMultiplePO" class="btnBlue sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox>
+						<table:Table rows="{jsonmodel>/reviewModel/editPOList}" selectionMode="None" visibleRowCount="{jsonmodel>/reviewModel/visibleRowCount}"
+							enableColumnReordering="false" columnHeaderHeight="20%" class="sapUiSizeCompact tableHeaderBlue" id="poAddEditTable">
+							<table:columns>
+								<table:Column width="10%">
+									<Label text="Actions" tooltip="Actions" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<Checkbox selected="{jsonmodel>Select}"/>
+											<Button icon="sap-icon://sys-minus" press="onOrderDeleteFromList"/>
+											<Button icon="sap-icon://edit" press="onOrderEditDialog"/>
+											<Button icon="sap-icon://add-favorite" press="fnOnPOAddFavorite"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="37%">
+									<Label text="Order Description" tooltip="Order Description" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<Input id="QuickInputPO" value="{jsonmodel>PorderTxt}" width="100%" placeholder="Search for Physician Order..." maxLength="117" type="Text"
+												startSuggestion="1" suggest="handleVHItemDesc" suggestionItemSelected="handleVHPhysicianOrderQuickSelect" showSuggestion="true"
+												showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="40%" class="blackFont" valueState="{jsonmodel>PorderTxtVS}">
+												<suggestionColumns>
+													<Column hAlign="Begin" demandPopin="true" width="70%">
+														<Label text="Order Description"/>
+													</Column>
+													<Column hAlign="Begin" demandPopin="true" width="30%">
+														<Label text="Order Type"/>
+													</Column>
+												</suggestionColumns>
+												<suggestionRows>
+													<ColumnListItem class="sapUiSizeCompact" id="poItemColumnList">
+														<cells>
+															<Text text="{PorderTxt}"/>
+															<Text text="{Porder_typ_txt}"/>
+														</cells>
+													</ColumnListItem>
+												</suggestionRows>
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+												<customData>
+													<core:CustomData key="myrowdata" value="{parts : [{path : 'jsonmodel>rowTS'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"></core:CustomData>
+												</customData>
+											</Input>
+											<!--<Text text="{jsonmodel>PorderTxt}" wrapping="false"/>-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%">
+									<Label text="{i18n>stat}" tooltip="{i18n>stat}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox enabled="{path : 'jsonmodel>/Mode', formatter: '.formatter.setVisibleForStatus'}" selected="{= ${jsonmodel>Priority} === 1}"
+												select="fnOnSelectedPOCOSTAT"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%">
+									<Label text="{i18n>emergency}" tooltip="{i18n>emergency}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox enabled="{path : 'jsonmodel>/Mode', formatter: '.formatter.setVisibleForStatus'}" selected="{= ${jsonmodel>Priority} === 2}"
+												select="fnOnSelectedPOCOEmergency"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="13%">
+									<Label text="Start Date" tooltip="Start Date" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<DatePicker displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date" class="paddingLeftTiny"
+												minDate="{jsonmodel>/CurrentDate}" dateValue="{jsonmodel>PerformDate}" change="onSubmitTableDuration"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="13%">
+									<Label text="Duration (Day)" tooltip="Duration (Day)" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<Input maxLength="4" value="{jsonmodel>Ordur}" liveChange="onLiveChangeTableIntegerNoZeroOnly">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="45%">
+									<Label text="Comment" tooltip="Comment" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--maxLength="1333"-->
+											<TextArea width="100%" rows="1" value="{jsonmodel>Comment}">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</TextArea>
+											<!--<Input value="{jsonmodel>Comment}" maxLength="256">-->
+											<!--	<layoutData>-->
+											<!--		<FlexItemData growFactor="1"/>-->
+											<!--	</layoutData>-->
+											<!--</Input>-->
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</HBox>
+					<layoutData>
+						<l:GridData span="L12 M12 S12"/>
+					</layoutData>
+				</VBox>
+			</l:content>
+		</l:Grid>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

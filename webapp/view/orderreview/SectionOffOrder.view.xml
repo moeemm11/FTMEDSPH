@@ -1,0 +1,102 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionOffOrder" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="offOrderSectionPanel">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="OFF Order"/>
+				<ToolbarSpacer/>
+				<Button text="Update" type="Accept"/>
+				<Button text="Clear"/>
+				<Button text="Discard" type="Reject"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<content>
+			<l:Grid vSpacing="0" hSpacing="0">
+				<l:content>
+					<VBox>
+						<HBox>
+							<Label text="End Date" class="sapUiTinyMargin"/>
+							<DatePicker id="inputOffOrderEndDate" displayFormat="dd/MM/yyyy" placeholder="Enter date" class="sapUiTinyMarginBegin"
+								value="{path: '/EndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"/>
+							<Label text="End Time" class=" sapUiSmallMarginBegin sapUiTinyMarginTop"/>
+							<TimePicker id="inputOffOrderEndTime" value="{/EndTime}" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="" change="onTimeFromChange"
+								class="sapUiTinyMarginBegin"/>
+							<Label text="End Reason" class="sapUiTinyMargin"/>
+							<Select id="inputOffOrderReason" items="{ path: '/OffOrderReason', sorter: { path: 'Name' } }" class="sapUiTinyMarginBegin">
+								<core:Item key="{ReasonId}" text="{Name}"/>
+							</Select>
+							<layoutData>
+								<l:GridData span="L12 M12 S12"/>
+							</layoutData>
+						</HBox>
+						<HBox>
+						<table:Table width="100%" rows="{jsonmodel>/reviewModel/offOrderList}" selectionMode="None" visibleRowCount="9"
+							enableColumnReordering="false" columnResize="fillBGColor" class="sapUiMediumMarginBegin sapUiSmallMarginTop">
+							<table:columns>
+								<table:Column width="7rem">
+									<Label text="Created Date"/>
+									<table:template>
+										<HBox>
+											<Text text="{jsonmodel>date}" wrapping="false"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="7rem">
+									<Label text="Created Time"/>
+									<table:template>
+										<HBox>
+											<Text text="{jsonmodel>time}" wrapping="false"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="20rem">
+									<Label text="Order"/>
+									<table:template>
+										<HBox>
+											<customData>
+												<core:CustomData key="mydata" value="{jsonmodel>color}" writeToDom="true"></core:CustomData>
+											</customData>
+											<core:Icon class="sapUiTinyMargin" color="#95adcf" src="sap-icon://stethoscope" visible="{= ${jsonmodel>type} === 'PO'}"/>
+											<core:Icon class="sapUiTinyMargin" color="#95adcf" src="sap-icon://clinical-order" visible="{= ${jsonmodel>type} === 'CO'}"/>
+											<core:Icon class="sapUiTinyMargin" color="#c3d2e6" src="sap-icon://pharmacy" visible="{= ${jsonmodel>type} === 'MO'}"/>
+											<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+												<Text text="{jsonmodel>line1}" class="boldFont"/>
+												<Text text="{jsonmodel>line2}"/>
+											</VBox>
+											<VBox visible="{= ${jsonmodel>type} !== 'MO'}">
+												<Text text="{jsonmodel>line1}" class="sapUiTinyMarginTop"/>
+											</VBox>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="15rem">
+									<Label text="Comment"/>
+									<table:template>
+										<Text text="{jsonmodel>comment}" wrapping="false"/>
+									</table:template>
+								</table:Column>
+								<table:Column width="9rem">
+									<Label text="Issue By"/>
+									<table:template>
+										<HBox>
+											<Text text="{jsonmodel>issueBy}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+			
+							</table:columns>
+						</table:Table>
+						</HBox>
+						<layoutData>
+								<l:GridData span="L12 M12 S12"/>
+							</layoutData>
+					</VBox>
+				</l:content>
+			</l:Grid>
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

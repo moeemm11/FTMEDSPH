@@ -1,0 +1,86 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:common="sap.ui.commons" xmlns:core="sap.ui.core">
+	<Dialog id="SubstituteDrugDialog" title="Substitute Drug" stretchOnPhone="true" stretch="false" draggable="false" contentWidth="80%"
+		contentHeight="auto" afterClose="closeSubstituteDrugDialog">
+		<!--contentHeight="70%"-->
+		<buttons>
+			<Button icon="sap-icon://accept" text="Update" press="onSubmitDrugSub" type="Emphasized"/>
+			<Button icon="sap-icon://decline" text="Cancel" press="closeSubstituteDrugDialog"/>
+		</buttons>
+		<content>
+			<table:TreeTable id="TreeTableSubstituteDrug" selectionMode="None" enableSelectAll="false" width="100%"
+				rows="{path:'jsonmodel>/dataForSubstituteDrug', parameters: {arrayNames:['children']}}" class="sapUiSizeCompact tableHeaderBlue">
+				<table:columns>
+					<table:Column width="4%">
+						<table:template>
+							<FlexBox width="100%">
+								<HBox justifyContent="Center" visible="{= ${jsonmodel>Hierarchy} === 'first'}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInDrugSub" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+										visible="{= !${jsonmodel>isFolder}}"/>
+									<!--visible="{= ${jsonmodel>isFolder} &amp;&amp; ${jsonmodel>IvFlag} !== 'X' &amp;&amp; ${jsonmodel>InactiveFlag} !== 'X'}"-->
+									<core:Icon src="sap-icon://custom/folder-open" color="#F8D775" visible="{= ${jsonmodel>isFolder} &amp;&amp; ${jsonmodel>hasDrugSub}}"
+										class="sapUiTinyMarginTop sapUiTinyMarginEnd"/>
+									<core:Icon src="sap-icon://cancel" tooltip="{i18n>tooltipDrugInactive}"
+										visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; ${jsonmodel>hasDrugSub}}" class="sapUiTinyMarginTop redFont"/>
+									<core:Icon src="sap-icon://pharmacy" color="#3099b9" visible="{= ${jsonmodel>Pharmacy} === 'X'}" class="sapUiTinyMarginTop"/>
+									<core:Icon src="sap-icon://cancel" tooltip="{i18n>tooltipDrugInactive}"
+										visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; !${jsonmodel>hasDrugSub}}" class="sapUiTinyMarginTop sapUiTinyMarginBegin redFont"/>
+								</HBox>
+								<HBox justifyContent="End" visible="{= ${jsonmodel>Hierarchy} === 'second'}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInDrugSub" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+										visible="{= !${jsonmodel>isFolder}}"/>
+									<core:Icon src="sap-icon://custom/folder-open" color="#F8D775"
+										visible="{= ${jsonmodel>isFolder} &amp;&amp; ${jsonmodel>IvFlag} !== 'X' &amp;&amp; ${jsonmodel>InactiveFlag} !== 'X'}"
+										class="sapUiTinyMarginTop"/>
+									<core:Icon src="sap-icon://cancel" tooltip="{i18n>tooltipDrugInactive}"
+										visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; ${jsonmodel>hasDrugSub}}" class="sapUiTinyMarginTop redFont"/>
+									<core:Icon src="sap-icon://pharmacy" color="#3099b9" visible="{= ${jsonmodel>Pharmacy} === 'X'}" class="sapUiTinyMarginTop "/>
+									<core:Icon src="sap-icon://cancel" visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; !${jsonmodel>hasDrugSub}}"
+										class="sapUiTinyMarginTop sapUiTinyMarginBegin redFont"/>
+								</HBox>
+								<HBox justifyContent="End" visible="{= !${jsonmodel>isFolder}}" width="100%">
+									<common:TriStateCheckBox change="onTCBSelectInDrugSub" selectionState="{jsonmodel>triCBState}" visible="{= !${jsonmodel>isFolder}}"/>
+									<core:Icon src="sap-icon://custom/folder-open" color="#F8D775"
+										visible="{= ${jsonmodel>isFolder} &amp;&amp; ${jsonmodel>IvFlag} !== 'X' &amp;&amp; ${jsonmodel>InactiveFlag} !== 'X'}"
+										class="sapUiTinyMarginTop"/>
+									<core:Icon src="sap-icon://cancel" tooltip="{i18n>tooltipDrugInactive}"
+										visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; ${jsonmodel>hasDrugSub}}" class="sapUiTinyMarginTop redFont"/>
+									<core:Icon src="sap-icon://pharmacy" color="#3099b9" visible="{= ${jsonmodel>Pharmacy} === 'X'}" class="sapUiTinyMarginTop"/>
+									<core:Icon src="sap-icon://cancel" tooltip="{i18n>tooltipDrugInactive}"
+										visible="{= ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; !${jsonmodel>hasDrugSub}}" class="sapUiTinyMarginTop sapUiTinyMarginBegin redFont"/>
+								</HBox>
+							</FlexBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="30%">
+						<Label text="Medication Order" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<customData>
+									<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+								</customData>
+								<HBox visible="true">
+									<Text text="{jsonmodel>Motx}"/>
+								</HBox>
+							</HBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="30%">
+						<Label text="Dosage" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<Text text="{jsonmodel>Reason}" visible="{= ${jsonmodel>Hierarchy} === 'first'}" class="redFont"/>
+								<!--<Text text="{jsonmodel>Reason}"-->
+								<!--	visible="{= ${jsonmodel>isFolder} &amp;&amp; ${jsonmodel>InactiveFlag} === 'X' &amp;&amp; !${jsonmodel>hasDrugSub}}" class="redFont"/>-->
+								<!--<Text text="{jsonmodel>Reason}"-->
+								<!--	visible="{= ${jsonmodel>isFolder} &amp;&amp; !(${jsonmodel>InactiveFlag} === 'X' &amp;&amp; !${jsonmodel>hasDrugSub})}" class=""/>-->
+								<Text text="{jsonmodel>RouteDesc}" visible="{= !${jsonmodel>isFolder}}"/>
+								<Text text="{jsonmodel>Dosemng}" visible="{= !${jsonmodel>isFolder}}"/>
+							</HBox>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:TreeTable>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

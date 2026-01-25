@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <layout:Grid vSpacing="0" hSpacing="0" class="sapUiTinyMarginBeginEnd">
+		<layout:content>
+			<HBox>
+				<layout:Grid vSpacing="0" hSpacing="0">
+					<layout:content>
+						<VBox>
+							<HBox><Text text="Name:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Fullname}"/></HBox>
+							<HBox><Text text="Patient No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Patnr}"/></HBox>
+							<HBox><Text text="Case No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Falnr}"/></HBox>
+							<HBox><Text text="DoB:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Dob}"/>
+								<Text text="Age:" class="boldFont sapUiSmallMarginBeginEnd"/><Text text=" {jsonmodel>/patientInfo/Age}"/></HBox>
+							<layoutData>
+								<layout:GridData span="L7 M7 S7"/>
+							</layoutData>
+						</VBox>
+						<VBox>
+							<HBox><Text text="Date Time:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+							<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+							<HBox>
+								<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+							</HBox>
+							<HBox>
+								<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+							</HBox>
+							<HBox>
+								<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+									text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+							</HBox>
+							<layoutData>
+								<layout:GridData span="L5 M5 S5"/>
+							</layoutData>
+						</VBox>
+						<VBox>
+							<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true" class="redFont"/></HBox>
+							<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}" class="redFont"/></HBox>
+							<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="redFont"/></HBox>
+							<layoutData>
+								<layout:GridData span="L12 M12 S12"/>
+							</layoutData>
+						</VBox>
+					</layout:content>
+				</layout:Grid>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</HBox>
+		</layout:content>
+	</layout:Grid>
+</core:FragmentDefinition>

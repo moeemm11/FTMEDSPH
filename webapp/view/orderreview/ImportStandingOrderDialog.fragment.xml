@@ -1,0 +1,73 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Dialog id="ImportStandingOrderDialog" title="Import Standing Order" stretchOnPhone="false" stretch="true" draggable="false"
+		contentWidth="95%" contentHeight="95%" afterClose="closeImportStdOrdDialog">
+		<buttons>
+			<!--onImportOrderSet-->
+			<Button icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" text="Import" type="Emphasized" press="importStdOrdToMainTable"/>
+			<Button icon="sap-icon://decline" text="Close" press="closeImportStdOrdDialog"/>
+		</buttons>
+		<content>
+			<!--initialDetail="detail" initialMaster="master"-->
+			<SplitApp id="SplitAppDemo">
+				<detailPages>
+					<Page id="detailPageId" backgroundDesign="Solid" title="Order Set Detail">
+						<content>
+							<VBox id="orderSetDetailHeader" alignContent="Center" alignItems="Center" class="sapUiSmallMarginBegin"
+								visible="{jsonmodel>/orderSetMasterDetail/Visible}">
+								<HBox class="">
+									<Text id="importedOrderSetName" text="{jsonmodel>/orderSetMasterDetail/OrdersetName}" class="bigFontForOrderSetHeader sapUiTinyMarginTop"/>
+									<RatingIndicator id="ordersetFav" value="{jsonmodel>/orderSetMasterDetail/OrdersetFavorite}"
+									maxValue="1" class="sapUiTinyMarginBegin sapUiSmallMarginTop" iconSize="15px" tooltip="Favorite" change="onChangeFavorite"/>
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</HBox>
+								<HBox class="">
+									<Text id="importedOrderSetDesc" text="{jsonmodel>/orderSetMasterDetail/OrdersetDesc}"/>
+									<Text text="Version " class="sapUiTinyMarginBegin"/>
+									<Text id="importedOrderSetVersion" text="{jsonmodel>/orderSetMasterDetail/OrdersetVersion}" class="sapUiTinyMarginBegin"/>
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</HBox>
+								<layoutData>
+									<layout:GridData span="L12 M12 S12"/>
+								</layoutData>
+							</VBox>
+							<core:Fragment id="ImportStandingOrderDetails" fragmentName="com.siph.orderset.entry.view.orderreview.ImportStandingOrderDetails" type="XML"/>
+						</content>
+						<footer>
+							<Bar>
+								<contentMiddle>
+									<Button icon="sap-icon://back-to-top" text="Top" id="segmentTOP" press="onSegmentSelect"/>
+									<Button icon="sap-icon://stethoscope" text="Physician" id="segmentPO" press="onSegmentSelect"/>
+									<Button icon="sap-icon://clinical-order" text="Clinical" id="segmentCO" press="onSegmentSelect"/>
+									<Button icon="sap-icon://pharmacy" text="Medication" id="segmentMO" press="onSegmentSelect"/>
+								</contentMiddle>
+							</Bar>
+						</footer>
+					</Page>
+				</detailPages>
+				<masterPages>
+					<!--backgroundDesign="List" -->
+					<Page title="Order Set Master" icon="sap-icon://action" class="sapUiStdPage">
+						<subHeader>
+							<Bar id="headerBar">
+								<contentMiddle>
+									<SearchField id="importStdSearchField" showRefreshButton="{= !${device>/support/touch} }" width="100%" search="onOrdHeaderSetSearch"></SearchField>
+								</contentMiddle>
+							</Bar>
+						</subHeader>
+						<content>
+							<!--<List id="masterList" itemPress="onItemPress" mode="SingleSelectMaster"></List>-->
+							<Tree id="masterList" itemPress="onItemPress"/>
+						</content>
+						<dependents>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+						</dependents>
+					</Page>
+				</masterPages>
+			</SplitApp>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

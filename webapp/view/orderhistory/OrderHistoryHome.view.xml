@@ -1,0 +1,101 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+          xmlns:common="sap.ui.commons" xmlns:layout="sap.ui.layout" xmlns:select="sap.m.Select" 
+	controllerName="com.siph.orderset.entry.controller.orderhistory.OrderHistoryHome" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="Standing Order History"
+				showNavButton="{parts : [{path : 'jsonmodel>/patientDetail'}], formatter: '.formatter.isLaunchpadMode'}" navButtonPress="onNavBack">
+				<content>
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<layout:Grid vSpacing="0">
+										<layout:content>
+											<VBox>
+												<HBox><Text text="Name:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Fullname}"/></HBox>
+												<HBox><Text text="Patient No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Patnr}"/></HBox>
+												<HBox><Text text="Case No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Falnr}"/></HBox>
+												<HBox><Text text="DoB:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Dob}"/>
+													<Text text="Age:" class="boldFont sapUiSmallMarginBeginEnd"/><Text text=" {jsonmodel>/patientInfo/Age}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Date:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+												<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+												<HBox>
+													<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+													<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+												</HBox>
+												<HBox>
+													<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+														text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+												</HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true"/></HBox>
+												<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}"/></HBox>
+												<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L12 M12 S12"/>
+												</layoutData>
+											</VBox>
+										</layout:content>
+									</layout:Grid>
+									<layoutData>
+										<layout:GridData span="L10 M10 S10"/>
+									</layoutData>
+								</HBox>
+								<Image
+									src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+									width="125px">
+									<layoutData>
+										<layout:GridData span="L2 M2 S2"/>
+									</layoutData>
+								</Image>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<Panel id="FilterPanel">
+						<Toolbar height="3rem">
+							<ToolbarSpacer/>
+							<Select id="listPeriod" change="onFilterPeriodChange" visible="true">
+								<core:Item key="1" text="Since Yesterday"/>
+								<core:Item key="2" text="In Past 3 Days"/>
+								<core:Item key="3" text="In Past Week"/>
+								<core:Item key="4" text="In Past 2 Weeks"/>
+								<core:Item key="5" text="In Past Month"/>
+								<core:Item key="6" text="In Past 3 Months"/>
+								<core:Item key="7" text="In Past 6 Months"/>
+								<core:Item key="8" text="In Past Year"/>
+								<core:Item key="9" text="Overall"/>
+							</Select>
+						</Toolbar>
+						<IconTabBar id="IconTabBar" expandable="false" class="sapUiResponsiveContentPadding" 
+						            select="onIconTabBarSelect" >
+							<items>
+								<IconTabFilter text="Order History" key="OrdHist">
+									<core:Fragment fragmentName="com.siph.orderset.entry.view.orderhistory.OrdHistoryDialog" type="XML"/>
+								</IconTabFilter>
+								<IconTabFilter text="Standing Order" key="StandingOrd">
+									<core:Fragment fragmentName="com.siph.orderset.entry.view.orderhistory.StdOrdDialog" type="XML"/>
+								</IconTabFilter>
+								<IconTabFilter text="Reviewed Order" key="RevOrd">
+									<core:Fragment fragmentName="com.siph.orderset.entry.view.orderhistory.ReviewedOrdDialog" type="XML"/>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</Panel>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

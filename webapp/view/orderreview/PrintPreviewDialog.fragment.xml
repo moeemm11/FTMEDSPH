@@ -1,0 +1,58 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <Dialog id="PrintPreviewDialog" 
+			title="Document Selection" 
+			stretchOnPhone="true" 
+			stretch="false"
+			draggable="false"
+			contentWidth="490px"
+			contentHeight="150px"
+			afterClose="closePrintPreviewDialog"
+			>
+  	<buttons>
+      <Button  icon="sap-icon://print" text="Print" press="onPrintPreview" type="Emphasized"/>
+      <Button  icon="sap-icon://decline" text="Close" press="closePrintPreviewDialog" />
+	</buttons>
+	<content>
+		<form:SimpleForm layout="ResponsiveGridLayout">
+			<form:content>
+				<Label text="Document Type" class="sapUiTinyMarginTop">
+					<layoutData>
+			          <l:GridData span="L3 M3 S3"/>
+			        </layoutData>
+				</Label>
+				<Select>
+					<core:Item key="1" text="Current Order"/>
+					<core:Item key="2" text="TO-BE Order"/>
+					<layoutData>
+			          <l:GridData span="L9 M9 S9"/>
+			        </layoutData>
+				</Select>
+				<Label text="Date From" class="sapUiTinyMarginTop">
+					<layoutData>
+			          <l:GridData span="L3 M3 S3"/>
+			        </layoutData>
+				</Label>
+				<DatePicker displayFormat="dd MMM yyyy">
+					<layoutData>
+			          <l:GridData span="L9 M9 S9"/>
+			        </layoutData>
+				</DatePicker>
+				<Label text="Date To" class="sapUiTinyMarginTop">
+					<layoutData>
+			          <l:GridData span="L3 M3 S3"/>
+			        </layoutData>
+				</Label>
+				<DatePicker displayFormat="dd MMM yyyy">
+					<layoutData>
+			          <l:GridData span="L9 M9 S9"/>
+			        </layoutData>
+				</DatePicker>
+			</form:content>
+		</form:SimpleForm>
+	</content>
+  </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,260 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns:dnd="sap.ui.core.dnd" xmlns="sap.m">
+	<Dialog id="sIdManageFavorite" title="{i18n>title.Favorite}" stretchOnPhone="false" stretch="false" draggable="false" contentWidth="80%"
+		contentHeight="auto" afterClose="closeFavoriteListDialog">
+		<!--contentHeight="80%"-->
+		<buttons>
+			<!--onImportOrderSet-->
+			<Button icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" text="{i18n>btn.Import}" type="Accept" press="fnOnImportFavListDialog"/>
+			<Button icon="sap-icon://decline" text="{i18n>btn.Cancel}" type="Reject" press="closeFavListDialog"/>
+		</buttons>
+		<content>
+			<Panel>
+				<!--<layout:Grid vSpacing="0" hSpacing="0">-->
+				<!--<layout:content>-->
+				<!--<HBox>-->
+				<!--<layout:Grid vSpacing="0">-->
+				<!--<layout:content>-->
+				<!--<VBox class="sapUiSmallMargin"></VBox>-->
+				<!--<layoutData>-->
+				<!--	<layout:GridData span="L12 M12 S12"/>-->
+				<!--</layoutData>-->
+				<!--		</HBox>-->
+				<!--	</layout:content>-->
+				<!--</layout:Grid>-->
+			</Panel>
+			<layout:Splitter height="100%">
+				<table:Table id="sIdTableSubGroup" width="100%" rows="{jsonmodel>/SubFolder}" selectionMode="Single" visibleRowCount="10"
+					visibleRowCountMode="Fixed" selectionBehavior="RowOnly" firstVisibleRowChanged="onFirstVisibleRowChanged" enableColumnReordering="false"
+					rowSelectionChange="fnOnRowFavSubGroupChange" class="sapUiSizeCompact tableHeaderBlue" alternateRowColors="false" fixedRowCount="1">
+					<table:extension>
+						<OverflowToolbar>
+							<Title level="H1" text="{i18n>subGroup}" class="boldFont"/>
+							<Button text="{i18n>btn.NewGroup}" icon="sap-icon://add-folder" press="fnOnNewGroupFavorite">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<ToolbarSpacer/>
+							<Button text="{i18n>btn.SaveFavorite}" icon="sap-icon://save" press="fnOnSaveFavorite">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+						</OverflowToolbar>
+					</table:extension>
+					<table:columns>
+						<table:Column width="85%">
+							<Label text="{i18n>groupName}" class="whiteBoldFont"/>
+							<table:template>
+								<VBox width="100%">
+									<Input id="sIdFolderName" value="{jsonmodel>Folder}" width="80%" liveChange="fnOnLiveChangeFolderName"
+										visible="{parts : [{path : 'jsonmodel>Folder'}, {path : 'jsonmodel>Indicator'}], formatter: '.formatter.isNotFavoriteGroupGeneral'}"
+										editable="{jsonmodel>editable}" valueState="{jsonmodel>state}">
+										<customData>
+											<core:CustomData key="focusfav" value="{parts : [{path : 'jsonmodel>DocfavId'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"/>
+										</customData>
+									</Input>
+									<Text text="{jsonmodel>Folder}"
+										visible="{parts : [{path : 'jsonmodel>Folder'}, {path : 'jsonmodel>Indicator'}], formatter: '.formatter.isFavoriteGroupGeneral'}">
+										<!--<customData>-->
+										<!--	<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"-->
+										<!--		writeToDom="true"/>-->
+										<!--</customData>-->
+									</Text>
+								</VBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="15%">
+							<Label text="" class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<ToggleButton id="sIdFavOrderEditBTN" icon="sap-icon://edit-outside"
+										visible="{parts : [{path : 'jsonmodel>Folder'}, {path : 'jsonmodel>Indicator'}], formatter: '.formatter.isNotFavoriteGroupGeneral'}"
+										enabled="{jsonmodel>forceEnabled}" class="btnDisplayEditOffColor" pressed="{jsonmodel>editable}"/>
+									<ToggleButton id="sIdFavOrderDeleteBTN" icon="sap-icon://delete" tooltip="{i18n>tooltipOrdHistFavDelete}"
+										pressed="{parts : [{path : 'jsonmodel>Indicator'}], formatter: '.formatter.isDeletefromIndicator'}"
+										visible="{parts : [{path : 'jsonmodel>Folder'}, {path : 'jsonmodel>Indicator'}], formatter: '.formatter.isNotFavoriteGroupGeneral'}"
+										press="fnOnFavSubGroupDelete" enabled="true" class="btnDisplayEditOffColor"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+					<table:dragDropConfig>
+						<dnd:DropInfo groupName="moveToTableSubGroup" targetAggregation="rows" dropPosition="On" drop="onDropTableSubGroup"/>
+					</table:dragDropConfig>
+					<table:layoutData><layout:SplitterLayoutData size="40%"/></table:layoutData>
+				</table:Table>
+				<VBox justifyContent="Center" class="sapUiTinyMarginBeginEnd">
+					<!--<Button class="sapUiTinyMarginBottom" icon="sap-icon://navigation-right-arrow" tooltip="Move to selected" press="moveToTable2"/>-->
+					<!--<Button icon="sap-icon://navigation-left-arrow" tooltip="Move to available" press="moveToTable1"/>-->
+				</VBox>
+				<table:Table id="sIdTableFavItem" width="100%" rows="{jsonmodel>/FavoriteItems}" selectionMode="None" visibleRowCount="10"
+					firstVisibleRowChanged="onFirstVisibleRowChanged" enableColumnReordering="false" class="sapUiSizeCompact tableHeaderBlue"
+					alternateRowColors="false">
+					<table:extension>
+						<OverflowToolbar>
+							<Title level="H1" text="{i18n>favoriteItems}" class="boldFont"/>
+							<Button text="{i18n>btn.Delete}" icon="sap-icon://delete" tooltip="{i18n>tooltipOrdHistFavDelete}" press="fnOnDeleteFavItem">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button text="{i18n>btn.SelectAll}" icon="sap-icon://multiselect-all" press="fnOnSelectAll">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button text="{i18n>btn.DeSelectAll}" icon="sap-icon://multiselect-none" press="fnOnDeSelectAll">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+						</OverflowToolbar>
+					</table:extension>
+					<table:columns>
+						<table:Column width="8%">
+							<Label text="{i18n>select}" class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<Checkbox selected="{jsonmodel>Select}" select="fnOnSelectedFavorite" enabled="true"/>
+									<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#9C9C9C" src="sap-icon://disconnected"
+										visible="{= ${jsonmodel>DrugInactiveInd} === 'X'}" tooltip="{i18n>tooltipDrugInactive}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%">
+							<Label text="{i18n>orderDescription}" class="whiteBoldFont"/>
+							<table:template>
+								<HBox alignItems="Center">
+									<core:Icon src="sap-icon://delete" tooltip="{i18n>tooltipOrdHistFavDelete}" color="red" visible="{= ${jsonmodel>Indicator} === 'D'}"
+										class="sapUiTinyMargin"/>
+									<Text text="{jsonmodel>PorderTxt}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'PO'}"></Text>
+									<VBox visible="{= ${jsonmodel>/FavHeader/OrderType} === 'CO'}">
+										<Text text="{jsonmodel>ServiceText}"></Text>
+									</VBox>
+									<Text text="{jsonmodel>DrugName}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}"></Text>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}">
+							<Label text="{i18n>dosage}" class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<!--<Text text="{jsonmodel>Dose}"></Text>-->
+									<Text text="{jsonmodel>descrText}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="10%" visible="{= ${jsonmodel>/FavHeader/OrderType} !== 'CO'}">
+							<Label
+								text="{parts : [{path : 'jsonmodel>/FavHeader/OrderType'}, {path : 'i18n>durationQty'}, {path : 'i18n>durationPO'}], formatter: '.formatter.columnTextFromMode'}"
+								class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<!--<Text text="{jsonmodel>Ordur} DAY" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'PO'}"></Text>-->
+									<Text text="{parts : [{path : 'jsonmodel>Ordur'}, { value: 'DAY' } ], formatter: '.formatter.fnDisplayDuration'}"
+										visible="{= ${jsonmodel>/FavHeader/OrderType} === 'PO'}"></Text>
+									<!--<Text text="{jsonmodel>Ordur} {jsonmodel>OrduruDesc}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}"></Text>-->
+									<!--
+									<Text text="{parts : [{path : 'jsonmodel>Ordur'}, {path : 'jsonmodel>OrduruDesc'} ], formatter: '.formatter.fnDisplayDuration'}"
+										visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}"></Text>
+									-->
+									<Text
+										text="{parts : [{path : 'jsonmodel>Ordur'},{path : 'jsonmodel>OrduruDesc'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.formatDurationAndIssueQtyRemoveZero'}"
+										visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}"></Text>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%">
+							<Label
+								text="{parts : [{path : 'jsonmodel>/FavHeader/OrderType'}, {path : 'i18n>checkCondition'}, {path : 'i18n>comment'}], formatter: '.formatter.columnTextFromMode'}"
+								class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<!--<Text text="{jsonmodel>CheckCondition}"></Text>-->
+									<Text text="{jsonmodel>CommentTxt}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'PO'}"></Text>
+									<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'CO'}"></Text>
+									<Text text="{jsonmodel>Prncstx}" visible="{= ${jsonmodel>/FavHeader/OrderType} === 'MO'}"></Text>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+					<table:dragDropConfig>
+						<dnd:DragInfo groupName="moveToTableSubGroup" sourceAggregation="rows" dragStart="onDragFavItemStart"/>
+						<dnd:DropInfo groupName="moveToTableSubGroup" drop="onDropTableSubGroup"/>
+					</table:dragDropConfig>
+					<table:layoutData><layout:SplitterLayoutData size="58%"/></table:layoutData>
+				</table:Table>
+			</layout:Splitter>
+			<VBox visible="false">
+				<Button icon="sap-icon://sort-ascending" class="sapUiLargeMarginBegin sapUiMediumMarginTop"/>
+				<Button icon="sap-icon://sort-descending" class="sapUiMediumMarginTop"/>
+				<HBox class="sapUiLargeMarginBegin sapUiSmallMarginTop">
+					<table:Table id="FavListTable" width="100%" rows="{jsonmodel>/reviewModel/favoriteList}" selectionMode="Single" visibleRowCount="5"
+						enableColumnReordering="false" class="sapUiSizeCompact">
+						<table:columns class="coloredTable">
+							<table:Column width="30%">
+								<Label text="Name"/>
+								<table:template>
+									<HBox>
+										<Text text="{jsonmodel>name}" wrapping="false" class="boldFont"/>
+									</HBox>
+								</table:template>
+							</table:Column>
+							<table:Column id="favListDosage" width="30%">
+								<Label text="Dosage"/>
+								<table:template>
+									<Text text="{jsonmodel>dosage}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="10%">
+								<Label text="Duration"/>
+								<table:template>
+									<Text text="{jsonmodel>duration}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="30%">
+								<Label text="Check Condition"/>
+								<table:template>
+									<Text text="{jsonmodel>checkcon}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+						</table:columns>
+					</table:Table>
+				</HBox>
+			</VBox>
+			<Tree id="favTree" visible="false" mode="MultiSelect" items="{jsonmodel>/reviewModel/favoriteList}">
+				<dragDropConfig>
+					<dnd:DragDropInfo sourceAggregation="items" targetAggregation="items" dragStart="onTreeDragStart" drop="onTreeDrop"
+						dropPosition="OnOrBetween"/>
+				</dragDropConfig>
+				<headerToolbar>
+					<OverflowToolbar>
+						<Button text="New Folder" icon="sap-icon://add-folder" press="onAddNewFavFolder"/>
+						<Button text="Delete" icon="sap-icon://delete"/>
+						<Button text="Save Favorites" icon="sap-icon://save"/>
+						<ToolbarSpacer/>
+						<Button text="Expand All" icon="sap-icon://expand-all"/>
+						<Button text="Collapse All" icon="sap-icon://collapse-all"/>
+					</OverflowToolbar>
+				</headerToolbar>
+				<CustomTreeItem>
+					<HBox visible="{= !${jsonmodel>isFolder}}">
+						<Text text="{jsonmodel>name}|"/>
+						<Text text="{jsonmodel>dosage}|"/>
+						<Text text="{jsonmodel>duration}"/>
+					</HBox>
+					<HBox visible="{jsonmodel>isFolder}" width="100%">
+						<core:Icon src="sap-icon://folder" class="sapUiTinyMargin"/>
+						<Input value="{jsonmodel>name}" maxLength="50">
+							<layoutData>
+								<FlexItemData growFactor="1" maxWidth="400px"/>
+							</layoutData>
+						</Input>
+					</HBox>
+				</CustomTreeItem>
+			</Tree>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

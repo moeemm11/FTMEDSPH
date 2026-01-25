@@ -1,0 +1,126 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="ReviewActiveOrderDialog" title="Review Orders" stretchOnPhone="false" stretch="false" draggable="true" contentWidth="50%"
+		contentHeight="50%" afterClose="onMODialogClose" class="bgWhite">
+		<buttons>
+			<Button icon="sap-icon://accept" type="Accept" text="Approve" press="onApprRevOrdDialog" id="ApprRevButtonText" visible="true"/>
+			<Button icon="sap-icon://decline" type="Reject" text="Close" press="closeReviewActiveOrderDialog"/>
+		</buttons>
+		<OverflowToolbar>
+			<Button text="Pre-Print" icon="sap-icon://print" class="btnBrown" press="onPrintPreviewRevOrderDialog">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Button>
+			<Button text="Select All" press="onRevOrderSelectAll"/>
+			<Button text="Deselect All" press="onRevOrderDeSelectAll"/>
+			<ToolbarSpacer/>
+			<Text text="{i18n>autoOff}" class="redFont sapUiTinyMarginEnd"/>
+		</OverflowToolbar>
+		<content>
+			<table:Table id="RevTable" width="100%" rows="{jsonmodel>/reviewModel/RevList}" selectionMode="None" visibleRowCount="9"
+				enableColumnReordering="false" columnResize="fillBGColor" class="sapUiSizeCompact tableHeaderBlue" alternateRowColors="false">
+				<table:columns>
+					<table:Column width="1.5rem" hAlign="Center">
+						<Label text="Action" class="whiteBoldFont"/>
+						<table:template>
+							<VBox alignContent="Center">
+								<checkbox selected="{jsonmodel>sel}"/>
+							</VBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="2rem">
+						<Label text="Date" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<customData>
+									<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+								</customData>
+								<Text text="{jsonmodel>date}" wrapping="false"/>
+							</HBox>
+						</table:template>
+					</table:Column>
+					<table:Column width="1.5rem">
+						<Label text="Time" class="whiteBoldFont"/>
+						<table:template>
+							<HBox>
+								<Text text="{jsonmodel>time}" wrapping="false"/>
+							</HBox>
+						</table:template>
+					</table:Column>
+				</table:columns>
+				<table:Column width="23%">
+					<Label text="Continuous Order" class="whiteBoldFont"/>
+					<table:template>
+						<HBox>
+							<customData>
+								<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+							</customData>
+							<core:Icon class="sapUiTinyMargin" color="#4aa72c" src="sap-icon://stethoscope" visible="{= ${jsonmodel>type} === 'PO'}"/>
+							<core:Icon class="sapUiTinyMargin" color="#b8860b" src="sap-icon://clinical-order" visible="{= ${jsonmodel>type} === 'CO'}"/>
+							<core:Icon class="sapUiTinyMargin" color="#3099b9" src="sap-icon://pharmacy" visible="{= ${jsonmodel>type} === 'MO'}"/>
+							<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+								<!--<Text text="{jsonmodel>Motx}" class="boldFont">-->
+								<Text text="{jsonmodel>DrugName}" class="boldFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+								<!--<Text text="{jsonmodel>descrText} {jsonmodel>AdminPeriod}" class="greyFont"/>-->
+								<Text text="{jsonmodel>descrText}" class="greyFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+								<Text text="{jsonmodel>Prncstx}" visible="{= ${jsonmodel>Prncstx} !== ''}" class="greyFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+							</VBox>
+							<VBox visible="{= ${jsonmodel>type} === 'PO'}">
+								<Text text="{jsonmodel>PorderTxt}" class="sapUiTinyMarginTop boldFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+								<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+								<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+							</VBox>
+							<VBox visible="{= ${jsonmodel>type} === 'CO'}">
+								<Text text="{jsonmodel>line1}" class="boldFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+								<Text text="{jsonmodel>line2}" class="greyFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+								<!--<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont">-->
+								<Text text="{jsonmodel>Subtitle}" visible="{= ${jsonmodel>Subtitle} !== ''}" class="greyFont">
+									<customData>
+										<core:CustomData key="active" value="{parts : [{path : 'jsonmodel>ActiveFlag'}], formatter: '.formatter.setColorInactive'}"
+											writeToDom="true"/>
+									</customData>
+								</Text>
+							</VBox>
+						</HBox>
+					</table:template>
+				</table:Column>
+			</table:Table>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

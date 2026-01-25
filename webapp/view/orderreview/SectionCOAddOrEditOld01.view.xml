@@ -1,0 +1,245 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionCOAddOrEdit" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="moSectionPanel">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Clinical Order"/>
+				<ToolbarSpacer/>
+				<Button text="Add/Update" type="Accept"/>
+				<Button text="Clear"/>
+				<Button text="Discard" type="Reject"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<!--Hidden Fields-->
+		<content>
+			<Input id="hiddenMode" type="Text" visible="false"/>
+			<form:SimpleForm layout="ResponsiveGridLayout" editable="true" columnsL="1">
+				<form:content>
+					<!--Line1: Search-->
+					<!-- No need -->
+					<!--Line2: Order Description-->
+					<Label text="Description">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCODesc" class="bigBlackFont" enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}"
+						placeholder="Search for Clinical Order..." startSuggestion="2" suggest="multiHandleVHItemDesc"
+						suggestionItemSelected="handleVHClinicalOrderQuickSelect" showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false"
+						maxSuggestionWidth="50%" maxLength="50">
+						<suggestionColumns class="sapUiSizeCompact">
+							<Column hAlign="Begin" width="45%" demandPopin="true">
+								<Label text="Order Description"/>
+							</Column>
+							<Column hAlign="Begin" width="20%" demandPopin="true">
+								<Label text="Service Code"/>
+							</Column>
+							<Column hAlign="Begin" width="35%" demandPopin="true">
+								<Label text="Group Hierarchy"/>
+							</Column>
+						</suggestionColumns>
+						<dependents>
+							<ColumnListItem class="sapUiSizeCompact" id="coColumnList">
+								<cells>
+									<Text text="{Ktext}"/>
+									<Text text="{Talst}"/>
+									<Text text="{Hierarchy}"/>
+								</cells>
+							</ColumnListItem>
+						</dependents>
+						<layoutData>
+							<l:GridData span="L11 M11 S11"/>
+						</layoutData>
+					</Input>
+					<!--Line3: Service Code&Order Type-->
+					<Label text="Service Code">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOServiceCode" maxLength="10" enabled="false">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Input>
+					<Label text="Order Type">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOOrderTypeDesc" maxLength="30" enabled="false">
+						<layoutData>
+							<l:GridData span="L5 M5 S5"/>
+						</layoutData>
+					</Input>
+					<Input id="inputCOOrderType" visible="false"/>
+					<!--Line4: Hierarchy-->
+					<Label id="labelCOGroup" text="Clinical Order">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOGroup" enabled="false">
+						<layoutData>
+							<l:GridData span="L11 M11 S11"/>
+						</layoutData>
+					</Input>
+					<Label text="Hierarchy" class="sapUiSmallMarginBottom">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<Input class="sapUiSmallMarginBottom" id="inputCOHierarchy" maxLength="512" enabled="false">
+						<layoutData>
+							<l:GridData span="L11 M11 S11"/>
+						</layoutData>
+					</Input>
+					<!--Line5: Qty. and Checkboxes-->
+					<Label text="Order Qty." required="true">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOQty" maxLength="4" liveChange="liveChangeIntegerOnly"
+						enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L1 M1 S4"/>
+						</layoutData>
+					</Input>
+					<RadioButton id="inputCOOneDay" text="One Day Order"
+						enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S6"/>
+						</layoutData>
+					</RadioButton>
+					<RadioButton id="inputCOCon" text="Continuous Order"
+						enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</RadioButton>
+					<Label text="StartDate" required="true">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<DatePicker id="inputCODate" displayFormat="dd MMM yyyy"
+						enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</DatePicker>
+					<Label text="StartTime" required="true">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<TimePicker id="inputCOStartTime" enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S4"/>
+						</layoutData>
+					</TimePicker>
+					<Label text="EndDate" required="true">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<DatePicker id="inputCOEndDate" displayFormat="dd MMM yyyy"
+						enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</DatePicker>
+					<Label text="EndTime" required="true">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<TimePicker id="inputCOEndTime" enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S4"/>
+						</layoutData>
+					</TimePicker>
+					<Label id="labelCOCycle" text="Cycle">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<ComboBox id="inputCOCycle" value="5Q4" enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<core:Item key="5Q4" text="5Q4"/>
+						<layoutData>
+							<l:GridData span="L2 M2 S4"/>
+						</layoutData>
+					</ComboBox>
+					<Input id="inputCOCycleDesc" value="5 times/day (6am,10am,2pm,6pm,10pm)" enabled="false">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Input>
+					<Label id="labelCOMultiple" text="Multiple Clinical Order">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<table:Table id="tableCOMultiple" width="60%" rows="{jsonmodel>/reviewModel/multipleCO}" selectionMode="None" visibleRowCount="5"
+						enableColumnReordering="false" class="sapUiSizeCompact" enabled="false">
+						<table:columns>
+							<table:Column width="65%">
+								<Label text="Description"/>
+								<table:template>
+									<HBox>
+										<Text text="{jsonmodel>desc}" wrapping="false" class="boldFont"/>
+									</HBox>
+								</table:template>
+							</table:Column>
+							<table:Column width="25%">
+								<Label text="Order Type"/>
+								<table:template>
+									<Text text="{jsonmodel>orderType}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="10%">
+								<Label text="Status"/>
+								<table:template>
+									<Text text="{jsonmodel>status}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="15%">
+								<Label text="Date"/>
+								<table:template>
+									<Text text="{jsonmodel>date}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="15%">
+								<Label text="Time"/>
+								<table:template>
+									<Text text="{jsonmodel>time}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+						</table:columns>
+					</table:Table>
+					<Label text="Comment">
+						<layoutData>
+							<l:GridData span="L1 M1 S1" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOComment" maxLength="256" enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L11 M11 S11"/>
+						</layoutData>
+					</Input>
+				</form:content>
+			</form:SimpleForm>
+			<MessageStrip id="inputCOMessageStrip" text="Please input all required fields with valid values." type="Error" showIcon="true"
+				showCloseButton="true" visible="false" class="sapUiSmallMargin">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</MessageStrip>
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="sIdConfirmDialog" type="Message" title="{i18n>title.Warning}" icon="sap-icon://delete" state="{Value>/state}">
+		<buttons>
+			<Button icon="sap-icon://accept" text="{Value>/btn1}" press="fnOnOKConfirmDeleteFavDialog" type="Accept"/>
+			<Button icon="sap-icon://accept" text="{i18n>btn.DeleteAll}" visible="{Value>/foundOtherGroup}" press="fnOnOKConfirmDeleteAllFavDialog" type="Accept"/>
+			<Button icon="sap-icon://decline" text="{i18n>btn.CancelFavorite}" press="fnOnCancelConfirmDeleteFavDialog" type="Reject"/>
+		</buttons>
+		<content>
+			<!--<VBox>-->
+			<Text text="{Value>/messageText1}" class="sapUiTinyMargin"/>
+			<!--<Text text="{Value>/messageText2}" visible="{= ${Value>messageText2} !== ''}" class="sapUiTinyMargin"/>-->
+			<!--</VBox>-->
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

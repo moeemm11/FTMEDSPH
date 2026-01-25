@@ -1,0 +1,452 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="MOItemDialog" title="Medication Order Item" stretchOnPhone="true" stretch="true" draggable="false" contentWidth="95%"
+		contentHeight="95%" afterClose="onMODialogClose" class="bgWhite">
+		<buttons>
+			<Button icon="sap-icon://decline" text="Cancel" press="closeMOItemDialog"/>
+			<Button icon="sap-icon://accept" text="Add" press="onOKMOItemDialog" id="moButtonText"/>
+		</buttons>
+		<content>
+			<!--Hidden Fields-->
+			<Input id="hiddenMode" type="Text" visible="false"/>
+			<Input id="drugID" type="Text" visible="false"/>
+			<Input id="itemNoMO" type="Text" visible="false"/>
+			<Input id="inputMODrugCat" enabled="false" visible="false"/>
+			<Input id="inputMODosageForm" enabled="false" visible="false"/>
+			<Label text="Indisdos (Fortest)" width="10rem"/>
+			<Input id="indisdos" enabled="false" visible="true"  width="10rem"/>
+			<Label text="Dispensing Package (Fortest)"  width="10rem"/>
+			<Input id="disppkg" enabled="false" visible="true"  width="10rem"/>
+			<l:Grid hSpacing="0.5" vSpacing="0" class="sapUiTinyMargin">
+				<l:content>
+					<!--Line1: Drug Search Label //-->
+					<Label text="Drug Search" class="boldFont" visible="false">
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</Label>
+					<!--Line2: Drug Search Input //-->
+					<Input type="Text" id="inputMOSearch" startSuggestion="3" suggest="handleVHItemDesc" suggestionItemSelected="handleVHMedOrderSelect"
+						showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false" suggestionRows="{/MOHelpDrugNameSet}"
+						maxSuggestionWidth="70%" enabled="false" maxLength="50" visible="false" placeholder="Search for Medication Order...">
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+						<suggestionColumns>
+							<Column hAlign="Begin" demandPopin="true">
+								<Label text="Description"/>
+							</Column>
+						</suggestionColumns>
+						<suggestionRows>
+							<ColumnListItem>
+								<cells>
+									<Text text="{DrugDesc}"/>
+								</cells>
+							</ColumnListItem>
+						</suggestionRows>
+					</Input>
+					<!--Line3: Order Type Label //-->
+					<Label text="Order Type" class="boldFont" required="true">
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</Label>
+					<!--Line4: Order Type Input and Other radio boxes //-->
+					<Select id="inputOrderType" items="{ path: 'jsonmodel>/MOHelpOrderTypeSet' }" change="onOrderTypeSelect"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<core:Item key="{jsonmodel>Motypid}" text="{jsonmodel>Descr}"/>
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Select>
+					<RadioButton id="inputMOOneDay" text="One Day Order" enabled="false">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</RadioButton>
+					<RadioButton id="inputMOCon" text="Continuous Order" enabled="false">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</RadioButton>
+					<CheckBox id="inputMO3008" enabled="false" select="on3008Check" text="3008">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</CheckBox>
+					<CheckBox id="inputMOPRN" select="onPRNChecked" text="PRN"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</CheckBox>
+					<Switch id="inputPriority" state="false" customTextOn="URG" customTextOff="NOR" change="onPriorityChange"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Switch>
+					<!--Line5: Order Desc Label //-->
+					<Label text="Order Description" class="boldFont">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Label>
+					<Label id="labelMOIssue" text="Issue Qty." class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Issue Unit" class="boldFont">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Label>
+					<!--Line6: Order Desc Input //-->
+					<Input id="inputMODesc" enabled="false" maxLength="160">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Input>
+					<Input id="inputMOIssue" maxLength="10" liveChange="liveChangeIntegerOnly"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Input>
+					<Input id="inputMOIssueUnit" enabled="false">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Input>
+					<!-- *** Infusion Section *** //-->
+					<VBox visible="false" id="panelIngre">
+						<HBox>
+							<Label text="Search Ingredient" class="sapUiTinyMargin boldFont"></Label>
+							<Input type="Text" id="inputMOInfSearch" startSuggestion="3" suggest="handleVHItemDesc" suggestionItemSelected="handleVHInfOrderSelect"
+								showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false"
+								suggestionRows="{ path: '/MOHelpDrugNameSet', filters: [{ path: 'InfusionFlag', operator: 'EQ', value1: 'X' }] }" maxSuggestionWidth="70%"
+								enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" placeholder="Search for Ingredient...">
+								<suggestionColumns>
+									<Column hAlign="Begin" demandPopin="true">
+										<Label text="Description"/>
+									</Column>
+								</suggestionColumns>
+								<suggestionRows>
+									<ColumnListItem id="infColumnList">
+										<cells>
+											<Text text="{DrugDesc}"/>
+										</cells>
+									</ColumnListItem>
+								</suggestionRows>
+								<layoutData>
+									<FlexItemData growFactor="1"/>
+								</layoutData>
+							</Input>
+						</HBox>
+						<table:Table id="infusionTable" visibleRowCount="3" width="100%" rows="{path:'jsonmodel>/tempModel/infusion'}" columnHeaderHeight="33"
+							selectionMode="MultiToggle">
+							<table:toolbar>
+								<Toolbar>
+									<Text text="Ingredient(s)"/>
+									<Button text="Delete Ingredient" icon="sap-icon://sys-cancel" press="onDelInfusion" id="btnDelInfMO"
+										enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+									<Button text="Calculate" icon="sap-icon://simulate" press="onCalInfusion" id="btnCalInfMO"
+										enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+								</Toolbar>
+							</table:toolbar>
+							<table:Column visible="false">
+								<Text text="Drug ID"/>
+								<table:template>
+									<Input value="{jsonmodel>drugID}"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="2rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="AI."/>
+								<table:template>
+									<CheckBox selected="{ path: 'jsonmodel>activeIngre', type: 'sap.ui.model.type.String' }" select="onInfSelect"
+										enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="2rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Sol."/>
+								<table:template>
+									<CheckBox selected="{ path: 'jsonmodel>solution', type: 'sap.ui.model.type.String' }" select="onInfSelect"
+										enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="11rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Ingredient"/>
+								<table:template>
+									<Text text="{jsonmodel>drugdesc}" wrapping="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="5rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Recipe Quantity"/>
+								<table:template>
+									<Input value="{jsonmodel>recipeQuan}" valueState="{jsonmodel>recipeVS}"
+										enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" maxLength="8"
+										liveChange="allowDecimal3DigitOnly" submit="onRecipeQuanSubmit"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="5rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="UoM"/>
+								<table:template>
+									<Select items="{ path: 'jsonmodel>UOMList', templateShareable:false }" selectedKey="{jsonmodel>UOMSelectedKey}"
+										enabled="{parts : [{path : 'jsonmodel>/statusModel/mode'},{path : 'jsonmodel>/tempModel/infusion'}], formatter: '.formatter.setVisibleForInfusion'}">
+										<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>Unit}"/>
+									</Select>
+								</table:template>
+							</table:Column>
+							<!--Final Dose-->
+							<table:Column width="5rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Final Dose"/>
+								<table:template>
+									<Input value="{jsonmodel>finalDose}" valueState="{jsonmodel>finalVS}" enabled="false"/>
+								</table:template>
+							</table:Column>
+							<table:Column width="5rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+								<Text text="UoM"/>
+								<table:template>
+									<Input value="{jsonmodel>finalDoseUnit}" valueState="{jsonmodel>finalVS}" enabled="false"/>
+								</table:template>
+							</table:Column>
+						</table:Table>
+						<HBox>
+							<Label text="Flow Rate" class="sapUiTinyMargin boldFont"></Label>
+							<Input id="inputMOFlowDosage" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+								liveChange="allowDecimal3DigitOnly"></Input>
+							<Select id="inputMOFlowDoseUnit" items="{ path: 'jsonmodel>/tempModel/flowrateADRate' }" class="sapUiTinyMarginBeginEnd"
+								enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+								<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>Unit}"/>
+							</Select>
+							<Label text="/" class="sapUiTinyMargin boldFont"></Label>
+							<Input maxLength="5" id="inputMOFlowDur" liveChange="liveChangeIntegerOnly"
+								enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"></Input>
+							<Select id="inputMOFlowDurUnit" items="{ path: 'jsonmodel>/tempModel/flowrateDurUnit' }" class="sapUiTinyMarginBeginEnd"
+								enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+								<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+							</Select>
+						</HBox>
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</VBox>
+					<!--Line7: Dosage Label and other Labels //-->
+					<Label text="Dosage" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Label text="Dosage Unit" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Label text="Cycle" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Label text="Cycle Text" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Meals" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Label text="Admin. Route" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Localization" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Duration" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<Label text="Duration Unit" class="boldFont">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<!--Line8: Dosage Input and other inputs //-->
+					<Input id="inputMODosage" maxLength="10" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+						liveChange="onDosageChange" submit="onDosageSubmit">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Input>
+					<Select id="inputMODosageUnit" items="{ path: 'jsonmodel>/tempModel/dosageUnit' }"
+						visible="{path : 'jsonmodel>/tempModel/infusion', formatter: '.formatter.setVisibleForDosageUnit'}"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setEnableForStatus'}" change="onDosageUnitChange">
+						<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitComp}"/>
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Select>
+					<Input id="inputMODosageUnitInf" visible="{=!${path : 'jsonmodel>/tempModel/infusion', formatter: '.formatter.setVisibleForDosageUnit'}}"
+						enabled="false">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Input>
+					<ComboBox id="inputMOCycle" items="{ path: '/MOHelpCycleSet', sorter: { path: 'N1id' } }" selectionChange="onCycleSelected"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" showSecondaryValues="true">
+						<core:ListItem key="{N1id}" text="{N1id}" additionalText="{N1ztxt}"/>
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</ComboBox>
+					<Input id="inputMOCycleText" enabled="false">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Input>
+					<Select id="inputMOMeal" items="{ path: 'jsonmodel>/constantModel/meal' }" width="15rem"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<core:Item key="{jsonmodel>key}" text="{jsonmodel>text}"/>
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Select>
+					<ComboBox id="inputAdminRoute" items="{ path: '/MOHelpRouteSet', sorter: { path: 'Aprouid' }  }" width="100%"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+						showSecondaryValues="true">
+						<core:ListItem key="{Aprou}" text="{Aprou}" additionalText="{Descr}"/>
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</ComboBox>
+					<ComboBox id="inputMOLocal" items="{ path: '/MOHelpLocalizationSet', sorter: { path: 'Locid' } }" width="100%"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" showSecondaryValues="true">
+						<!--<core:Item key="{Local}" text="{Locdesc}"/>-->
+						<core:ListItem key="{Locid}" text="{Local}" additionalText="{Locdesc}"/>
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</ComboBox>
+					<Input id="inputMODur" maxLength="5" liveChange="liveChangeIntegerOnly"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" submit="onDurSubmit">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Input>
+					<Select id="inputMODurUnit" items="{ path: 'jsonmodel>/tempModel/flowrateDurUnit' }"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" change="onDurUnitChange">
+						<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Select>
+					<!--Line9: Date Time From To Label //-->
+					<Label text="Date From" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Time From" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Date To" class="boldFont">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Label text="Time To" class="boldFont">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Label>
+					<!--Line10: Date Time From To Input //-->
+					<DatePicker id="inputMODateFrom" displayFormat="dd/MM/yyyy" placeholder="Enter date" enabled="false">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</DatePicker>
+					<TimePicker id="inputMOTimeFrom" valueFormat="HH:mm:ss" displayFormat="HH:mm:ss" placeholder="Enter time" enabled="false">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</TimePicker>
+					<DatePicker id="inputMODateTo" displayFormat="dd/MM/yyyy" placeholder="Enter date">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</DatePicker>
+					<TimePicker id="inputMOTimeTo" valueFormat="HH:mm:ss" displayFormat="HH:mm:ss" placeholder="Enter time">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</TimePicker>
+					<!--Line11: Check Condition Label //-->
+					<Label text="Check Condition (for sticker label)" class="boldFont" id="labelMOCheckCon">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Label>
+					<Label text="Note to Pharmacist" class="boldFont">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Label>
+					<!--Line12: Check Condition Input //-->
+					<Input id="inputMOCheckCon" maxLength="80" width="99%"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Input>
+					<Input id="inputMOComment" maxLength="250" width="99%"
+						enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L6 M6 S6"/>
+						</layoutData>
+					</Input>
+					<!--Line13: Day of week //-->
+					<Label text="Days of Week" class="boldFont sapUiTinyMarginTop">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Label>
+					<HBox>
+						<CheckBox id="inputMOMon" text="Monday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOTue" text="Tuesday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOWed" text="Wednesday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOThu" text="Thursday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOFri" text="Friday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOSat" text="Saturday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<CheckBox id="inputMOSun" text="Sunday" enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"/>
+						<layoutData>
+							<l:GridData span="L11 M11 S11"/>
+						</layoutData>
+					</HBox>
+					<!--Last Line: Error Msg //-->
+					<MessageStrip id="inputMOMessageStrip" text="Please input all required fields." type="Error" showIcon="true" showCloseButton="true"
+						visible="false" class="sapUiSmallMargin">
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</MessageStrip>
+					<MessageStrip id="inputMOInfStrip" text="Please input all required fields in infusion." type="Error" showIcon="true" showCloseButton="true"
+						visible="false" class="sapUiSmallMargin">
+						<layoutData>
+							<l:GridData span="L12 M12 S12"/>
+						</layoutData>
+					</MessageStrip>
+					<!-- ******************* NEW LAYOUT END ******************* //-->
+				</l:content>
+			</l:Grid>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

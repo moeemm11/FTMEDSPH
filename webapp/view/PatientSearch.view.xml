@@ -1,0 +1,143 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	xmlns:tb="sap.ui.table" xmlns:html="http://www.w3.org/1999/xhtml" controllerName="com.siph.orderset.entry.controller.PatientSearch">
+	<App>
+		<pages>
+			<Page title="{i18n>PatientSearch}">
+				<content>
+					<form:SimpleForm layout="ResponsiveGridLayout" editable="true" columnsL="1">
+						<form:content>
+							<Label text="Physician ID">
+								<layoutData>
+									<l:GridData span="L1 M2 S3"/>
+								</layoutData>
+							</Label>
+							<Input type="Text" id="InputVMA" required="true" submit="onPressSearch"
+								value="{parts: [{path: 'jsonmodel>/loggedPhysicianInfo/VMA'}, {path: 'jsonmodel>/loggedPhysicianInfo/isPhysician'}], mode: 'OneWay', formatter: '.formatter.formatPhysicianVMA'}">
+								<layoutData>
+									<l:GridData span="L4 M4 S11"/>
+								</layoutData>
+							</Input>
+							<Text id="InputTextName"
+								text="{parts: [{path: 'jsonmodel>/loggedPhysicianInfo/Name'}, {path: 'jsonmodel>/loggedPhysicianInfo/isPhysician'}], mode: 'OneWay', formatter: '.formatter.formatPhysicianVMA'}">
+								<layoutData>
+									<l:GridData span="L7 M6 S12"/>
+								</layoutData>
+							</Text>
+							<Label text="Patient No">
+								<layoutData>
+									<l:GridData span="L1 M2 S1"/>
+								</layoutData>
+							</Label>
+							<Input type="Text" submit="onPressSearch" id="InputHN">
+								<layoutData>
+									<l:GridData span="L4 M4 S11"/>
+								</layoutData>
+							</Input>
+							<HBox>
+								<layoutData>
+									<l:GridData span="L7 M6 S10"/>
+								</layoutData>
+								<RadioButtonGroup id="rbCaseType" selectedIndex="0" columns="2">
+									<RadioButton text="IPD Movement"></RadioButton>
+									<RadioButton text="OPD Visit"></RadioButton>
+								</RadioButtonGroup>
+							</HBox>
+							<Label text="">
+								<layoutData>
+									<l:GridData span="L1 M1 S1"/>
+								</layoutData>
+							</Label>
+							<Button text="Search" press="onPressSearch" type="Emphasized">
+								<layoutData>
+									<l:GridData span="L1 M1 S4"/>
+								</layoutData>
+							</Button>
+							<Button text="Clear" press="onPressClear">
+								<layoutData>
+									<l:GridData span="L1 M1 S4"/>
+								</layoutData>
+							</Button>
+							<!--For test must delete-->
+							<Label text="Patient List For Test" visible="{parts: [{path: 'jsonmodel>/hostname'}], formatter: '.formatter.isDevelopment'}"/>
+							<Select id="listPatients" change="onTestPatientSelect"
+								visible="{parts: [{path: 'jsonmodel>/hostname'}], formatter: '.formatter.isDevelopment'}">
+								<core:Item key="" text=""/>
+								<core:Item key="1900124" text="นางสาว Hello Testtt (Test Copy MR)"/>
+								<core:Item key="1901393" text="เด็กชาย ฟามาปิง เก่งกล้าสามารถ"/>
+								<core:Item key="1672223" text="1672223 For Test CO"/>
+								<core:Item key="1600037" text="1600037 For Test Drug Sub"/>
+								<core:Item key="1672223" text="1672223 Copy PO"/>
+								<core:Item key="1700560" text="1700560 Mobile BNK48"/>
+								<core:Item key="1901317" text="1901317 IPD visit OPD"/>
+								<core:Item key="1901338" text="เด็กชาย Doctor's Order Demo"/>
+								<core:Item key="1901343" text="เด็กชาย Doctor's Order Unit Test"/>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+									<l:GridData span="L3 M3 S3"/>
+								</layoutData>
+							</Select>
+						</form:content>
+					</form:SimpleForm>
+					<tb:Table id="table" selectionMode="Single" rows="{/CaseListSet}" selectionBehavior="RowOnly">
+						<tb:columns>
+							<tb:Column id="Patnr" width="10%" sortProperty="Patnr" showSortMenuEntry="false">
+								<Label text="Patient No."/>
+								<tb:template>
+									<Text text="{Patnr}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="Falart" width="10%" sortProperty="Falart" showSortMenuEntry="false">
+								<Label text="Case Type"/>
+								<tb:template>
+									<Text text="{Falart}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="Falnr" width="10%" sortProperty="Falnr" showSortMenuEntry="false">
+								<Label text="Case No."/>
+								<tb:template>
+									<Text text="{Falnr}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="Patname" width="25%" sortProperty="Patname" showSortMenuEntry="false">
+								<Label text="Patient's Name"/>
+								<tb:template>
+									<Text text="{Patname}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="Orgfa" width="10%" sortProperty="Orgfa" showSortMenuEntry="false">
+								<Label text="Nr./Trt.OU"/>
+								<tb:template>
+									<Text text="{Orgpf} {Bett}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="DateTime" width="10%" sortProperty="Bwidt" showSortMenuEntry="false">
+								<Label text="Date"/>
+								<tb:template>
+									<Text text="{path : 'Bwidt', formatter: '.formatter.convertDateToThaiFormat'}"/>
+								</tb:template>
+							</tb:Column>
+							<tb:Column id="tableActions" width="25%">
+								<Label text="Action"/>
+								<tb:template>
+									<HBox>
+										<Button icon="sap-icon://add-activity-2" class="sapUiTinyMarginEnd" press="onAddBtnPress"
+											enabled="{path : 'Inactive', formatter: '.formatter.setInactiveColumn'}" tooltip="Standing Order"/>
+										<Button icon="sap-icon://detail-view" class="sapUiTinyMarginEnd" press="onReviewBtnPress"
+											enabled="{path : 'Inactive', formatter: '.formatter.setInactiveColumn'}" visible="true" tooltip="Docter Order"/>
+										<Button icon="sap-icon://question-mark" class="sapUiTinyMarginEnd" press="onMedRecBtnPress" tooltip="Medication Reconciliation"/>
+										<Button icon="sap-icon://clinical-tast-tracker" press="onHistBtnPress" tooltip="Order History"/>
+										<!--<Button icon="sap-icon://clinical-tast-tracker" press="onHistTabBtnPress"
+										tooltip= "Order Reviewed History Tab"/>-->
+									</HBox>
+								</tb:template>
+							</tb:Column>
+						</tb:columns>
+					</tb:Table>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

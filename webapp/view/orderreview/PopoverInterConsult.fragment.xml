@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+	<ResponsivePopover id="sIdPopoverInterConsult" title="Inter-Consultation" class="sapUiContentPadding" placement="Top">
+		<beginButton>
+			<Button text="Confirm" press=""/>
+		</beginButton>
+		<endButton>
+			<Button text="Close" press=""/>
+		</endButton>
+		<content></content>
+	</ResponsivePopover>
+</core:FragmentDefinition>

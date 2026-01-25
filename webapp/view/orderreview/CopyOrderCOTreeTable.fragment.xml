@@ -1,0 +1,54 @@
+<core:FragmentDefinition 
+	xmlns:core="sap.ui.core" 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns:table="sap.ui.table" 
+	xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" 
+	xmlns="sap.m" 
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	
+	<table:TreeTable 
+		selectionMode="None" 
+		enableSelectAll="false"
+		width="100%"
+		rows="{path:'jsonmodel>/dataForCopying', parameters: {arrayNames:['children']}}">
+		<table:toolbar>
+			<Toolbar>
+				<Title text="Clinical Orders"/>
+				<ToolbarSpacer/>
+				<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+				<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+			</Toolbar>
+		</table:toolbar>
+		<table:columns>
+			<table:Column width="5%">
+				<table:template>
+					<HBox>
+						<common:TriStateCheckBox change="onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+							enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/COStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+							visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+						<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+
+			<table:Column width="30%">
+				<Label text="Order Description"/>
+				<table:template>
+					<HBox>
+						<customData>
+							<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+						</customData>
+						<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}" class="boldFont"/>
+						<!--<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">-->
+						<HBox visible="{= !${jsonmodel>isFolder} }">
+							<Text text="{jsonmodel>Description}"/>
+						</HBox>
+					</HBox>
+				</table:template>
+			</table:Column>
+			
+			
+		</table:columns>
+	</table:TreeTable>
+</core:FragmentDefinition>

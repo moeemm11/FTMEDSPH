@@ -1,0 +1,77 @@
+<core:FragmentDefinition 
+	xmlns:core="sap.ui.core" 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns:table="sap.ui.table" 
+	xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" 
+	xmlns="sap.m" 
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	
+	<table:TreeTable
+		id="TreeTableCopyMO"
+		selectionMode="None" 
+		enableSelectAll="false"
+		width="100%"
+		rows="{path:'jsonmodel>/dataForCopying', parameters: {arrayNames:['children']}}">
+		<table:toolbar>
+			<Toolbar>
+				<Title text="{i18n>MedicationOrder}"/>
+				<ToolbarSpacer/>
+				<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+				<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+			</Toolbar>
+		</table:toolbar>
+	
+		<table:columns>
+			<table:Column width="10%">
+				<table:template>
+					<HBox>
+						<common:TriStateCheckBox change="onTCBSelectInCopy" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"/>
+						<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="30%">
+				<Label text="Medication Order"/>
+				<table:template>
+					<HBox>
+						<customData>
+							<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+						</customData>
+						<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}" class="boldFont"/>
+						<!--<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">-->
+						<HBox visible="{= !${jsonmodel>isFolder} }">
+							<Text text="{jsonmodel>Motx}"/>
+						</HBox>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="30%">
+				<Label text="Dosage"/>
+				<table:template>
+					<HBox>
+						<!-- For MO Item -->
+						<Text text="{jsonmodel>descrTextDose}" visible="false" maxLines="1" class="boldFont"/>
+						<Text text="{jsonmodel>descrText}" visible="{= !${jsonmodel>isFolder}}"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="15%">
+				<Label text="Order Validity"/>
+				<table:template>
+					<HBox>
+						<Text text="{jsonmodel>validity}"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="15%">
+				<Label text="Duration (Issue Qty.)"/>
+				<table:template>
+					<HBox>
+						<Text text="{parts : [{path : 'jsonmodel>Ordur'},{path : 'jsonmodel>Orduru'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.formatDurationAndIssueQty'}"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+		</table:columns>
+	</table:TreeTable>
+</core:FragmentDefinition>

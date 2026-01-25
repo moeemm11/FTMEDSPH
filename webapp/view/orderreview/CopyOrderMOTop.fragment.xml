@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Toolbar>
+		<Button text="Copy for Outpatient/Discharge" type="Emphasized">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Button text="Copy for Inpatient" class="btnGreen" press="onPressMOCopyOrder">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Button text="Copy for MR" class="btnOrangeBold">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<ToolbarSpacer/>
+		<Button text="Sort by Physician" class="btnBlack" press="onPressSortBy">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Button text="Sort by Date" class="btnBlack" press="onPressSortBy">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Button text="Sort by Order Type" class="btnBlack" press="onPressSortBy">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Switch id="CopyMODisplayAll" state="true" change="onDisplayAllChange">
+			<layoutData>
+				<FlexItemData growFactor="1"/>
+			</layoutData>
+		</Switch>
+		<Label text="Display All"></Label>
+	</Toolbar>
+</core:FragmentDefinition>

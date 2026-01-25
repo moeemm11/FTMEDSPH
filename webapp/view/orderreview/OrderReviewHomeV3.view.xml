@@ -1,0 +1,483 @@
+<mvc:View id="KKKKKKKKK" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns="sap.m" controllerName="com.siph.orderset.entry.controller.orderreview.OrderReviewHome"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page id="orderReviewHomePageId" title="Doctor’s Order">
+				<headerContent>
+					<SegmentedButton selectedKey="100" visible="false">
+						<items>
+							<SegmentedButtonItem icon="sap-icon://zoom-out" text="80%" key="80" press="setZoomLevel"/>
+							<SegmentedButtonItem icon="sap-icon://less" text="90%" key="90" press="setZoomLevel"/>
+							<SegmentedButtonItem icon="sap-icon://zoom-in" text="100%" key="100" press="setZoomLevel"/>
+						</items>
+					</SegmentedButton>
+					<!--<Button text="Patient History" icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>-->
+					<Button text="Order History" icon="sap-icon://activity-items"/>
+					<SegmentedButton selectedKey="middle">
+						<items>
+							<SegmentedButtonItem icon="sap-icon://inbox" key="upper" press="maxUpperPane"/>
+							<SegmentedButtonItem icon="sap-icon://resize-vertical" key="middle" press="show5050Pane"/>
+							<SegmentedButtonItem icon="sap-icon://outbox" key="lower" press="maxLowerPane"/>
+						</items>
+					</SegmentedButton>
+					<Button icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>
+				</headerContent>
+				<content>
+					<!-- Common Patient Info //-->
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<!--<layout:Grid vSpacing="0">-->
+									<!--<layout:content>-->
+									<Image
+										src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+										width="55px">
+										<layoutData>
+											<layout:GridData span="L2 M2 S2"/>
+										</layoutData>
+									</Image>
+									<VBox class="sapUiTinyMarginBegin">
+										<HBox class="">
+											<Text text=" {jsonmodel>/patientInfo/Fullname}" class="bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Gschl}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Gbdat}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text="Patient No." class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Patnr}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Department}" class="sapUiTinyMarginBegin"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+										<HBox class="sapUiSmallMarginTop">
+											<Text text="Age:" class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Age} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Weight: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Weight} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Height: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Height} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" BMI: " class="boldFont"/>
+											<Text
+												text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"
+												class="sapUiTinyMarginBeginEnd"/>
+											<Button id="BMIPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<Text text=" Allergy: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Allergie}" class="redFont sapUiTinyMarginBeginEnd"/>
+											<Button id="AllergyPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AllergyMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<Text text=" Risk Factor: " class="boldFont"/>
+											<Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="redFont sapUiTinyMarginBeginEnd"/>
+											<Button id="RiskFactorPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/RiskFactorMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<Text text=" Precaution: " class="boldFont"/>
+											<Text text=" {jsonmodel>/patientInfo/Precaution}" class="redFont sapUiTinyMarginBeginEnd"/>
+											<Button id="PrecautionPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/PrecautionMoreVisible}"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+									</VBox>
+									<!--<VBox>
+												<HBox><Text text="Date Time:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+												<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+												<HBox>
+													<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+													<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+												</HBox>
+												<HBox>
+													<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+														text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+														
+												</HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true" class="redFont"/></HBox>
+												<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}" class="redFont"/></HBox>
+												<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="redFont"/></HBox>
+												<layoutData>
+													<layout:GridData span="L12 M12 S12"/>
+												</layoutData>
+											</VBox>
+										</layout:content>
+									</layout:Grid>-->
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</HBox>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<!-- Main Content Area //-->
+					<layout:ResponsiveSplitter defaultPane="default">
+						<layout:PaneContainer orientation="Vertical" id="mainPaneContainer">
+							<layout:SplitPane requiredParentWidth="800" id="upperPaneId">
+								<Page>
+									<customHeader>
+										<OverflowToolbar>
+											<Title level="H1" text="Doctor's Order" class="boldFont"/>
+											<ToolbarSpacer/>
+											<Button text="Review" class="btnBlue" icon="sap-icon://inspection" press="onReviewNewOrder">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<Button text="Print Preview" icon="sap-icon://print" class="btnBrown" press="onOpenPrintPreviewDialog">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<Button id="btnFilterByType" text="All" type="Transparent" icon="sap-icon://filter" press="onFilterByType">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<CheckBox id="showInactiveCheckBox" text="Show Inactive" valueState="Information" select="onFilterOrder">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</CheckBox>
+											<Select id="listPeriod" change="onFilterPeriodChange">
+												<core:Item key="1" text="Since Yesterday"/>
+												<core:Item key="3" text="In Past 3 Days"/>
+												<core:Item key="7" text="In Past Week"/>
+												<core:Item key="14" text="In Past 2 Weeks"/>
+												<core:Item key="30" text="In Past Month"/>
+												<core:Item key="90" text="In Past 3 Months"/>
+												<core:Item key="180" text="In Past 6 Months"/>
+												<core:Item key="365" text="In Past Year"/>
+												<core:Item key="9999" text="Overall"/>
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Select>
+										</OverflowToolbar>
+									</customHeader>
+									<content>
+										<layout:Grid vSpacing="0" hSpacing="0" id="grid1">
+											<layout:content>
+												<!-- Main Content Area - Upper Tables //-->
+												<layout:ResponsiveSplitter defaultPane="default">
+													<layout:PaneContainer>
+														<layout:SplitPane requiredParentWidth="200">
+															<layout:content>
+															<table:Table id="OneDayTable" width="100%" rows="{jsonmodel>/reviewModel/orderListOneDay}" selectionMode="None" visibleRowCount="9"
+																enableColumnReordering="false" class="sapUiSizeCompact tableHeaderBlue" columnResize="fillBGColor" alternateRowColors="true">
+																<table:columns>
+																	<table:Column width="3%">
+																		<Label text="" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<!--<Text text="{jsonmodel>seq}"/>-->
+																				<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" visible="{= ${jsonmodel>IsNew}}"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="6%">
+																		<Label text="Date" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>date}" wrapping="false"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="4%">
+																		<Label text="Time" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>time}" wrapping="false"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="8%">
+																		<Label text="Action" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Button icon="sap-icon://display" id="orderDisplayBtn" enabled="true" press="onOrderDisplay" class="btnDisplayEditOffColor"/>
+																				<ToggleButton icon="sap-icon://edit-outside" id="orderEditOneBtn" press="onOrderEdit" class="btnDisplayEditOffColor"
+																					enabled="{=!${jsonmodel>editingFlag} &amp;&amp; ${jsonmodel>IsNew}}" pressed="{jsonmodel>editingFlag}"/>
+																				<ToggleButton icon="sap-icon://delete" press="onOrderDelete" id="orderDeleteOneDayBtn" type="Reject" pressed="{jsonmodel>pendingOff}" class="btnDisplayEditOffColor"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="25%">
+																		<Label text="One Day Order" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<customData>
+																					<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+																				</customData>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://stethoscope" visible="{= ${jsonmodel>type} === 'PO'}"/>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://clinical-order" visible="{= ${jsonmodel>type} === 'CO'}"/>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://pharmacy" visible="{= ${jsonmodel>type} === 'MO'}"/>
+																				<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+																					<Text text="{jsonmodel>Motx}" class="boldFont"/>
+																					<Text text="{jsonmodel>descrText} {jsonmodel>AdminPeriod}" class="greyFont"/>
+																					<Text text="{jsonmodel>Prncstx}" visible="{= ${jsonmodel>Prncstx} !== ''}" class="greyFont"/>
+																				</VBox>
+																				<VBox visible="{= ${jsonmodel>type} === 'CO'}">
+																					<HBox>
+																						<Text text="{jsonmodel>line1}" class="boldFont"/>
+																						<Text text="{jsonmodel>futurePerformDate}" class="greyFont"/>
+																					</HBox>
+																					<Text text="{jsonmodel>Comment}" visible="{= ${jsonmodel>Comment} !== ''}" class="greyFont"/>
+																				</VBox>
+																				<VBox visible="{= ${jsonmodel>type} === 'PO'}">
+																					<Text text="{jsonmodel>PorderTxt}" class="boldFont sapUiTinyMarginTop"/>
+																				</VBox>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="7%">
+																		<Label text="Issue By" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>issueBy}"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																</table:columns>
+															</table:Table>
+															</layout:content>
+														</layout:SplitPane>
+														<layout:SplitPane requiredParentWidth="200">
+															<layout:content>
+															<table:Table id="ContTable" width="100%" rows="{jsonmodel>/reviewModel/orderListContinuous}" selectionMode="None" visibleRowCount="9"
+																enableColumnReordering="false" columnResize="fillBGColor" class="sapUiSizeCompact tableHeaderBlue" alternateRowColors="true">
+																<table:columns>
+																	<table:Column width="4%">
+																		<Label text="" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<!--<Text text="{jsonmodel>seq}"/>-->
+																				<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" visible="{= ${jsonmodel>IsNew}}"/>
+																				<core:Icon class="sapUiTinyMarginBegin sapUiTinyMarginTop" color="#50A853" src="sap-icon://pushpin-on"
+																					visible="{= ${jsonmodel>Purpose} === '1'}"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="5%">
+																		<Label text="Date" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>date}" wrapping="false"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="3%">
+																		<Label text="Time" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>time}" wrapping="false"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="2%">
+																		<Label text="Days" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>activeDays}" wrapping="false"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="6.5%">
+																		<Label text="Action" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Button icon="sap-icon://display" id="orderDisplayConBtn" press="onOrderDisplay" class="btnDisplayEditOffColor"/>
+																				<ToggleButton icon="sap-icon://edit-outside" id="orderEditConBtn" press="onOrderEdit" class="btnDisplayEditOffColor"
+																					enabled="{=!${jsonmodel>editingFlag} &amp;&amp; ${jsonmodel>IsNew}}" pressed="{jsonmodel>editingFlag}"/>
+																				<ToggleButton icon="sap-icon://delete" id="orderDeleteConBtn" press="onOrderDelete" pressed="{jsonmodel>pendingOff}" class="btnDisplayEditOffColor"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="23%">
+																		<Label text="Continuous Order" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<customData>
+																					<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+																				</customData>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://stethoscope" visible="{= ${jsonmodel>type} === 'PO'}"/>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://clinical-order" visible="{= ${jsonmodel>type} === 'CO'}"/>
+																				<core:Icon class="sapUiTinyMargin" color="#3a7d9c" src="sap-icon://pharmacy" visible="{= ${jsonmodel>type} === 'MO'}"/>
+																				<VBox visible="{= ${jsonmodel>type} === 'MO'}">
+																					<Text text="{jsonmodel>Motx}" class="boldFont"/>
+																					<Text text="{jsonmodel>descrText} {jsonmodel>AdminPeriod}" class="greyFont"/>
+																					<Text text="{jsonmodel>Prncstx}" visible="{= ${jsonmodel>Prncstx} !== ''}" class="greyFont"/>
+																				</VBox>
+																				<VBox visible="{= ${jsonmodel>type} === 'PO'}">
+																					<Text text="{jsonmodel>PorderTxt}" class="sapUiTinyMarginTop boldFont"/>
+																				</VBox>
+																				<VBox visible="{= ${jsonmodel>type} === 'CO'}">
+																					<Text text="{jsonmodel>line1}" class="boldFont"/>
+																					<Text text="{jsonmodel>line2}" class="greyFont"/>
+																					<Text text="{jsonmodel>comment}" class="greyFont"/>
+																				</VBox>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																	<table:Column width="5%">
+																		<Label text="Issue By" class="whiteBoldFont"/>
+																		<table:template>
+																			<HBox>
+																				<Text text="{jsonmodel>issueBy}"/>
+																			</HBox>
+																		</table:template>
+																	</table:Column>
+																</table:columns>
+															</table:Table>
+															</layout:content>
+														</layout:SplitPane>
+													</layout:PaneContainer>
+													<layout:layoutData>
+														<layout:GridData span="L12 M12 S12"/>
+													</layout:layoutData>
+												</layout:ResponsiveSplitter>
+											</layout:content>
+										</layout:Grid>
+									</content>
+								</Page>
+							</layout:SplitPane>
+							<layout:SplitPane requiredParentWidth="800" id="lowerPaneId">
+								<Page id="newOrderPage">
+									<customHeader>
+										<OverflowToolbar>
+											<Title id="headerTitle" level="H1" text="New Order" class="boldFont"/>
+											<core:Icon src="sap-icon://media-pause"/>
+											<ToggleButton text="One Day Order" icon="sap-icon://present" press="onOpenAddEditSection" id="OneDayBtn" class="btnDisplayEditOffColor">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>
+											<ToggleButton text="Continuous Order" icon="sap-icon://future" press="onOpenAddEditSection" id="ContBtn" class="btnDisplayEditOffColor">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>
+											<core:Icon src="sap-icon://media-pause"/>
+											<ToggleButton text="Copy Order" icon="sap-icon://copy" press="onOpenAddEditSection" id="CopyBtn" class="btnDisplayEditOffColor">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>
+											
+											<!--Discharge-->
+											<Button id="DischargeAllMed" text="Import All Med Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" 
+											press="onDischargeImportMed" class="btnPurple" visible="false">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<Button id="DischargeMyMed" text="Import My Med Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" 
+											press="onDischargeImportMed" class="btnPurple" visible="false">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+
+											<!--<Button text="CopyOrder (Pop Up)" class="btnBrown" icon="sap-icon://copy" press="onOpenCopyOrder" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>-->
+											<!--<Button id="OffOrder" text="Off Order" type="Reject" icon="sap-icon://delete" press="showSection" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<ToggleButton id="EditOrder" class="btnYellow" text="Edit Order" icon="sap-icon://edit" press="onOpenAddEditSection" visible="true">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>-->
+											<ToolbarSpacer/>
+											<Button text="Standing Order" icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" press="onOpenImportStdOrd" class="btnPurple">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</Button>
+											<ToggleButton id="DischargeOrder" text="Discharge Order" pressed="{jsonmodel>/dischargeMode}" icon="sap-icon://home" press="onPressedDischargeOrder">
+												<layoutData>
+													<OverflowToolbarLayoutData priority="NeverOverflow"/>
+												</layoutData>
+											</ToggleButton>
+										</OverflowToolbar>
+									</customHeader>
+									<content>
+										<!--	<layout:FixFlex vertical="false" fixContentSize="125px">
+											<layout:fixContent>
+												<VBox class="sapUiTinyMarginBeginEnd" id="leftMenu">
+													<Button icon="sap-icon://stethoscope" text="Physician" width="100%" press="showSection" id="PO"/>
+													<Button icon="sap-icon://clinical-order" text="Clinical" width="100%" type="Accept" press="showSection" id="CO"/>
+													<Button icon="sap-icon://pharmacy" text="Medication" width="100%" type="Reject" press="showSection" id="MO"/>
+												</VBox>
+											</layout:fixContent>
+											<layout:flexContent>
+											// MO/PO/CO/Copy Sections
+												<ScrollContainer
+													id="fixFlexLayout"
+													height="100%"
+													width="100%"
+													vertical="true"
+													focusable="true">
+													
+												</ScrollContainer>
+											</layout:flexContent>
+										</layout:FixFlex>-->
+										<HBox>
+											<VBox class="sapUiTinyMarginBeginEnd" id="leftMenu">
+												<ToggleButton icon="sap-icon://stethoscope" text="Physician" width="100%" press="showSection" id="PO" class="btnDisplayEditOffColor"/>
+												<ToggleButton icon="sap-icon://clinical-order" text="Clinical" width="100%" press="showSection" id="CO"
+													visible="{=!${jsonmodel>/reviewModel/ContinuousOrd}}" class="btnDisplayEditOffColor"/>
+												<ToggleButton icon="sap-icon://pharmacy" text="Medication" width="100%" press="showSection" id="MO" class="btnDisplayEditOffColor"/>
+											</VBox>
+											<VBox width="95%">
+												<!--<Page id="fixFlexLayout" enableScrolling="false"/>-->
+												<ScrollContainer id="fixFlexLayout" height="100%" width="100%" vertical="false" horizontal="false" focusable="true"></ScrollContainer>
+											</VBox>
+										</HBox>
+									</content>
+								</Page>
+							
+							</layout:SplitPane>
+						</layout:PaneContainer>
+						<layout:customData>
+							<core:CustomData key="mydata" value="MAJORSPLIT" writeToDom="true"></core:CustomData>
+						</layout:customData>
+					</layout:ResponsiveSplitter>
+				</content>
+				<footer>
+					<Bar>
+						<contentLeft>
+							<!--Old CDS-->
+							<Button icon="sap-icon://message-popup" text="Error/Warning: {= ${jsonmodel>/messageList}.length}"
+								type="{parts : [{path : 'jsonmodel>/messageList'}], formatter: '.formatter.setPopoverBtnType'}" id="messagePopoverId"
+								press="onMessagePopoverPress" visible="false"/>
+							<!--New CDS-->
+							<Button icon="sap-icon://message-popup" text="Error/Warning: {= ${jsonmodel>/messageList}.length}" type="Reject" id="messagePopoverIdNew"
+								press="onMessagePopoverPressNew"/>
+						</contentLeft>
+						<contentMiddle></contentMiddle>
+						<contentRight>
+							<!--<CheckBox text="Order Summary" valueState="Information"/>-->
+							<Button text="Confirm" type="Accept" icon="sap-icon://accept"/>
+							<Button text="Close" type="Reject" icon="sap-icon://decline" press="onNavBack"/>
+						</contentRight>
+					</Bar>
+				</footer>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

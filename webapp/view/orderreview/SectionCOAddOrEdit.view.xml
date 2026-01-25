@@ -1,0 +1,177 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionCOAddOrEdit" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="coSectionPanel" class="sapUiSizeCompact reducePaddingTop">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Clinical Order"/>
+				<ToolbarSpacer/>
+				<!--<Button text="Add/Update" type="Accept" press="onAddMultipleCO"/>-->
+				<!--<Button text="Clear" press="onClearMultipleCO"/>-->
+				<!--<Button text="Discard" type="Reject" press="onDiscardMultipleCO"/>-->
+			</OverflowToolbar>
+		</headerToolbar>
+		<l:Grid vSpacing="0" hSpacing="0">
+			<l:content>
+				<VBox width="100%">
+					<!--class="sapUiTinyMarginBottom"-->
+					<!--visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"-->
+					<HBox alignItems="Center">
+						<Label text="Order Description" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"/>
+						<Input id="inputCODesc" class="sapUiTinyMarginBegin" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"
+							enabled="{path : 'jsonmodel>/statusModel/COmode', formatter: '.formatter.setVisibleForStatus'}" placeholder="Search for Clinical Order..."
+							startSuggestion="2" suggest="multiHandleVHItemDesc" suggestionItemSelected="handleVHClinicalOrderQuickSelect" showSuggestion="true"
+							showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="50%" maxLength="50">
+							<suggestionColumns class="sapUiSizeCompact">
+								<Column hAlign="Begin" width="45%" demandPopin="true">
+									<Label text="Order Description"/>
+								</Column>
+								<Column hAlign="Begin" width="20%" demandPopin="true">
+									<Label text="Service Code"/>
+								</Column>
+								<!--<Column hAlign="Begin" width="35%" demandPopin="true">-->
+								<!--	<Label text="Group Hierarchy"/>-->
+								<!--</Column>-->
+							</suggestionColumns>
+							<dependents>
+								<ColumnListItem class="sapUiSizeCompact" id="coColumnList">
+									<cells>
+										<Text text="{Ktext}"/>
+										<Text text="{Talst}"/>
+										<!--<Text text="{Hierarchy}"/>-->
+									</cells>
+								</ColumnListItem>
+							</dependents>
+							<layoutData>
+								<FlexItemData growFactor="0.1"/>
+							</layoutData>
+						</Input>
+						<Button id="sIdFavoriteCO" icon="sap-icon://favorite-list" press="onDisplayFavList" class="sapUiTinyMarginBegin"
+							visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"/>
+						<Button id="sIdCOHierarchy" icon="sap-icon://browse-folder" press="onDisplayCOSearchHierarchy"
+							class="sapUiTinyMarginBegin sapUiTinyMarginBeginEnd" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"/>
+						<Label text="{i18n>performon}" class="sapUiTinyMarginEnd"/>
+						<DatePicker id="sIdCOPerformOnMass" displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date"
+							minDate="{jsonmodel>/CurrentDate}" dateValue="" class="sapUiTinyMarginEnd"/>
+						<Button text="{i18n>btn.UpdateAll}" press="onUpdateMultipleCO" class="btnBlue sapUiTinyMarginBegin sapUiTinyMarginEnd"/>
+					</HBox>
+					<HBox>
+						<table:Table width="100%" rows="{jsonmodel>/reviewModel/editCOList}" selectionMode="None"
+							visibleRowCount="{jsonmodel>/reviewModel/visibleRowCount}" enableColumnReordering="false" columnHeaderHeight="20%"
+							class="sapUiSizeCompact tableHeaderBlue">
+							<table:columns>
+								<table:Column width="10%">
+									<Label text="Actions" tooltip="Actions" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<Checkbox selected="{jsonmodel>Select}" enabled="{jsonmodel>SelectEnabled}"/>
+											<Button icon="sap-icon://sys-minus" visible="{=!${jsonmodel>hasGrouping}}" press="onOrderDeleteFromList"/>
+											<Button icon="sap-icon://edit" press="onOrderEditDialog"/>
+											<Button icon="sap-icon://add-favorite" press="fnOnCOAddFavorite"/>
+											<ToggleButton icon="sap-icon://delete" visible="{jsonmodel>hasGrouping}" pressed="{jsonmodel>pendingOffGrouping}"/>
+											<!--class="btnDisplayEditOffColor"-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="27%">
+									<Label text="Order Description" tooltip="Order Description" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<VBox alignContent="Center" justifyContent="Center">
+												<Text text="{jsonmodel>ServiceText}" class="fontSize75" wrapping="false"/>
+											</VBox>
+											<customData>
+												<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+											</customData>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%">
+									<Label text="{i18n>stat}" tooltip="{i18n>stat}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox
+												enabled="{parts: [{path : 'jsonmodel>Mode'},{path : 'jsonmodel>OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"
+												selected="{= ${jsonmodel>Priority} === 1}" select="fnOnSelectedPOCOSTAT"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%">
+									<Label text="{i18n>emergency}" tooltip="{i18n>emergency}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox
+												enabled="{parts: [{path : 'jsonmodel>Mode'},{path : 'jsonmodel>OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"
+												selected="{= ${jsonmodel>Priority} === 2}" select="fnOnSelectedPOCOEmergency"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%">
+									<Label text="{i18n>contrast}" tooltip="{i18n>contrast}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox selected="{jsonmodel>Contrast}" select="setInlineCommentContrast"
+												enabled="{parts: [{path : 'jsonmodel>Mode'},{path : 'jsonmodel>OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"
+												visible="{parts: [{path : 'jsonmodel>ContrastFlag'}], formatter: '.formatter.convertABAPTrueAndRequireToBoolean'}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%">
+									<Label text="{i18n>anesthesia}" tooltip="{i18n>anesthesia}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox selected="{jsonmodel>Anesthetist}" select="setInlineCommentAnesthesia"
+												enabled="{parts: [{path : 'jsonmodel>Mode'},{path : 'jsonmodel>OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"
+												visible="{parts: [{path : 'jsonmodel>AnesthetistFlag'}], formatter: '.formatter.convertABAPTrueAndRequireToBoolean'}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="10%">
+									<Label text="Start Date" tooltip="Start Date" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<DatePicker displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date" class="paddingLeftTiny"
+												minDate="{jsonmodel>CurrentDate}" dateValue="{jsonmodel>PerformDate}"
+												enabled="{parts: [{path : 'jsonmodel>Mode'},{path : 'jsonmodel>OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="22%">
+									<Label text="Comment" tooltip="Comment" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<TextArea maxLength="256" width="100%" rows="1" value="{jsonmodel>Comment}">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</TextArea>
+											<!--<Input value="{jsonmodel>Comment}">-->
+											<!--	<layoutData>-->
+											<!--		<FlexItemData growFactor="1"/>-->
+											<!--	</layoutData>-->
+											<!--</Input>-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%">
+									<Label text="Issue Quan." tooltip="Issue Quantity" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<Input value="{jsonmodel>Qty}" maxLength="4" enabled="{=!${jsonmodel>hasGrouping}}" liveChange="liveChangeIntegerOnly" width="100%"></Input>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</HBox>
+					<layoutData>
+						<l:GridData span="L12 M12 S12"/>
+					</layoutData>
+				</VBox>
+			</l:content>
+		</l:Grid>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

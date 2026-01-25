@@ -1,0 +1,438 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:table="sap.ui.table"
+	xmlns:semantic="sap.m.semantic" xmlns:tnt="sap.tnt" xmlns:f="sap.f" xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core"
+	controllerName="com.siph.orderset.entry.controller.orderreview.SectionMOAddOrEdit" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Panel id="moSectionPanel" class="sapUiSizeCompact reducePaddingTop">
+		<headerToolbar>
+			<OverflowToolbar design="Info">
+				<Title text="Medication Order"/>
+				<ToolbarSpacer/>
+				<!--<Button text="Add/Update" type="Accept" press="onAddMultipleMO"/>-->
+				<!--<Button text="Clear" press="onClearMultipleMO"/>-->
+				<!--<Button text="Discard" type="Reject" press="onDiscardMultipleMO"/>-->
+			</OverflowToolbar>
+		</headerToolbar>
+		<l:Grid vSpacing="0" hSpacing="0">
+			<l:content>
+				<VBox width="100%">
+					<!--<HBox>
+							<ToggleButton text="General Drug" press="onPressMODrugType" id="editGeneralDrug" type="Reject" class="sapUiTinyMarginEnd"/>
+							<ToggleButton text="Infusion/Injection" press="onPressMODrugType" id="editInfusion" type="Reject" class="sapUiTinyMarginEnd"/>
+							<ToggleButton text="Infusion/Injection" press="onPressMODrugType" id="editIVFluid" type="Reject" class="sapUiTinyMarginEnd"/>
+					</HBox>-->
+					<!--class="sapUiTinyMarginBottom"-->
+					<HBox alignItems="Center">
+						<Label text="Drug Name" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}"/>
+						<Input type="Text" id="inputMOSearch" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}" startSuggestion="1" suggest="handleVHItemDesc"
+							suggestionItemSelected="handleVHMedOrderSelect" showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false"
+							suggestionRows="{/MOHelpDrugNameSet}" submit="onSubmitMOSearch" maxSuggestionWidth="70%" maxLength="60"
+							placeholder="Search for Medication Order..." class="sapUiTinyMarginBegin">
+							<suggestionColumns>
+								<Column hAlign="Begin">
+									<Label text="Description"/>
+								</Column>
+							</suggestionColumns>
+							<suggestionRows>
+								<ColumnListItem>
+									<cells>
+										<Text text="{DrugDesc}"/>
+										<!--<Text text="{DrugName}"/>-->
+									</cells>
+								</ColumnListItem>
+							</suggestionRows>
+							<layoutData>
+								<FlexItemData growFactor="0.1"/>
+							</layoutData>
+						</Input>
+						<!--visible="{= ${jsonmodel>/patientDetail/OUTYPE} === '2' }"-->
+						<RadioButtonGroup id="multipleMORadioIPDOPD" selectedIndex="0" columns="2" class="sapUiTinyMarginBeginEnd"
+							visible="{parts : [{path : 'jsonmodel>/reviewModel/editOrderFlag'}, {path : 'jsonmodel>/patientDetail/OUTYPE'}, {path : 'jsonmodel>/dischargeMode'}, {path : 'jsonmodel>/patientDetail/MODE'}], formatter: '.formatter.isVisibleIPDOPD'}">
+							<RadioButton id="IPD" text="IPD"/>
+							<RadioButton id="OPD" text="OPD"/>
+						</RadioButtonGroup>
+						<Button id="sIdFavoriteMO" icon="sap-icon://favorite-list" visible="{=!${jsonmodel>/reviewModel/editOrderFlag}}" press="onDisplayFavList"
+							class="sapUiTinyMarginBeginEnd"/>
+						<!--<HBox visible="{=${jsonmodel>/dischargeMode}}">-->
+						<Label text="Duration" class="sapUiTinyMarginBeginEnd" visible="{=${jsonmodel>/dischargeMode}}"/>
+						<Input id="updOrdurMass" maxLength="4" visible="{=${jsonmodel>/dischargeMode}}" submit="onUpdateMultipleMO"/>
+						<Select id="updOrdurUMass" items="{ path: 'jsonmodel>/DurationUnitList', templateShareable:true }"
+							selectedKey="{jsonmodel>/reviewModel/DefaultMass}" visible="{=${jsonmodel>/dischargeMode}}" class="sapUiTinyMarginEnd">
+							<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+						</Select>
+						<Button text="Calculate All" class="btnBlue" visible="{=${jsonmodel>/dischargeMode}}" press="onUpdateMultipleMO"/>
+						<Button text="Deselect All" icon="sap-icon://multiselect-none" class="btnPurple boldFont sapUiTinyMarginEnd"
+							visible="{=${jsonmodel>/reviewModel/sectionMode} === 'MRREVIEW' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import' }"
+							press="onDeSelectAllMed"/>
+						<Button text="Select All" icon="sap-icon://multiselect-all" class="btnPurple boldFont"
+							visible="{=${jsonmodel>/reviewModel/sectionMode} === 'MRREVIEW' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import' }"
+							press="onSelectAllMed"/>
+						<!--</HBox>-->
+					</HBox>
+					<HBox>
+						<table:Table width="100%" rows="{jsonmodel>/reviewModel/editMOList}" selectionMode="None"
+							visibleRowCount="{jsonmodel>/reviewModel/visibleRowCount}" enableColumnReordering="false" columnHeaderHeight="20%"
+							class="sapUiSizeCompact tableHeaderBlue" columnResize="fillBGColor" firstVisibleRowChanged="fillBGColor">
+							<table:columns>
+								<!--<table:Column width="6%">-->
+								<!--<table:Column width="13%">-->
+								<table:Column width="{parts : [{path : 'jsonmodel>/dischargeMode'}], formatter: '.formatter.fnWidthforActionColumn'}">
+									<Label text="Actions" tooltip="Actions" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"-->
+											<Checkbox id="cbSelectMO" selected="{jsonmodel>Select}"
+												enabled="{= !((${jsonmodel>ExtDrug} === 'X' || ${jsonmodel>ActiveFlag} === '') &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												visible="{= ${jsonmodel>/dischargeMode} || ${jsonmodel>/reviewModel/sectionType} === 'Import'}"/>
+											<Button icon="sap-icon://sys-minus" press="onOrderDeleteFromList" visible="{=${jsonmodel>/reviewModel/sectionType} !== 'Import' }"
+												enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+											<Button icon="sap-icon://edit" press="onOrderEditDialog"
+												enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+											<Button icon="sap-icon://add-favorite" press="fnOnMOAddFavorite"
+												enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="18%">
+									<Label text="Order Description" tooltip="Order Description" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--<Text text="{jsonmodel>Motx}" wrapping="false"/>-->
+											<Text text="{jsonmodel>DrugName}" visible="{=${jsonmodel>ExtDrug} === '' }" class="fontSize75" wrapping="false"></Text>
+											<!--liveChange="fnOnLiveChangeMODrugname"-->
+											<Input id="QuickInputMO" value="{jsonmodel>DrugName}" maxLength="60"
+												visible="{parts : [{path : 'jsonmodel>ExtDrug'}],formatter: '.formatter.convertABAPFlagToBoolean'}"
+												enabled="{parts : [{path : 'jsonmodel>/patientDetail/MODE'},{path : 'jsonmodel>/DrugDummy'},{path : 'jsonmodel>Drugid'},{path : 'jsonmodel>ExtDrug'} ], formatter: '.formatter.fnEnabledDrugName'}"
+												startSuggestion="1" suggest="handleQuickVHItemDesc" suggestionItemSelected="handleQuickVHMedOrderSelect" submit="onQuickSubmitMOSearch"
+												showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false" suggestionRows="{/MOHelpTMTDrugNameSet}"
+												maxSuggestionWidth="70%" placeholder="Search for Medication Order...">
+												<suggestionColumns>
+													<Column hAlign="Begin">
+														<Label text="Description"/>
+													</Column>
+												</suggestionColumns>
+												<suggestionRows>
+													<ColumnListItem>
+														<cells>
+															<Text text="{TMTDrug}"/>
+														</cells>
+													</ColumnListItem>
+												</suggestionRows>
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+											<customData>
+												<core:CustomData key="ext_drug" value="{parts : [{path : 'jsonmodel>ExtDrug'}], formatter: '.formatter.setColorExternalDrug'}"
+													writeToDom="true"/>
+											</customData>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--width="10%"-->
+								<table:Column width="14%">
+									<Label text="Dosage" tooltip="Dosage" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--enabled="{jsonmodel>DoseEnabled}"-->
+											<Input value="{jsonmodel>Dose}"
+												enabled="{= ${jsonmodel>DoseEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>DoseVS}" class="adjustmentsZeroWidthItems" liveChange="allowDecimal3DigitOnly" submit="onMultipleMODosageSubmit">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+											<!--value="{jsonmodel>DoseUnit}"-->
+											<!--enabled="{jsonmodel>DoseUnitEnabled}"-->
+											<ComboBox selectedKey="{jsonmodel>Agentid}{jsonmodel>DoseUnit}"
+												enabled="{= ${jsonmodel>DoseUnitEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												items="{ path: 'jsonmodel>DoseUnitList', templateShareable:true }" class="adjustmentsZeroWidthItems"
+												selectionChange="onMultipleMODosageUnitChange">
+												<core:Item key="{jsonmodel>Agentid}{jsonmodel>Unit}" text="{jsonmodel>UnitComp}"/>
+												<layoutData>
+													<FlexItemData growFactor="2"/>
+												</layoutData>
+											</ComboBox>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--10%-->
+								<!--{parts : [{path : 'jsonmodel>/patientDetail/MODE'}, {value:'10%'}, {value:'8%'}], formatter: '.formatter.fnWidthforColumnByMode'}-->
+								<table:Column width="8%">
+									<Label text="Adm. Route" tooltip="Administration Routes" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<ComboBox items="{ path: 'jsonmodel>/cacheAdmitRoute', sorter: { path: 'Aprouid' }, templateShareable:true }" width="100%"
+												showSecondaryValues="true" filterSecondaryValues="true" selectedKey="{jsonmodel>Aprouid}" value="{jsonmodel>Route}"
+												change="fnOnAdminRouteTableChange"
+												enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}">
+												<core:ListItem key="{jsonmodel>Aprouid}" text="{jsonmodel>Aprou}" additionalText="{jsonmodel>Descr}"/>
+											</ComboBox>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+									<Label text="Localization" tooltip="Localization" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<ComboBox items="{ path: '/MOHelpLocalizationSet', sorter: { path: 'Locid' } }" width="100%" enabled="true" showSecondaryValues="true"
+												selectedKey="{jsonmodel>Locid}" change="fnOnLocalizationTableChange">
+												<core:ListItem key="{Locid}" text="{Local}" additionalText="{Locdesc}"/>
+											</ComboBox>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--width="3%"-->
+								<table:Column width="5%" hAlign="Center" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="Skip" tooltip="Skip Flow Rate" class="whiteBoldFont"/>
+									<table:template>
+										<HBox justifyContent="Center">
+											<!--enabled="{jsonmodel>DurstrOutEnabled}"-->
+											<CheckBox selected="{jsonmodel>BolusDose}"
+												enabled="{= ${jsonmodel>DurstrOutEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="22%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="Flow Rate" tooltip="Flow Rate" class="whiteBoldFont"/>
+									<table:template>
+										<HBox alignItems="Center">
+											<!--enabled="{jsonmodel>DurstrOutEnabled}"-->
+											<Input value="{jsonmodel>DurstrOut}"
+												enabled="{= ${jsonmodel>DurstrOutEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>DurstrOutVS}" maxLength="10" liveChange="allowDecimal3DigitOnly" submit="onMultipleMOFlowRateSubmit"></Input>
+											<!--enabled="{jsonmodel>DurstruEnabled}"-->
+											<Select items="{ path: 'jsonmodel>FlowrateADRate', templateShareable:true}" width="70px" selectedKey="{jsonmodel>Durstru}"
+												enabled="{= ${jsonmodel>DurstruEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>DurstruVS}" change="onMultipleMOFlowRateSubmit">
+												<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>Unit}"/>
+											</Select>
+											<Text text="/" class="sapUiTinyMarginBeginEnd"/>
+											<!--enabled="{jsonmodel>CalcdurEnabled}"-->
+											<Input value="{jsonmodel>Calcdur}" width="30px" maxLength="5"
+												enabled="{= ${jsonmodel>CalcdurEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												liveChange="liveChangeIntegerNoZeroOnly" submit="onMultipleMOFlowRateSubmit"></Input>
+											<!--enabled="{jsonmodel>CalcduruEnabled}"-->
+											<Select items="{ path: 'jsonmodel>DurationUnitList', templateShareable:true }" width="70px" selectedKey="{jsonmodel>Calcduru}"
+												enabled="{= ${jsonmodel>CalcduruEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												change="onMultipleMOFlowRateSubmit">
+												<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+											</Select>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--width="3%"-->
+								<table:Column width="5%" hAlign="Center" visible="{=! ${jsonmodel>/dischargeMode} &amp;&amp; ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="STAT" tooltip="STAT" class="whiteBoldFont"/>
+									<table:template>
+										<HBox justifyContent="Center">
+											<!--enabled="{jsonmodel>MoprintEnabled}"-->
+											<CheckBox selected="{jsonmodel>Moprint}"
+												enabled="{= ${jsonmodel>MoprintEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												select="onMultipleMOStatCheck"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--width="3%"-->
+								<table:Column width="5%" hAlign="Center" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="PRN" tooltip="PRN" class="whiteBoldFont"/>
+									<table:template>
+										<HBox justifyContent="Center">
+											<!--enabled="{jsonmodel>MoprnEnabled}"-->
+											<CheckBox selected="{jsonmodel>Moprn}"
+												enabled="{= ${jsonmodel>MoprnEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--width="17%"-->
+								<table:Column width="8%">
+									<Label text="Cycle" tooltip="Cycle" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--width="85px"-->
+											<!--enabled="{jsonmodel>CycleEnabled}"-->
+											<!--selectionChange="onMultipleMOCycleSelected"-->
+											<ComboBox items="{ path: 'jsonmodel>/cacheCycle', sorter: { path: 'N1id' }, templateShareable:true }" change="onMultipleMOCycleSelected"
+												showSecondaryValues="true" selectedKey="{jsonmodel>CycleCode}"
+												enabled="{= ${jsonmodel>CycleEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>CycleVS}">
+												<core:ListItem key="{jsonmodel>N1id}" text="{jsonmodel>N1id}" additionalText="{jsonmodel>N1ztxt}"/>
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</ComboBox>
+											<!--<Input value="{jsonmodel>CycleText}" enabled="false" width="100%">-->
+											<!--	<layoutData>-->
+											<!--		<FlexItemData growFactor="3"/>-->
+											<!--	</layoutData>-->
+											<!--</Input>-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--visible="{= ${jsonmodel>/patientDetail/MODE} === ''}"-->
+								<table:Column width="10%">
+									<Label text="Meals" tooltip="Meals" class="whiteBoldFont"/>
+									<table:template>
+										<VBox>
+											<!--enabled="{jsonmodel>MealEnabled}"-->
+											<Select items="{ path: 'jsonmodel>/constantModel/meal' }"
+												enabled="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC' || (${jsonmodel>MealEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import'))}"
+												width="100%" selectedKey="{jsonmodel>Meal}">
+												<core:Item key="{jsonmodel>key}" text="{jsonmodel>text}"/>
+											</Select>
+										</VBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%" hAlign="Center" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}">
+									<Label text="PRN" tooltip="PRN" class="whiteBoldFont"/>
+									<table:template>
+										<HBox justifyContent="Center">
+											<!--enabled="{jsonmodel>MoprnEnabled}"-->
+											<CheckBox selected="{jsonmodel>Moprn}"
+												enabled="{= ${jsonmodel>MoprnEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="12%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="Duration" tooltip="Duration" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--enabled="{jsonmodel>OrdurEnabled}"-->
+											<Input value="{jsonmodel>Ordur}"
+												enabled="{= ${jsonmodel>OrdurEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>OrdurVS}" class="adjustmentsZeroWidthItems" liveChange="liveChangeIntegerNoZeroOnly" submit="onMultipleMODurSubmit">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+											<!--											<ComboBox selectedKey="{jsonmodel>Orduru}" items="{ path: 'jsonmodel>DurationUnitList', templateShareable:true }"
+												enabled="{jsonmodel>OrduruEnabled}" class="adjustmentsZeroWidthItems" selectionChange="onMultipleMODurUnitChange"
+												valueState="{jsonmodel>OrduruVS}">
+												<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+												<layoutData>
+													<FlexItemData growFactor="3"/>
+												</layoutData>
+											</ComboBox>
+-->
+											<!--enabled="{jsonmodel>OrduruEnabled}"-->
+											<ComboBox selectedKey="{jsonmodel>Orduru}" items="{ path: 'jsonmodel>/DurationUnitList', templateShareable:true }"
+												enabled="{= ${jsonmodel>OrduruEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												class="adjustmentsZeroWidthItems" selectionChange="onMultipleMODurUnitChange" valueState="{jsonmodel>OrduruVS}">
+												<core:Item key="{jsonmodel>Unit}" text="{jsonmodel>UnitDesc}"/>
+												<layoutData>
+													<FlexItemData growFactor="3"/>
+												</layoutData>
+											</ComboBox>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="5%" visible="{= ${jsonmodel>/dischargeMode}}">
+									<Label text="ยาเดิม" tooltip="ยาเดิม" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<CheckBox selected="{parts : [{path : 'jsonmodel>CurrentMed'}],formatter: '.formatter.convertABAPFlagToBoolean'}"
+												select="onMultipleMOCurrentMed"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="10%" visible="{= ${jsonmodel>/patientDetail/MODE} === ''}">
+									<Label text="Qty." tooltip="Issue Quantity" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--value="{path: 'jsonmodel>Dispquan', type: 'sap.ui.model.type.Float', formatOptions:{minFractionDigits: 2, maxFractionDigits: 2 }}"-->
+											<!--enabled="{jsonmodel>DispquanEnabled}"-->
+											<Input value="{jsonmodel>Dispquan}"
+												enabled="{= ${jsonmodel>DispquanEnabled} &amp;&amp; !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												liveChange="fnOnMultipleLiveChangeIssueQTYDecimal" valueState="{jsonmodel>DispquanVS}" submit="fnOnMultipleIssueQtySubmit"
+												class="adjustmentsZeroWidthItems">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+											<Input value="{jsonmodel>Dispquanu}" enabled="false" class="adjustmentsZeroWidthItems">
+												<layoutData>
+													<FlexItemData growFactor="3"/>
+												</layoutData>
+											</Input>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<!--<table:Column width="10%">-->
+								<!--	<Label text="Start. Date" class="whiteBoldFont"/>-->
+								<!--	<table:template>-->
+								<!--		<HBox>-->
+								<!--			<DatePicker displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" minDate="{jsonmodel>CurrentDate}" placeholder="Enter date"-->
+								<!--				change="onDateFromChangeForMultiDialog" class="paddingLeftTiny" dateValue="{jsonmodel>DateFrom}" valueState="{jsonmodel>DateFromVS}"-->
+								<!--				enabled="{jsonmodel>DateFromEnabled}"/>-->
+								<!--		</HBox>-->
+								<!--	</table:template>-->
+								<!--</table:Column>-->
+								<!--width="19%"-->
+								<!--width="10%" -->
+								<table:Column width="{parts : [{path : 'jsonmodel>/patientDetail/MODE'}], formatter: '.formatter.fnWidthforCheckConColumn'}" hAlign="Center">
+									<Label text="Check Condition" tooltip="Check Condition" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<!--<Input value="{jsonmodel>Prncstx}" maxLength="80" tooltip="{jsonmodel>Prncstx}"-->
+											<Input value="{jsonmodel>Prncstx}" maxLength="80" tooltip="{jsonmodel>Prncstx}"
+												enabled="{= !(${jsonmodel>ExtDrug} === 'X' &amp;&amp; ${jsonmodel>/reviewModel/sectionType} === 'Import')}"
+												valueState="{jsonmodel>PrncstxVS}">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</Input>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="10%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}" hAlign="Center">
+									<Label text="Last Date" tooltip="Last Date" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<DatePicker displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date" class="paddingLeftTiny"
+												dateValue="{jsonmodel>PmdLastDate}" valueState="{jsonmodel>LastDateVS}"/>
+											<!--change="fnOnMultipleSubmitLastDateChange"-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}" hAlign="Center">
+									<Label text="Last Time" tooltip="Last Time" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<TimePicker value="{jsonmodel>PmdLastTime}" valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder=""></TimePicker>
+											<!--change="fnOnMultipleSubmitLastTimeChange"-->
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="8%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}" hAlign="Center">
+									<Label text="{i18n>compliance}" tooltip="{i18n>compliance}" class="whiteBoldFont"/>
+									<table:template>
+										<HBox justifyContent="Center">
+											<!--select="onMultipleMOComplianceCheck"-->
+											<CheckBox selected="{jsonmodel>PmdCompliance}"/>
+										</HBox>
+									</table:template>
+								</table:Column>
+								<table:Column width="15%" visible="{= ${jsonmodel>/patientDetail/MODE} === 'MED_COMREC'}" hAlign="Center">
+									<Label text="Remark" tooltip="Remark" class="whiteBoldFont"/>
+									<table:template>
+										<HBox>
+											<TextArea value="{jsonmodel>PmdRemark}" rows="1" width="100%" maxLength="256" tooltip="{jsonmodel>PmdRemark}">
+												<layoutData>
+													<FlexItemData growFactor="1"/>
+												</layoutData>
+											</TextArea>
+										</HBox>
+									</table:template>
+								</table:Column>
+							</table:columns>
+						</table:Table>
+					</HBox>
+					<layoutData>
+						<l:GridData span="L12 M12 S12"/>
+					</layoutData>
+				</VBox>
+			</l:content>
+		</l:Grid>
+		<dependents>
+			<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+		</dependents>
+	</Panel>
+</mvc:View>

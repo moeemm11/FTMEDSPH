@@ -1,0 +1,471 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns="sap.m" controllerName="com.siph.orderset.entry.controller.Detail"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page id="detailPageId" title="Patient Information">
+				<headerContent>
+					<Button icon="sap-icon://hide" press="hidePatInfo" tooltip="Hide Patient Info."/>
+					<Button icon="sap-icon://full-screen" press="toggleFullScreen" tooltip="Toggle Full Screen"/>
+				</headerContent>
+				<content>
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<layout:Grid vSpacing="0">
+										<layout:content>
+											<VBox>
+												<HBox><Text text="Name:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Fullname}"/></HBox>
+												<HBox><Text text="Patient No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Patnr}"/></HBox>
+												<HBox><Text text="Case No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Falnr}"/></HBox>
+												<HBox><Text text="DoB:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Dob}"/>
+													<Text text="Age:" class="boldFont sapUiSmallMarginBeginEnd"/><Text text=" {jsonmodel>/patientInfo/Age}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Date:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+												<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+												<HBox>
+													<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+													<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+												</HBox>
+												<HBox>
+													<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+														text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+												</HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true"/></HBox>
+												<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}"/></HBox>
+												<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L12 M12 S12"/>
+												</layoutData>
+											</VBox>
+										</layout:content>
+									</layout:Grid>
+									<layoutData>
+										<layout:GridData span="L10 M10 S10"/>
+									</layoutData>
+								</HBox>
+								<Image
+									src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+									width="125px">
+									<layoutData>
+										<layout:GridData span="L2 M2 S2"/>
+									</layoutData>
+								</Image>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<!-- ###############   Physicain Order @@@@@@@@@@@@@@@//-->
+					<Panel id="POPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+						<headerToolbar>
+							<Toolbar>
+								<Title text="{i18n>PhysicianOrderHeader}"/>
+							</Toolbar>
+						</headerToolbar>
+						<content>
+							<ScrollContainer width="100%">
+								<table:TreeTable id="TreeTablePO" selectionMode="None" enableSelectAll="false"
+									visibleRowCount="{path : 'jsonmodel>/createModel/rootPO', formatter: '.formatter.countTableRow'}" width="100%"
+									visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" visibleRowCountMode="Fixed"
+									toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+									enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootPO', parameters: {arrayNames:['children']}}">
+									<table:toolbar>
+										<Toolbar>
+											<Title text="{i18n>PhysicianOrder}"/>
+											<Button text="One Day Order" icon="sap-icon://stethoscope" press="onPOAddItem" id="btnAddHeaderItemPOOneDay"
+												enabled="{path : 'jsonmodel>/tempModel/POStatus', formatter: '.formatter.setVisibleForButton'}"/>
+											<Button text="Continuous Order" icon="sap-icon://stethoscope" press="onPOAddItem" id="btnAddHeaderItemPOContinuous"
+												enabled="{path : 'jsonmodel>/tempModel/POStatus', formatter: '.formatter.setVisibleForButton'}"/>	
+											<ToolbarSpacer/>
+											<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+											<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+										</Toolbar>
+									</table:toolbar>
+									<table:columns>
+										<table:Column width="18%">
+											<Label text="Actions" design="Bold"/>
+											<table:template>
+												<HBox>
+													<common:TriStateCheckBox change="onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/POStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+														visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+													<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+													<Button icon="sap-icon://sys-add" press="onPOAddItem" class="sapUiTinyMarginBegin" visible="{jsonmodel>isFolder}" tooltip="Add Item"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/POStatus'}], formatter: '.formatter.setVisibleForAddButton'}"/>
+													<Button icon="sap-icon://sys-minus" press="onDeleteItem"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/POStatus'}, {path : 'jsonmodel>createNew'}], formatter: '.formatter.setVisibleForDeleteItemButton'}"
+														tooltip="Delete Item"/>
+													<Button icon="sap-icon://edit-outside" press="onPOEditItem" visible="{= !${jsonmodel>isFolder}}"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/POStatus'}], formatter: '.formatter.setVisibleForItemButton'}"
+														tooltip="Edit Item"/>
+													<!--<core:Icon class="sapUiTinyMargin" tooltip="New Order" color="#50A853" src="sap-icon://create" visible="{jsonmodel>IsNew}"/>-->
+													<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" visible="{jsonmodel>IsNew}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="40%">
+											<Label text="Order Description" design="Bold"/>
+											<table:template>
+												<HBox>
+													<customData>
+														<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+													</customData>
+													<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+													<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+														<core:Icon class="sapUiTinyMarginBeginEnd" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>continuous}"
+															tooltip="Continuous Order"/>
+														<Text text="{jsonmodel>desc}"/>
+													</HBox>
+													<HBox visible="{jsonmodel>IsNew}" width="100%">
+														<core:Icon class="sapUiTinyMargin" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>continuous}"/>
+														<Input id="QuickInputPO" value="{jsonmodel>desc}" width="100%" placeholder="Search for Physician Order..." maxLength="117" type="Text"
+															startSuggestion="1" suggest="handleVHItemDesc" suggestionItemSelected="handleVHPhysicianOrderQuickSelect" showSuggestion="true"
+															showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="40%" enabled="{jsonmodel>isEnabled}" class="blackFont"
+															valueState="{jsonmodel>valueState}">
+															<suggestionColumns>
+																<Column hAlign="Begin" demandPopin="true" width="70%">
+																	<Label text="Order Description"/>
+																</Column>
+																<Column hAlign="Begin" demandPopin="true" width="30%">
+																	<Label text="Order Type"/>
+																</Column>
+															</suggestionColumns>
+															<suggestionRows>
+																<ColumnListItem class="sapUiSizeCompact" id="poColumnList">
+																	<cells>
+																		<Text text="{PorderTxt}"/>
+																		<Text text="{Porder_typ_txt}"/>
+																	</cells>
+																</ColumnListItem>
+															</suggestionRows>
+															<layoutData>
+																<FlexItemData growFactor="1"/>
+															</layoutData>
+															<customData>
+																<core:CustomData key="myrowdata" value="{parts : [{path : 'jsonmodel>rowTS'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"></core:CustomData>
+															</customData>
+														</Input>
+														<Button icon="sap-icon://sys-cancel" press="onClearPOItem" tooltip="Clear Item"/>
+													</HBox>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="10%">
+											<Label text="Type" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text text="{jsonmodel>orderTypeDesc}" visible="{= !${jsonmodel>isFolder}}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="32%">
+											<Label text="Comment" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text text="{jsonmodel>comment}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+									</table:columns>
+								</table:TreeTable>
+							</ScrollContainer>
+						</content>
+					</Panel>
+					<!-- ###############   Clinical Order @@@@@@@@@@@@@@@//-->
+					<Panel id="COPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+						<headerToolbar>
+							<Toolbar>
+								<Title text="{i18n>ClinicalOrderHeader}"/>
+							</Toolbar>
+						</headerToolbar>
+						<content>
+							<ScrollContainer width="100%">
+								<table:TreeTable id="TreeTableCO" selectionMode="None" enableSelectAll="false"
+									visibleRowCount="{path : 'jsonmodel>/createModel/rootCO', formatter: '.formatter.countTableRow'}" width="100%"
+									visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" visibleRowCountMode="Fixed"
+									toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+									enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootCO', parameters: {arrayNames:['children']}}">
+									<table:toolbar>
+										<Toolbar>
+											<Title text="{i18n>ClinicalOrder}"/>
+											<Button text="New Order Item" icon="sap-icon://sys-add" press="onCOAddItem" id="btnAddHeaderItemCO"
+												enabled="{path : 'jsonmodel>/tempModel/COStatus', formatter: '.formatter.setVisibleForButton'}" tooltip="New Order Item"/>
+											<ToolbarSpacer/>
+											<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+											<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+										</Toolbar>
+									</table:toolbar>
+									<table:columns>
+										<table:Column width="18%">
+											<Label text="Actions" design="Bold"/>
+											<table:template>
+												<HBox>
+													<common:TriStateCheckBox change="onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/COStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+														visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+													<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+													<Button icon="sap-icon://sys-add" press="onCOAddItem" class="sapUiTinyMarginBegin"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/COStatus'}], formatter: '.formatter.setVisibleForAddButton'}"
+														visible="{jsonmodel>isFolder}" tooltip="Add Item"/>
+													<Button icon="sap-icon://sys-minus" press="onDeleteItem"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/COStatus'}, {path : 'jsonmodel>createNew'}], formatter: '.formatter.setVisibleForDeleteItemButton'}"
+														tooltip="Delete Item"/>
+													<Button icon="sap-icon://edit-outside" press="onCOEditItem"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/COStatus'}], formatter: '.formatter.setVisibleForItemButton'}"
+														visible="{= !${jsonmodel>isFolder}}" tooltip="Edit Item"/>
+													<!--<Button icon="sap-icon://edit-outside" press="onCOEditItem" enabled="{= !${jsonmodel>isFolder}}" visible="{= !${jsonmodel>isFolder}}"/>-->
+													<!--<core:Icon class="sapUiTinyMargin" tooltip="New Order" color="#50A853" src="sap-icon://create" visible="{jsonmodel>IsNew}"/>-->
+													<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" visible="{jsonmodel>IsNew}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="40%">
+											<Label text="Order Description" design="Bold"/>
+											<table:template>
+												<HBox>
+													<customData>
+														<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+													</customData>
+													<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"></Text>
+													<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+														<core:Icon class="sapUiTinyMarginBeginEnd" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future"
+															visible="{jsonmodel>continuous}"/>
+														<Text text="{jsonmodel>desc}"/>
+													</HBox>
+													<HBox visible="{jsonmodel>IsNew}" width="100%">
+														<core:Icon class="sapUiTinyMargin" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>continuous}"/>
+														<Input id="QuickInputCO" value="{jsonmodel>desc}" width="100%" placeholder="Search for Clinical Order..." type="Text" startSuggestion="2"
+															suggest="handleVHItemDesc" suggestionItemSelected="handleVHClinicalOrderQuickSelect" showSuggestion="true"
+															showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="50%" maxLength="50" enabled="{jsonmodel>isEnabled}"
+															class="blackFont" valueState="{jsonmodel>valueState}">
+															<suggestionColumns class="sapUiSizeCompact">
+																<Column hAlign="Begin" width="45%" demandPopin="true">
+																	<Label text="Order Description"/>
+																</Column>
+																<Column hAlign="Begin" width="20%" demandPopin="true">
+																	<Label text="Service Code"/>
+																</Column>
+																<Column hAlign="Begin" width="35%" demandPopin="true">
+																	<Label text="Group Hierarchy"/>
+																</Column>
+															</suggestionColumns>
+															<suggestionRows>
+																<ColumnListItem class="sapUiSizeCompact" id="coColumnList">
+																	<cells>
+																		<Text text="{Ktext}"/>
+																		<Text text="{Talst}"/>
+																		<Text text="{Hierarchy}"/>
+																	</cells>
+																</ColumnListItem>
+															</suggestionRows>
+															<layoutData>
+																<FlexItemData growFactor="1"/>
+															</layoutData>
+															<customData>
+																<core:CustomData key="myrowdata" value="{parts : [{path : 'jsonmodel>rowTS'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"></core:CustomData>
+															</customData>
+														</Input>
+														<Button icon="sap-icon://sys-cancel" press="onClearCOItem" tooltip="Clear Item"/>
+													</HBox>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="15%">
+											<Label text="Date" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text text="{parts : [{path : 'jsonmodel>orderDate'}], formatter: '.formatter.formatShortDateLocal'}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="27%">
+											<Label text="Comment" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text text="{jsonmodel>comment}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+									</table:columns>
+								</table:TreeTable>
+							</ScrollContainer>
+						</content>
+					</Panel>
+					<!-- ###############   Medication Order @@@@@@@@@@@@@@@//-->
+					<Panel id="MOPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+						<headerToolbar>
+							<Toolbar>
+								<Title text="{i18n>MedicationOrder}"/>
+							</Toolbar>
+						</headerToolbar>
+						<content>
+							<ScrollContainer width="100%">
+								<table:TreeTable id="TreeTableMO" selectionMode="None" enableSelectAll="false"
+									visibleRowCount="{path : 'jsonmodel>/createModel/rootMO', formatter: '.formatter.countTableRow'}" width="100%"
+									visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" visibleRowCountMode="Fixed"
+									toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+									enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootMO', parameters: {arrayNames:['children']}}">
+									<table:toolbar>
+										<Toolbar>
+											<Title text="{i18n>MedicationOrder}"/>
+											<Button text="New Order Item" icon="sap-icon://sys-add" press="onMOAddItem" id="btnAddHeaderItemMO"
+												visible="{= ${jsonmodel>/patientDetail/OUTYPE} === '1' }"
+												enabled="{path : 'jsonmodel>/tempModel/MOStatus', formatter: '.formatter.setVisibleForButton'}" tooltip="New Order Item"/>
+											
+											<Button text="OPD" icon="sap-icon://pharmacy" press="onMOAddItemOPD" id="btnAddHeaderItemMOOPD"
+													visible="{= ${jsonmodel>/patientDetail/OUTYPE} === '2' }"
+												enabled="{path : 'jsonmodel>/tempModel/MOStatus', formatter: '.formatter.setVisibleForButton'}" tooltip="New Order Item(OPD)"
+												/>
+											<Button text="IPD" icon="sap-icon://pharmacy" press="onMOAddItemIPD" id="btnAddHeaderItemMOIPD"
+													visible="{= ${jsonmodel>/patientDetail/OUTYPE} === '2' }"
+												enabled="{path : 'jsonmodel>/tempModel/MOStatus', formatter: '.formatter.setVisibleForButton'}" tooltip="New Order Item(IPD)"
+											 />
+											
+											<ToolbarSpacer/>
+											<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+											<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+										</Toolbar>
+									</table:toolbar>
+									<table:columns>
+										<table:Column width="20%">
+											<Label text="Actions" design="Bold"/>
+											<table:template>
+												<HBox>
+													<common:TriStateCheckBox change="onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/MOStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+														visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+													<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+													<Button icon="sap-icon://sys-add" press="onMOAddItemFolder" class="sapUiTinyMarginBegin"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/MOStatus'}], formatter: '.formatter.setVisibleForAddButton'}"
+														visible="{jsonmodel>isFolder}" tooltip="Add Item"/>
+													<Button icon="sap-icon://sys-minus" press="onDeleteItem"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/MOStatus'}, {path : 'jsonmodel>createNew'}], formatter: '.formatter.setVisibleForDeleteItemButton'}"
+														tooltip="Delete Item"/>
+													<Button icon="sap-icon://edit-outside" press="onMOEditItem"
+														enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>/tempModel/MOStatus'}], formatter: '.formatter.setVisibleForItemButton'}"
+														visible="{= !${jsonmodel>isFolder}}" tooltip="Edit Item"/>
+													<!--<core:Icon class="sapUiTinyMarginTopBottom sapUiTinyMarginBegin" tooltip="New Order" color="#50A853" src="sap-icon://create" visible="{jsonmodel>IsNew}"/>-->
+													<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" visible="{jsonmodel>IsNew}"/>
+													<core:Icon class="sapUiTinyMarginTopBottom sapUiTinyMarginBegin" tooltip="Medication OPD" color="#50A853" src="sap-icon://pushpin-on" visible="{=${jsonmodel>Purpose} === '1' ? true : false}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="30%">
+											<Label text="Order Description" design="Bold"/>
+											<table:template>
+												<HBox>
+													<customData>
+														<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+													</customData>
+													<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+													<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+														<core:Icon class="sapUiTinyMarginBeginEnd" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future"
+															visible="{jsonmodel>ContinuousOrd}"/>
+														<Text text="{jsonmodel>DrugName}"/>
+													</HBox>
+													<HBox visible="{jsonmodel>IsNew}" width="100%">
+														<core:Icon class="sapUiTinyMargin" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>ContinuousOrd}"/>
+														<Input type="Text" id="QuickInputMO" value="{jsonmodel>DrugName}" width="100%" placeholder="Search for Medical Order..." startSuggestion="3"
+															maxLength="50" suggest="handleVHItemDesc" suggestionItemSelected="handleVHMedOrderQuickSelect" showSuggestion="true"
+															showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="60%" enabled="{jsonmodel>isEnabled}" class="blackFont"
+															valueState="{jsonmodel>valueState}">
+															<suggestionColumns>
+																<Column hAlign="Begin" width="70%" demandPopin="true">
+																	<Label text="Description"/>
+																</Column>
+																<!-- 
+																<Column hAlign="Begin" width="30%" demandPopin="true">
+																	<Label text="Template Group"/>
+																</Column> 
+																-->
+															</suggestionColumns>
+															<suggestionRows>
+																<ColumnListItem id="moColumnList">
+																	<cells>
+																		<Text text="{DrugDesc}"/>
+																		<!--  
+																		<Text text="{TP_group}"/> 
+																		-->
+																	</cells>
+																</ColumnListItem>
+															</suggestionRows>
+															<layoutData>
+																<FlexItemData growFactor="1"/>
+															</layoutData>
+															<customData>
+																<core:CustomData key="myrowdata" value="{parts : [{path : 'jsonmodel>rowTS'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"></core:CustomData>
+															</customData>
+														</Input>
+														<Button icon="sap-icon://sys-cancel" press="onClearMOItem" tooltip="Clear Item"/>
+													</HBox>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="28%">
+											<Label text="Dosage" design="Bold"/>
+											<table:template>
+												<HBox>
+													<!-- For MO Item -->
+													<Text text="{jsonmodel>descrTextDose}" visible="false" maxLines="1" class="boldFont"/>
+													<Text text="{jsonmodel>descrText}" visible="{= !${jsonmodel>isFolder}}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="10%">
+											<Label text="Dur. (Qty.)" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text
+														text="{parts : [{path : 'jsonmodel>Ordur'},{path : 'jsonmodel>Orduru'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.formatDurationAndIssueQty'}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+										<table:Column width="12%">
+											<Label text="Check Condition" design="Bold"/>
+											<table:template>
+												<HBox>
+													<Text text="{jsonmodel>Prncstx}"/>
+												</HBox>
+											</table:template>
+										</table:Column>
+									</table:columns>
+								</table:TreeTable>
+							</ScrollContainer>
+						</content>
+					</Panel>
+					<FlexBox id="FlexBoxBottomIPad" height="400px" visible="{device>/system/tablet}"></FlexBox>
+				</content>
+				<footer>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://message-popup" text="Error/Warning: {= ${jsonmodel>/messageList}.length}"
+								type="{parts : [{path : 'jsonmodel>/messageList'}], formatter: '.formatter.setPopoverBtnType'}" id="messagePopoverId"
+								press="onMessagePopoverPress"/>
+						</contentLeft>
+						<contentMiddle>
+							<Button icon="sap-icon://back-to-top" text="Top" id="segmentTOP" press="onSegmentSelect"/>
+							<Button icon="sap-icon://stethoscope" text="Physician" id="segmentPO" press="onSegmentSelect"/>
+							<Button icon="sap-icon://clinical-order" text="Clinical" id="segmentCO" press="onSegmentSelect"/>
+							<Button icon="sap-icon://pharmacy" text="Medication" id="segmentMO" press="onSegmentSelect"/>
+						</contentMiddle>
+						<contentRight>
+							<Button text="Review" id="orderBtn" type="Accept" press="onOrderReview" icon="sap-icon://detail-view"/>
+						</contentRight>
+					</Bar>
+				</footer>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

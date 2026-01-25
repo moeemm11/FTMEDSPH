@@ -1,0 +1,199 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="COItemDialog" title="Clinical Order Item" stretchOnPhone="false" stretch="false" draggable="true" contentWidth="40%"
+		contentHeight="50%" afterClose="onCODialogClose" class="bgWhite">
+		<buttons>
+			<Button icon="sap-icon://decline" text="Cancel" press="closeCOItemDialog"/>
+			<Button icon="sap-icon://accept" text="Update" press="onOKCOItemDialog" id="COButtonText"
+				visible="{path : 'jsonmodel>/editingModel/Mode', formatter: '.formatter.setVisibleForStatus'}"/>
+		</buttons>
+		<content>
+			<!--Hidden Fields-->
+			<!--<l:Grid hSpacing="0" vSpacing="0.5" class="sapUiTinyMargin">-->
+			<!--	<l:content>-->
+			<form:SimpleForm layout="ResponsiveGridLayout" editable="true" columnsL="1">
+				<form:content>
+					<Label text="Priorirty">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<RadioButtonGroup id="inputCOPriority" columns="5" selectedIndex="{jsonmodel>/editingModel/Priority}"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'},{path : 'jsonmodel>/editingModel/OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}">
+						<buttons>
+							<RadioButton id="RB3-1" text="Elective"/>
+							<RadioButton id="RB3-2" text="Urgent"/>
+							<RadioButton id="RB3-3" text="Emergency"/>
+						</buttons>
+						<layoutData>
+							<l:GridData span="L10 M10 S10"/>
+						</layoutData>
+					</RadioButtonGroup>
+					<!--Line2-->
+					<Label text="Description">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCODesc" class="bigBlackFont" enabled="false" value="{jsonmodel>/editingModel/ServiceText}">
+						<layoutData>
+							<l:GridData span="L10 M10 S10"/>
+						</layoutData>
+					</Input>
+					<!--Line3: Service Code&Order Type-->
+					<Label text="Service Code">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOServiceCode" maxLength="10" enabled="false" value="{jsonmodel>/editingModel/Talst}">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Input>
+					<Label text="Order Type">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOOrderTypeDesc" maxLength="30" enabled="false" value="{jsonmodel>/editingModel/ServiceCatText}">
+						<layoutData>
+							<l:GridData span="L4 M4 S4"/>
+						</layoutData>
+					</Input>
+					<!--Line4: Hierarchy-->
+					<!--<Label text="Hierarchy">-->
+					<!--	<layoutData>-->
+					<!--		<l:GridData span="L2 M2 S2" linebreak="true"/>-->
+					<!--	</layoutData>-->
+					<!--</Label>-->
+					<!--<Input id="inputCOHierarchy" maxLength="512" enabled="false" value="{jsonmodel>/editingModel/Hierarchy}">-->
+					<!--	<layoutData>-->
+					<!--		<l:GridData span="L10 M10 S10"/>-->
+					<!--	</layoutData>-->
+					<!--</Input>-->
+					<!--Line5: Date-->
+					<Label text="Start Date" required="true">
+						<layoutData>
+							<l:GridData span="L2 M2 S2" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<DatePicker id="inputCODate" displayFormat="dd MMM yyyy" dateValue="{jsonmodel>/editingModel/PerformDate}"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'},{path : 'jsonmodel>/editingModel/OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}">
+						<layoutData>
+							<l:GridData span="L3 M3 S3"/>
+						</layoutData>
+					</DatePicker>
+					<Label text="Start Time" required="true">
+						<layoutData>
+							<l:GridData span="L2 M2 S2"/>
+						</layoutData>
+					</Label>
+					<TimePicker id="inputCOTime" value="{jsonmodel>/editingModel/PerformTime}"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'},{path : 'jsonmodel>/editingModel/OrderNumber'}], formatter: '.formatter.setVisibleForStatusCOdialog'}"
+						valueFormat="HH:mm:ss" displayFormat="HH:mm" placeholder="">
+						<layoutData>
+							<l:GridData span="L3 M3 S3"/>
+						</layoutData>
+					</TimePicker>
+					<!--Line6: Qty. and Checkboxes-->
+					<Label text="Order Qty." required="true">
+						<layoutData>
+							<l:GridData span="L2 M2 S2" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<Input id="inputCOQty" maxLength="4" liveChange="liveChangeIntegerOnly" value="{jsonmodel>/editingModel/Qty}"
+						enabled="{path : 'jsonmodel>/editingModel/Mode', formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L1 M1 S1"/>
+						</layoutData>
+					</Input>
+					<!--<Label text="Contrast/ Gadolinium"-->
+					<!--	required="{parts: [{path : 'jsonmodel>/editingModel/ContrastFlag'}], formatter: '.formatter.convertABAPFlagRequireToBoolean'}">-->
+					<!--	<layoutData>-->
+					<!--		<l:GridData span="L2 M2 S2" linebreak="true"/>-->
+					<!--	</layoutData>-->
+					<!--</Label>-->
+					<CheckBox id="sIdCheckboxContrast" selected="{jsonmodel>/editingModel/Contrast}" text="{i18n>contrastFull}"
+						select="setCommentContrastAnesthesia"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'}], formatter: '.formatter.setVisibleForStatus'}"
+						visible="{parts: [{path : 'jsonmodel>/editingModel/ContrastFlag'}], formatter: '.formatter.convertABAPTrueAndRequireToBoolean'}">
+						<layoutData>
+							<l:GridData span="L3 M3 S3"/>
+						</layoutData>
+					</CheckBox>
+					<CheckBox id="sIdCheckboxAnesthesia" selected="{jsonmodel>/editingModel/Anesthetist}" text="{i18n>anesthesiaFull}"
+						select="setCommentContrastAnesthesia"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'}], formatter: '.formatter.setVisibleForStatus'}"
+						visible="{parts: [{path : 'jsonmodel>/editingModel/AnesthetistFlag'}], formatter: '.formatter.convertABAPTrueAndRequireToBoolean'}">
+						<layoutData>
+							<l:GridData span="L3 M3 S3"/>
+						</layoutData>
+					</CheckBox>
+					<Label text="Comment">
+						<layoutData>
+							<l:GridData span="L2 M2 S2" linebreak="true"/>
+						</layoutData>
+					</Label>
+					<TextArea id="inputCOComment" rows="4" maxLength="256" value="{jsonmodel>/editingModel/Comment}"
+						enabled="{parts: [{path : 'jsonmodel>/editingModel/Mode'}], formatter: '.formatter.setVisibleForStatus'}">
+						<layoutData>
+							<l:GridData span="L10 M10 S10"/>
+						</layoutData>
+					</TextArea>
+				</form:content>
+			</form:SimpleForm>
+			<!-- *** Change Log Section *** //-->
+			<Panel expandable="true" headerText="Change Log" expanded="true"
+				visible="{parts: [{path: 'jsonmodel>/editingModel/Mode'},{path: 'jsonmodel>/editingModel/IsNew'}], formatter: '.formatter.setVisibleChangeLog'}">
+				<!--visible="{= !${parts: [{path: 'jsonmodel>/editingModel/Mode'}], formatter: '.formatter.setVisibleForStatus'}}">-->
+				<table:Table id="COChangeLog" visibleRowCount="3" rows="{path:'jsonmodel>/editingModel/ChangeLog'}" selectionBehavior="RowSelector"
+					enableColumnReordering="false" selectionMode="None" class="sapUiSizeCompact">
+					<table:Column width="20%" hAlign="Center">
+						<Text text="Status"/>
+						<table:template>
+							<Text text="{jsonmodel>ChangeType}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" hAlign="Center">
+						<Text text="Created By"/>
+						<table:template>
+							<Text text="{jsonmodel>ChangeBy}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" hAlign="Center">
+						<Text text="Employee Responsible"/>
+						<table:template>
+							<Text text="{jsonmodel>EmpResp}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" hAlign="Center">
+						<Text text="Date"/>
+						<table:template>
+							<!--<Text text="{jsonmodel>ChangeOn}"/>-->
+							<Text text="{ path: 'jsonmodel>ChangeOn', formatter: '.formatter.convertDateToThaiFormat' }"></Text>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" hAlign="Center">
+						<Text text="Time"/>
+						<table:template>
+							<!--<Text text="{jsonmodel>ChangeTime}"/>-->
+							<Text text="{ path: 'jsonmodel>ChangeTime', formatter: '.formatter.convertTimeToThaiFormat' }"></Text>
+						</table:template>
+					</table:Column>
+				</table:Table>
+			</Panel>
+			<!--Last Line: Error Msg //-->
+			<MessageStrip id="inputCOMessageStrip" text="Please input all required fields." type="Error" showIcon="true" showCloseButton="true"
+				visible="false" class="sapUiSmallMargin">
+				<layoutData>
+					<l:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</MessageStrip>
+			<!--<MessageStrip id="sIdCOMessage" type="Error" text="" showIcon="true" visible="false"></MessageStrip>-->
+			<!-- ******************* NEW LAYOUT END ******************* //-->
+			<!--	</l:content>-->
+			<!--</l:Grid>-->
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

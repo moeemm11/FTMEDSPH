@@ -1,0 +1,32 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="com.siph.orderset.entry.controller.Master" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="{jsonmodel>/loggedUserFullName}" showNavButton="{parts : [{path : 'jsonmodel>/patientDetail'}], formatter: '.formatter.isLaunchpadMode'}" navButtonPress="gotoSearchPatient">
+				<subHeader>
+					<Bar id="headerBar">
+						<contentMiddle>
+							<SearchField
+								id="searchField"
+								showRefreshButton="{= !${device>/support/touch} }"
+								width="100%"
+								search="onSearch">
+							</SearchField>
+						</contentMiddle>
+					</Bar>
+				</subHeader>
+				<content>
+					<Tree
+						id="masterList"
+						itemPress="onItemPress"
+					    mode="SingleSelectMaster">
+					</Tree>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML">
+					</core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

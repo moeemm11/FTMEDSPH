@@ -1,0 +1,11 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <layout:Grid vSpacing="0" hSpacing="0">
+		<layout:content>
+			<Label text="Multiple PO Search"/>
+		</layout:content>
+	</layout:Grid>
+</core:FragmentDefinition>

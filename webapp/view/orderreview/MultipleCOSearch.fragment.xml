@@ -1,0 +1,106 @@
+<core:FragmentDefinition 
+	xmlns="sap.m" 
+	xmlns:layout="sap.ui.layout" 
+	xmlns:form="sap.ui.layout.form" 
+	xmlns:table="sap.ui.table"
+	xmlns:core="sap.ui.core">
+	<layout:Grid vSpacing="0" hSpacing="0">
+		<layout:content>
+			<HBox>
+				<Label text="{i18n>mulCOhd.searchTxt}" class="sapUiTinyMarginTop"/>
+				<Input type="Text" id="multipleCOSearchInput" placeholder="{i18n>mulCOhd.searchBox}" width="98%" maxLength="50"
+					startSuggestion="3" suggest="multiHandleVHItemDesc" suggestionItemSelected="handleVHMultiVHClinicalOrderQuickSelect" 
+					showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false" maxSuggestionWidth="60%"				
+					enabled="true" class="blackFont sapUiTinyMarginBegin">
+					<suggestionColumns>
+						<Column hAlign="Begin" width="45%" demandPopin="true">
+							<Label text="Order Description"/>
+						</Column>
+						<Column hAlign="Begin" width="20%" demandPopin="true">
+							<Label text="Service Code"/>
+						</Column>
+						<Column hAlign="Begin" width="35%" demandPopin="true">
+							<Label text="Group Hierarchy"/>
+						</Column>
+					</suggestionColumns>
+					<dependents>
+						<ColumnListItem class="sapUiSizeCompact" id="multipleCOSuggestList">
+							<cells>
+								<Text text="{Ktext}"/>
+								<Text text="{Talst}"/>
+								<Text text="{Hierarchy}"/>
+							</cells>
+						</ColumnListItem>
+					</dependents>
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+				</Input>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</HBox>
+			<HBox>
+				<Label text="{i18n>mulCOsch.warningmsg}" class="redFont sapUiTinyMarginTop"/>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</HBox>
+			<ScrollContainer width="100%">
+			<table:Table enableColumnReordering="false" width="100%"
+				rows="{jsonmodel>/AddMultipleDialogData/coList}"
+				selectionMode="None"
+				visibleRowCount="10">
+					<table:columns>
+						<table:Column width="78%">
+							<table:multiLabels>
+								<Label text="{i18n>mulCOsch.tabLHd1}" design="Bold"/>
+								<Label text="{i18n>mulCOsch.tabLHd2}" design="Bold"/>
+								<Label text="{i18n>mulCOsch.tabLHd3}" design="Bold"/>
+							</table:multiLabels>
+							<table:template>
+								<VBox>
+									<customData>
+										<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+									</customData>									
+									<Text text="{jsonmodel>code}"/>
+									<Text text="{jsonmodel>desc}"/>
+									<Text text="{jsonmodel>orderTypeDesc}"/>
+								</VBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="22%">
+							<table:multiLabels>
+								<Label text="" design="Bold"/>
+								<Label text="{i18n>mulCOsch.tabRHd1}" design="Bold"/>
+								<Label text="{i18n>mulCOsch.tabRHd2}" design="Bold"/>
+							</table:multiLabels>
+							<table:template>
+								<VBox>
+									<HBox>
+										<core:Icon
+											visible="{= ${jsonmodel>isValidated}}"
+											class="sapUiTinyMargin"
+											src="sap-icon://flag"
+											color="#3A7E3F" >
+										</core:Icon>										
+										<Button icon="sap-icon://edit-outside" press="onCOEditItemForMultiDialog" class="sapUiTinyMarginEnd"/>
+										<Button icon="sap-icon://delete" type="Reject" press="onDeleteItemForMultiDialog"/>
+									</HBox>
+									<Text text="{jsonmodel>Price}{jsonmodel>Currency}"/>
+									<Text text="{jsonmodel>TotalPrice}{jsonmodel>Currency}" class="boldFont"/>
+								</VBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+					<table:layoutData>
+						<layout:GridData span="L12 M12 S12"/>
+					</table:layoutData>
+				</table:Table>
+				<layoutData>
+					<layout:GridData span="L12 M12 S12"/>
+				</layoutData>
+			</ScrollContainer>
+		</layout:content>
+	</layout:Grid>
+</core:FragmentDefinition>

@@ -1,0 +1,200 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:common="sap.ui.commons" xmlns:layout="sap.ui.layout"
+	xmlns:select="sap.m.Select" xmlns:tb="sap.ui.table" controllerName="com.siph.orderset.entry.controller.orderhistory.OrderHistoryList"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="Order History">
+				<content>
+					<!-- Common Patient Info //-->
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<!--<layout:Grid vSpacing="0">-->
+									<!--<layout:content>-->
+									<Image
+										src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+										width="55px">
+										<layoutData>
+											<layout:GridData span="L2 M2 S2"/>
+										</layoutData>
+									</Image>
+									<VBox class="sapUiTinyMarginBegin">
+										<HBox class="" alignItems="Center">
+											<core:Icon class="sapUiTinyMarginBegin" src="sap-icon://manu/tomb" visible="{jsonmodel>/patientInfo/DthInd}"/>
+											<Text text=" {jsonmodel>/patientInfo/Fullname}" class="bigFontForHeader" id="patientInfoFullname"/>
+											<Text text=" {jsonmodel>/patientInfo/Gschl}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Dob}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text="Patient No." class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Patnr}" class="sapUiTinyMarginBegin bigFontForHeader"/>
+											<Text text=" {jsonmodel>/patientInfo/Department}" class="sapUiTinyMarginBegin"/>
+											<core:Icon class="sapUiTinyMarginBegin" color="Critical" src="sap-icon://bell" tooltip="{i18n>notificationReviewTooltip}"
+												visible="{jsonmodel>/patientInfo/Notification}"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+										<HBox class="sapUiSmallMarginTop">
+											<Text text="Age:" class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Age} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Weight: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Weight} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" Height: " class="boldFont"/>
+											<Text text="{jsonmodel>/patientInfo/Height} |" class="sapUiTinyMarginBeginEnd"/>
+											<Text text=" BMI: " class="boldFont"/>
+											<Text
+												text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"
+												class="sapUiTinyMarginBeginEnd"/>
+											<Button id="BMIPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Allergy: " class="boldFont"/>-->
+											<Text text="{jsonmodel>/patientInfo/AllergyText}" class="boldFont sapUiTinyMarginEnd"/>
+											<Text visible="{=!${jsonmodel>/patientInfo/AllergyMoreVisible}}" text="{jsonmodel>/patientInfo/Allergie}"
+												class="redFont boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text="{jsonmodel>/patientInfo/Allergie}" class="redFont sapUiTinyMarginBeginEnd"/>-->
+											<Button id="AllergyPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AllergyMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Risk Factor: " class="boldFont"/>-->
+											<Text text="{jsonmodel>/patientInfo/RiskFactorText}" class="boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text=" {jsonmodel>/patientInfo/RiskFactor}" class="sapUiTinyMarginBeginEnd"/>-->
+											<Button id="RiskFactorPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/RiskFactorMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd"/>
+											<!--<Text text=" Precaution: " class="boldFont"/>-->
+											<Text text="{jsonmodel>/patientInfo/PrecautionText}" class="boldFont sapUiTinyMarginEnd"/>
+											<!--<Text text=" {jsonmodel>/patientInfo/Precaution}" class="sapUiTinyMarginBeginEnd"/>-->
+											<Button id="PrecautionPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/PrecautionMoreVisible}"/>
+											<Text text="|" class="sapUiTinyMarginEnd" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<!--<Text text=" Anaphylactic: " class="boldFont redFont" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>-->
+											<Text text="{jsonmodel>/patientInfo/AnaphylacticText}" class="boldFont redFont sapUiTinyMarginEnd"
+												visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<Button id="AnaphylacticPopover" icon="sap-icon://SAP-icons-TNT/more" class="buttonHeight buttonText buttonMargin sapUiTinyMarginEnd"
+												press="onOpenPatientInfoPopover" visible="{jsonmodel>/patientInfo/AnaphylacticMoreVisible}"/>
+											<layoutData>
+												<layout:GridData span="L10 M10 S10"/>
+											</layoutData>
+										</HBox>
+									</VBox>
+									<layoutData>
+										<layout:GridData span="L12 M12 S12"/>
+									</layoutData>
+								</HBox>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<Panel id="ListPanel">
+						<Toolbar height="3rem">
+							<ToolbarSpacer/>
+							<Select id="listPeriod" change="onFilterPeriodChange" visible="true">
+								<core:Item key="1" text="Since Yesterday"/>
+								<core:Item key="3" text="In Past 3 Days"/>
+								<core:Item key="7" text="In Past Week"/>
+								<core:Item key="14" text="In Past 2 Weeks"/>
+								<core:Item key="30" text="In Past Month"/>
+								<core:Item key="90" text="In Past 3 Months"/>
+								<core:Item key="180" text="In Past 6 Months"/>
+								<core:Item key="365" text="In Past Year"/>
+								<core:Item key="9999" text="Overall"/>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Select>
+						</Toolbar>
+						<tb:Table id="OrdListTab" selectionMode="None" class="tableHeaderBlue" rows="{/OrderListSet}" selectionBehavior="RowOnly" width="100%">
+							<tb:columns>
+								<tb:Column id="Falnr" width="7%" sortProperty="Falnr" showSortMenuEntry="false">
+									<Label text="Case No." tooltip="Case No." class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{Falnr}"/>
+									</tb:template>
+								</tb:Column>
+								<!--<tb:Column id="Falart" width="5%" sortProperty="Falnrt" showSortMenuEntry="false">-->
+								<!--	<Label text="Type"/>-->
+								<!--	<tb:template>-->
+								<!--		<Text text="{Falart}"/>-->
+								<!--	</tb:template>-->
+								<!--</tb:Column>-->
+								<tb:Column id="CreateDate" width="10%" sortProperty="CreateDate" showSortMenuEntry="false">
+									<Label text="Created On" tooltip="Created On" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{parts : [{path : 'CreateDate'}, {path : 'CreateTime/ms'}], formatter: '.formatter.formatDateTimeForOrderHistory'}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="Orgpf" width="8%" sortProperty="Orgpf" showSortMenuEntry="false">
+									<Label text="Clinic/Ward" tooltip="Clinic/Ward" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{Orgpf}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="sIdPhysicianName" width="13%" sortProperty="PhysicianName" showSortMenuEntry="false">
+									<Label text="Physician Name" tooltip="Physician Name" class="whiteBoldFont"/>
+									<tb:template>
+										<HBox>
+											<Text text="{PhysicianName}"/>
+										</HBox>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="CreateBy" width="8%" sortProperty="CreateBy" showSortMenuEntry="false">
+									<Label text="Created By" tooltip="Created By" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{OrderBy}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="OrdTypDesc" width="10%" sortProperty="OrdTypDesc" showSortMenuEntry="false">
+									<Label text="Document Type" tooltip="Document Type" class="whiteBoldFont"/>
+									<tb:template>
+										<HBox>
+											<core:Icon class="sapUiTinyMarginBeginEnd" color="#0000FF" src="{OrderTypeIcon}" tooltip="{IconTooltip}"/>
+											<Text text="{OrderTypeDesc}"/>
+											<core:Icon class="sapUiTinyMarginBeginEnd" color="{path : 'PrintIcon', formatter: '.formatter.colorIconPrintbyIconName'}" src="{PrintIcon}"
+												tooltip="{PrintTooltip}"/>
+										</HBox>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="tableActions" width="10%">
+									<Label text="Action" tooltip="Action" class="whiteBoldFont"/>
+									<tb:template>
+										<HBox>
+											<Button icon="sap-icon://delete" text="" class="sapUiTinyMarginEnd" press="onOrdBtnPressDelete" type="Reject"
+												visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}"
+												enabled="{path : 'CancelFlag', formatter: '.formatter.setInactiveColumn'}"/>
+											<Button icon="sap-icon://print" text="Print" class="sapUiTinyMarginEnd" press="onOrdBtnPressPrint" type="Emphasized"/>
+										</HBox>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="CancelFlag" width="6%" sortProperty="CancelFlag" showSortMenuEntry="false"
+									visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}">
+									<Label text="Deleted" tooltip="Deleted" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{CancelFlag}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="PrintOn" width="10%" sortProperty="PrintOn" showSortMenuEntry="false">
+									<Label text="Printed On" tooltip="Printed On" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{parts : [{path : 'PrintDate'}, {path : 'PrintTime/ms'}], formatter: '.formatter.formatDateTimeForPrintOn'}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="PrintBy" width="8%" sortProperty="PrintBy" showSortMenuEntry="false">
+									<Label text="Printed By" tooltip="Printed By" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{PrintBy}"/>
+									</tb:template>
+								</tb:Column>
+								<tb:Column id="Remarks" width="15%" sortProperty="Remarks" showSortMenuEntry="false">
+									<Label text="Remarks" tooltip="Remarks" class="whiteBoldFont"/>
+									<tb:template>
+										<Text text="{Remarks}"/>
+									</tb:template>
+								</tb:Column>
+							</tb:columns>
+						</tb:Table>
+					</Panel>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

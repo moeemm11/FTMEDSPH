@@ -1,0 +1,75 @@
+<core:FragmentDefinition 
+		xmlns="sap.m"
+        xmlns:tb="sap.ui.table"
+		xmlns:core="sap.ui.core">
+        >
+		<tb:Table id="StdOrdTab" selectionMode="None" rows="{/StdOrdListSet}" selectionBehavior="RowOnly" width="100%">
+			<tb:columns>
+				<tb:Column id="StdOFalnr" width="8%" sortProperty="StdOFalnr" showSortMenuEntry="false">
+					<Label text="Case No."/>
+					<tb:template>
+						<Text text="{Falnr}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOFalart" width="5%" sortProperty="StdOFalart" showSortMenuEntry="false">
+					<Label text="Type"/>
+					<tb:template>
+						<Text text="{Falart}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOOrgpf" width="8%" sortProperty="StdOOrgpf" showSortMenuEntry="false">
+					<Label text="Clinic/Ward"/>
+					<tb:template>
+						<Text text="{Orgpf}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOCreateDate" width="10%" sortProperty="StdOCreateDate" showSortMenuEntry="false">
+					<Label text="Date / Time"/>
+					<tb:template>
+						<Text text="{parts : [{path : 'CreateDate'}, {path : 'CreateTime/ms'}], formatter: '.formatter.formatDateTimeForOrderHistory'}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOOrdersetName" width="18%" sortProperty="StdOOrdersetName" showSortMenuEntry="false">
+					<Label text="Standing Order Name"/>
+					<tb:template>
+						<HBox>
+							<Text text="{OrdersetName}"/>
+							<core:Icon class="sapUiTinyMarginBeginEnd" color="#FF0000" src="sap-icon://flag" tooltip="Not Yet Printed"
+							visible="{=!${PrintFlag}}"/>
+						</HBox>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOOrdersetDesc" width="18%" sortProperty="StdOOrdersetDesc" showSortMenuEntry="false">
+					<Label text="Standing Order Description"/>
+					<tb:template>
+						<Text text="{OrdersetDesc}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOOrderBy" width="8%" sortProperty="StdOOrdersetBy" showSortMenuEntry="false">
+					<Label text="Ordered By"/>
+					<tb:template>
+						<Text text="{OrderBy}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOCancelFlag" width="6%" sortProperty="StdOCancelFlag" showSortMenuEntry="false"
+					visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}">
+					<Label text="Deleted"/>
+					<tb:template>
+						<Text text="{CancelFlag}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="StdOtableActions" width="19%">
+					<Label text="Action"/>
+					<tb:template>
+						<HBox>
+							<Button icon="sap-icon://delete" text="" class="sapUiTinyMarginEnd" press="onStdOBtnPressDelete" type="Reject"
+								visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}"
+								enabled="{path : 'CancelFlag', formatter: '.formatter.setInactiveColumn'}"/>
+							<Button icon="sap-icon://print" text="Selected" class="sapUiTinyMarginEnd" press="onStdOBtnPressActive" type="Emphasized"/>
+							<Button icon="sap-icon://print" text="All" press="onStdOBtnPressAll" type="Emphasized"/>
+						</HBox>
+					</tb:template>
+				</tb:Column>
+			</tb:columns>
+		</tb:Table>
+</core:FragmentDefinition>

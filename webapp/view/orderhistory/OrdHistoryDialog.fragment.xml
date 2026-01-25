@@ -1,0 +1,63 @@
+<core:FragmentDefinition 
+		xmlns="sap.m"
+        xmlns:tb="sap.ui.table"
+		xmlns:core="sap.ui.core">
+        >
+
+		<tb:Table id="OrdHistTab" selectionMode="None" rows="{/DoctorOrdListSet}" selectionBehavior="RowOnly" width="100%">
+			<tb:columns>
+				<tb:Column id="OrdHFalnr" width="8%" sortProperty="OrdHFalnr" showSortMenuEntry="false">
+					<Label text="Case No."/>
+					<tb:template>
+						<Text text="{Falnr}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="OrdHFalart" width="5%" sortProperty="OrdHFalart" showSortMenuEntry="false">
+					<Label text="Type"/>
+					<tb:template>
+						<Text text="{Falart}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="OrdHOrgpf" width="8%" sortProperty="OrdHOrgpf" showSortMenuEntry="false">
+					<Label text="Clinic/Ward"/>
+					<tb:template>
+						<Text text="{Orgpf}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="OrdHCreateDate" width="10%" sortProperty="OrdHCreateDate" showSortMenuEntry="false">
+					<Label text="Date / Time"/>
+					<tb:template>
+						<Text text="{parts : [{path : 'CreateDate'}, {path : 'CreateTime/ms'}], formatter: '.formatter.formatDateTimeForOrderHistory'}"/>
+					</tb:template>
+				</tb:Column>		
+				<tb:Column id="OrdHCreateFrom" width="18%" sortProperty="OrdHCreateFrom" showSortMenuEntry="false">
+					<Label text="Created From"/>
+					<tb:template>
+						<HBox>
+							<Text text="Order Review Application"/>
+							<core:Icon class="sapUiTinyMarginBeginEnd" color="#FF0000" src="sap-icon://flag" tooltip="Not Yet Printed"
+							visible="{=!${PrintFlag}}"/>
+						</HBox>
+					</tb:template>
+				</tb:Column>	
+				<tb:Column id="OrdHOrderBy" width="8%" sortProperty="OrdHOrdersetBy" showSortMenuEntry="false">
+					<Label text="Ordered By"/>
+					<tb:template>
+						<Text text="{OrderBy}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="OrdHtableActions" width="19%">
+					<Label text="Action"/>
+					<tb:template>
+						<HBox>
+							<Button icon="sap-icon://delete" text="" class="sapUiTinyMarginEnd" press="onOrdhBtnPressDelete" type="Reject"
+								visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}"
+								enabled="{path : 'CancelFlag', formatter: '.formatter.setInactiveColumn'}"/>
+							<Button icon="sap-icon://print" text="Print Preview" class="sapUiTinyMarginEnd" press="onOrdHBtnPressPrint" type="Emphasized"/>
+						</HBox>
+					</tb:template>
+				</tb:Column>				
+			</tb:columns>
+		</tb:Table>
+		
+</core:FragmentDefinition>

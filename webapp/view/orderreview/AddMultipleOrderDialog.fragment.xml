@@ -1,0 +1,107 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+  <Dialog id="AddMultipleOrderDialog" 
+			stretchOnPhone="true" 
+			stretch="true"
+			draggable="false"
+			title="Add Multiple Orders"
+			showHeader="false"
+			afterClose="closeImportStdOrdDialog"
+			>
+	<content>
+	<Page showHeader="true">
+		<customHeader>
+			<Bar>
+				<contentMiddle>
+					<Text text="Add Multiple Orders"/>
+				</contentMiddle>
+				<contentRight>
+					<Button  icon="sap-icon://decline" press="closeAddMultipleOrderDialog"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+		<content>
+		<IconTabBar
+			id="idIconTabBarNoIcons"
+			expandable="false"
+			headerMode="Inline"
+			>
+			<items>
+				<IconTabFilter
+					count="{= ${jsonmodel>/AddMultipleDialogData/moList}.length }"
+					key="moTab"
+					text="Medication Order">
+					<layout:Splitter>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="50%" resizable="true" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultipleMOSearch" type="XML" />
+						</VBox>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="auto" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.PatientInfo" type="XML" />
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultipleMOEdit" type="XML"/>
+						</VBox>
+					</layout:Splitter>
+				</IconTabFilter>
+				<IconTabFilter
+					count="{= ${jsonmodel>/AddMultipleDialogData/coList}.length }"
+					key="coTab"
+					text="Clinical Order">
+					<layout:Splitter>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="50%" resizable="true" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultipleCOSearch" type="XML" />
+						</VBox>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="auto" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.PatientInfo" type="XML" />
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultipleCOEdit" type="XML" />
+						</VBox>
+					</layout:Splitter>
+				</IconTabFilter>
+				<IconTabFilter
+					count="{= ${jsonmodel>/AddMultipleDialogData/poList}.length }"
+					key="poTab"
+					text="Physician Order">
+					<layout:Splitter>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="50%" resizable="true" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultiplePOSearch" type="XML" />
+						</VBox>
+						<VBox>
+							<layoutData>
+								<layout:SplitterLayoutData size="auto" />
+							</layoutData>
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.PatientInfo" type="XML" />
+							<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.MultiplePOEdit" type="XML" />
+						</VBox>
+					</layout:Splitter>
+				</IconTabFilter>
+			</items>
+		</IconTabBar>
+		</content>
+		<footer>
+			<OverflowToolbar>
+				<Button  icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" text="Import" type="Emphasized" press="onImportMultipleDialog"/>
+    			<Button  icon="sap-icon://decline" text="Close Window" press="closeAddMultipleOrderDialog"/>
+    			<ToolbarSpacer/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+	</content>
+  </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,102 @@
+<core:FragmentDefinition 
+	xmlns:core="sap.ui.core" 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns:table="sap.ui.table" 
+	xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" 
+	xmlns="sap.m" 
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	
+	<table:TreeTable 
+		selectionMode="None" 
+		enableSelectAll="false"
+		width="100%"
+		rows="{path:'jsonmodel>/createModel/rootPO', parameters: {arrayNames:['children']}}">
+		<table:toolbar>
+			<Toolbar>
+				<Title text="Physician Orders"/>
+				<ToolbarSpacer/>
+				<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+				<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+			</Toolbar>
+		</table:toolbar>
+	
+		<table:columns>
+			<table:Column width="5%">
+				<table:template>
+					<HBox>
+						<common:TriStateCheckBox change="onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+							enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/MOStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+							visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+						<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="45%">
+				<Label text="Physician Order"/>
+				<table:template>
+					<HBox>
+						<customData>
+							<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+						</customData>
+						<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+						<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+							<core:Icon class="sapUiTinyMarginBeginEnd" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future"
+								visible="{jsonmodel>ContinuousOrd}"/>
+							<Text text="{jsonmodel>Motx}"/>
+						</HBox>
+						<HBox visible="{jsonmodel>IsNew}" width="100%">
+							<core:Icon class="sapUiTinyMargin" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>ContinuousOrd}"/>
+							<Input type="Text" value="{jsonmodel>Motx}" width="100%" placeholder="Search for Medical Order..." startSuggestion="3" maxLength="50"
+								suggest="handleVHItemDesc" suggestionItemSelected="handleVHMedOrderQuickSelect" showSuggestion="true" showTableSuggestionValueHelp="false"
+								filterSuggests="false" maxSuggestionWidth="60%" enabled="{jsonmodel>isEnabled}" class="blackFont" valueState="{jsonmodel>valueState}">
+								<suggestionColumns>
+									<Column hAlign="Begin" width="70%" demandPopin="true">
+										<Label text="Description"/>
+									</Column>
+									<Column hAlign="Begin" width="30%" demandPopin="true">
+										<Label text="Template Group"/>
+									</Column>
+								</suggestionColumns>
+								<suggestionRows>
+									<ColumnListItem>
+										<cells>
+											<Text text="{DrugDesc}"/>
+											<Text text="{TP_group}"/>
+										</cells>
+									</ColumnListItem>
+								</suggestionRows>
+								<layoutData>
+									<FlexItemData growFactor="1"/>
+								</layoutData>
+								<customData>
+									<core:CustomData key="myrowdata" value="{parts : [{path : 'jsonmodel>rowTS'}], formatter: '.formatter.formatRowTS'}" writeToDom="true"></core:CustomData>
+								</customData>
+							</Input>
+							<Button icon="sap-icon://sys-cancel" press="onClearMOItem" tooltip="Clear Item"/>
+						</HBox>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="20%">
+				<Label text="Type"/>
+				<table:template>
+					<HBox>
+						<!-- For MO Item -->
+						<Text text="{jsonmodel>descrTextDose}" visible="false" maxLines="1" class="boldFont"/>
+						<Text text="{jsonmodel>descrText}" visible="{= !${jsonmodel>isFolder}}"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+			<table:Column width="30%">
+				<Label text="Comment"/>
+				<table:template>
+					<HBox>
+						<Text
+							text="{parts : [{path : 'jsonmodel>Ordur'},{path : 'jsonmodel>Orduru'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.formatDurationAndIssueQty'}"/>
+					</HBox>
+				</table:template>
+			</table:Column>
+		</table:columns>
+	</table:TreeTable>
+</core:FragmentDefinition>

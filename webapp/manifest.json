@@ -1,0 +1,253 @@
+{
+	"_version": "1.1.0",
+	"sap.app": {
+		"_version": "1.1.0",
+		"id": "com.siph.orderset.entry",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "ui5template.basicSAPUI5ApplicationProject",
+			"version": "1.40.12"
+		},
+		"dataSources": {
+		  "ZORDERSET_ENTRY_SRV": {
+			"uri": "/sap/opu/odata/sap/ZORDERSET_ENTRY_SRV/",
+			"type": "OData",
+			"settings": {
+			  "odataVersion": "2.0"
+			}
+		  }
+		}
+	},
+
+	"sap.ui": {
+		"_version": "1.1.0",
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_belize"
+		],
+		"fullWidth": true
+	},
+
+	"sap.ui5": {
+		"_version": "1.1.0",
+		"rootView": {
+			"viewName": "com.siph.orderset.entry.view.App",
+			"type": "XML"
+		},
+		"dependencies": {
+			"minUI5Version": "1.30.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+				"i18n": {
+					"type": "sap.ui.model.resource.ResourceModel",
+					"settings": {
+						"bundleName": "com.siph.orderset.entry.i18n.i18n"
+					}
+				},
+				"": {
+					"dataSource": "ZORDERSET_ENTRY_SRV"
+				}
+		},
+		"resources": {
+			"css": [{
+				"uri": "css/style.css"
+			}]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "com.siph.orderset.entry.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"async": true,
+				"bypassed": {
+					"target": [
+						"searchTarget"
+					]
+				}
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "main",
+					"target": ["searchTarget"]
+				},
+				{
+					"pattern": "orderStart",
+					"name": "orderStart",
+					"target": ["detailTarget", "masterTarget"]
+				},
+				{
+					"pattern": "OrderHistory",
+					"name": "OrderHistory",
+					"target": ["OrderHistoryTarget"]
+				},	
+				{
+					"pattern": "reviewOrder",
+					"name": "reviewOrder",
+					"target": ["reviewOrderTarget"]
+				},
+				{
+					"pattern": "orderReviewStart",
+					"name": "orderReviewStart",
+					"target": ["orderReviewHomeTarget"]
+				},
+				{
+					"pattern": "reviewNewOrder",
+					"name": "reviewNewOrder",
+					"target": ["reviewNewOrderTarget"]
+				},
+				{
+					"pattern": "orderHistoryTab",
+					"name": "orderHistoryTab",
+					"target": ["orderHistoryTabTarget"]
+				}
+			],
+			"targets": {
+				"splitviewTarget": {
+                    "viewName": "SplitView",
+                    "transition": "show"
+                },
+				"masterTarget": {
+                    "viewName": "Master",
+                    "parent": "splitviewTarget",
+                    "controlId": "splitContainerControl",
+                    "controlAggregation": "masterPages",
+                    "transition": "show"
+                },
+                "detailTarget": {
+                    "viewName": "Detail",
+                    "parent": "splitviewTarget",
+                    "controlId": "splitContainerControl",
+                    "controlAggregation": "detailPages",
+                    "transition": "show"
+                },
+                "searchTarget": {
+                    "viewName": "PatientSearch",
+                    "transition": "show"
+                },
+                "OrderHistoryTarget": {
+                	"viewName": "OrderHistory",
+                	"transition": "show"
+                },
+                "reviewOrderTarget": {
+                	"viewName": "ReviewOrder",
+                	"transition": "show"
+                },
+                "orderReviewHomeTarget": {
+                	"viewId": "orderReviewHomeTarget",
+                	"viewName": "orderreview/OrderReviewHome",
+                	"transition": "show"
+                },
+                "reviewNewOrderTarget": {
+                	"viewId": "reviewNewOrderTarget",
+                	"viewName": "orderreview/ReviewNewOrder",
+                	"transition": "baseSlide"
+                },
+                "orderHistoryTabTarget": {
+                	"viewId": "orderHistoryTabTarget",
+                	"viewName": "orderhistory/OrderHistoryList",
+                	"transition": "baseSlide"
+                },
+                "orderHistoryTabTarget_OLD": {
+                	"viewName": "orderhistory/OrderHistoryHome",
+                	"transition": "baseSlide"
+                },
+				"moSectionTarget": {
+					"viewId": "moSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionMOAddOrEdit",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"coSectionTarget": {
+					"viewId": "coSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionCOAddOrEdit",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"poSectionTarget": {
+					"viewId": "poSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionPOAddOrEdit",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"copyMOSectionTarget": {
+					"viewId": "copyMOSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionCopyMO",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"copyCOSectionTarget": {
+					"viewId": "copyCOSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionCopyCO",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"copyPOSectionTarget": {
+					"viewId": "copyPOSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionCopyPO",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"offOrderSectionTarget": {
+					"viewId": "offOrderSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionOffOrder",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				},
+				"editOrderSectionTarget": {
+					"viewId": "editOrderSectionTarget",
+					"parent": "orderReviewHomeTarget",
+					"viewPath": "com.siph.orderset.entry.view.orderreview",
+					"viewName": "SectionEditOrder",
+					"controlId": "fixFlexLayout",
+					"controlAggregation": "content"
+				}
+			}
+		}
+	}
+}

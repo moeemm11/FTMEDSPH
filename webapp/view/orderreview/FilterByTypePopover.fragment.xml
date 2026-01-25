@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Popover title="Choose Your Filter" placement="Bottom">
+		<CheckBox id="cbFilterTypeMO" text="Medication Order" selected="{jsonmodel>/reviewModel/filterType/MO}"
+			enabled="{= ${jsonmodel>/patientDetail/MODE} === ''}" select="onFilterByTypeChange"/>
+		<CheckBox id="cbFilterTypeCO" text="Clinical Order" selected="{jsonmodel>/reviewModel/filterType/CO}"
+			enabled="{= ${jsonmodel>/patientDetail/MODE} === ''}" select="onFilterByTypeChange"/>
+		<CheckBox id="cbFilterTypePO" text="Physician Order" selected="{jsonmodel>/reviewModel/filterType/PO}"
+			enabled="{= ${jsonmodel>/patientDetail/MODE} === ''}" select="onFilterByTypeChange" class="sapUiTinyMarginEnd"/>
+	</Popover>
+</core:FragmentDefinition>

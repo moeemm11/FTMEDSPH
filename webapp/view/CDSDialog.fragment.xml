@@ -1,0 +1,73 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:table="sap.ui.table"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <Dialog id="CDSDialog" 
+			title="Results of CDS checking" 
+			stretchOnPhone="true" 
+			stretch="false"
+			draggable="true"
+			contentWidth="90%"
+			contentHeight="80%"
+			afterClose="closeCDSDialog">
+  	<buttons>
+      <Button  icon="sap-icon://decline" text="Cancel" press="closeCDSDialog"/>
+      <Button  icon="sap-icon://complete" text="Confirm" press="onConfirmCDSDialog" type="Accept"/>
+	</buttons>
+	<subHeader>
+		<Bar>
+			<contentRight>
+				<Button icon="sap-icon://message-popup" text="Detail Logs"
+					type="{parts : [{path : 'jsonmodel>/messageList'}], formatter: '.formatter.setPopoverBtnType'}"
+					press="onMessagePopoverPress"/>
+			</contentRight>
+		</Bar>
+	</subHeader>
+	<content>
+			<table:Table id="TreeTableCDS" selectionMode="None" width="100%"
+				visible="true"
+				rows="{jsonmodel>/createModel/cds}">
+				<table:columns>
+					<table:Column width="5rem" hAlign="Center">
+						<Label text="Serverity" design="Bold"/>
+						<table:template>
+							<core:Icon src="{parts : [{path : 'jsonmodel>Severity'}], formatter: '.formatter.getIconByServerity'}" color="{parts : [{path : 'jsonmodel>Severity'}], formatter: '.formatter.getColorByServerity'}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="15rem">
+						<Label text="Message Type" design="Bold"/>
+						<table:template>
+							<Text text="{jsonmodel>Messagetype}"/>
+						</table:template>
+					</table:Column>
+					<table:Column>
+						<Label text="Short Message" design="Bold"/>
+						<table:template>
+							<Text text="{jsonmodel>ShortMessage}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="15rem">
+						<Label text="Reason Text" design="Bold"/>
+						<table:template>
+							<Select selectedKey="{jsonmodel>Reason}" items="{path:'jsonmodel>/cacheCDSReason', templateShareable:false}">
+								<core:Item key="{jsonmodel>ReasonID}" text="{jsonmodel>ReasonText}" />
+			            		<customData>
+					              <core:CustomData key="mydataCDS" value="{parts : [{path : 'jsonmodel>Severity'}, {path : 'jsonmodel>Reason'}], formatter: '.formatter.setCDSMandatory'}" writeToDom="true"></core:CustomData>
+					            </customData>
+			            	</Select>
+						</table:template>
+					</table:Column>
+					<table:Column>
+						<Label text="Reason Description" design="Bold"/>
+						<table:template>
+							<Input value="{jsonmodel>ReasonText}"/>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+		
+	</content>
+  </Dialog>
+</core:FragmentDefinition>

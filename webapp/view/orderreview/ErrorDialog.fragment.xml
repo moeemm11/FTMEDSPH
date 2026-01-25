@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="errorDialog" type="Message" 
+			state="Information"
+			title="{i18n>errorDialogTitle}" icon="sap-icon://message-information">
+		<buttons>
+			<Button text="OK" press="fnOnCloseErrorDialog"/>
+		</buttons>
+		<content>
+			<Text text="{Value>/ErrorText}"/>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

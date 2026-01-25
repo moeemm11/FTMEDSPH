@@ -1,0 +1,57 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" xmlns:commons="sap.ui.commons">
+	<Dialog id="sIdDialogVMAPhysician" type="Message" title="{Text>/Title}" contentWidth="20%">
+		<!--contentHeight="15%" contentWidth="20%"-->
+		<buttons>
+			<Button text="Submit" press="fnOnOKVMAPhysician"/>
+			<Button text="Cancel" press="fnOnCloseVMAPhysicianDialog"/>
+		</buttons>
+		<content>
+			<Text text="Name : {Text>/PhysicianName}" width="100%">
+				<layoutData>
+					<FlexItemData growFactor="0.1"/>
+				</layoutData>
+			</Text>
+			<Input type="Text" id="sIdVMAPhysician" value="{Text>/PhysicianID}" width="100%" startSuggestion="1" suggest="fnOnSuggestVMAPhysicianName"
+				suggestionItemSelected="fnOnVMAPhysicianSelect" showSuggestion="true" showTableSuggestionValueHelp="false" filterSuggests="false"
+				suggestionRows="{/PhysicianHelpVMASet}" submit="fnOnOKVMAPhysician" maxSuggestionWidth="20%" placeholder="Search for Physician..." class="">
+				<suggestionColumns>
+					<Column hAlign="Begin">
+						<Label text="Name"/>
+					</Column>
+					<Column hAlign="Begin" width="20%" demandPopin="true">
+						<Label text="VMA"/>
+					</Column>
+				</suggestionColumns>
+				<suggestionRows>
+					<ColumnListItem>
+						<cells>
+							<Text text="{PhysicianName} {PhysicianLastName}"/>
+							<Text text="{PhysicianID}"/>
+						</cells>
+					</ColumnListItem>
+				</suggestionRows>
+				<layoutData>
+					<FlexItemData growFactor="0.1"/>
+				</layoutData>
+			</Input>
+			<MessageStrip type="Error" text="" showIcon="true" visible="false"></MessageStrip>
+			<l:HorizontalLayout>
+				<l:content>
+					<l:VerticalLayout width="180px">
+						<l:content>
+							<Text text="Prescribing Department:"></Text>
+							<Text text="Prescribing OU:"></Text>
+						</l:content>
+					</l:VerticalLayout>
+					<l:VerticalLayout>
+						<l:content>
+							<Text text="{jsonmodel>/patientDetail/DEPTOU}"></Text>
+							<Text text="{jsonmodel>/patientDetail/TREAOU}"></Text>
+						</l:content>
+					</l:VerticalLayout>
+				</l:content>
+			</l:HorizontalLayout>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

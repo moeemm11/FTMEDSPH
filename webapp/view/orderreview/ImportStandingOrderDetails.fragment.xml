@@ -1,0 +1,228 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml">
+	<!--############### Physicain Order @@@@@@@@@@@@@@@//-->
+	<Panel id="POPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+		<headerToolbar>
+			<Toolbar>
+				<Title text="{i18n>PhysicianOrder}"/>
+			</Toolbar>
+		</headerToolbar>
+		<content>
+			<ScrollContainer width="100%">
+				<table:TreeTable id="TreeTablePO" selectionMode="None" enableSelectAll="false"
+					visibleRowCount="{path : 'jsonmodel>/createModel/rootPO', formatter: '.formatter.countTableRow'}" width="100%" visibleRowCountMode="Fixed"
+					toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+					enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootPO', parameters: {arrayNames:['children']}}">
+					<!--visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" 	-->
+					<table:toolbar>
+						<Toolbar>
+							<Title text="Physician Orders"/>
+							<ToolbarSpacer/>
+							<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+							<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+						</Toolbar>
+					</table:toolbar>
+					<table:columns>
+						<table:Column width="18%">
+							<Label text="Actions" design="Bold"/>
+							<table:template>
+								<HBox>
+									<common:TriStateCheckBox change="_onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+										enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/POStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+										visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+									<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="40%">
+							<Label text="Order Description" design="Bold"/>
+							<table:template>
+								<HBox>
+									<customData>
+										<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+									</customData>
+									<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+									<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+										<core:Icon class="sapUiTinyMarginBeginEnd" color="#4F9EE1" src="sap-icon://future" visible="{jsonmodel>continuous}"
+											tooltip="Continuous Order"/>
+										<Text text="{jsonmodel>desc}"/>
+									</HBox>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="10%">
+							<Label text="Type" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text text="{jsonmodel>orderTypeDesc}" visible="{= !${jsonmodel>isFolder}}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="32%">
+							<Label text="Comment" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text text="{jsonmodel>comment}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+				</table:TreeTable>
+			</ScrollContainer>
+		</content>
+	</Panel>
+	<!-- ###############   Clinical Order @@@@@@@@@@@@@@@//-->
+	<Panel id="COPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+		<headerToolbar>
+			<Toolbar>
+				<Title text="{i18n>ClinicalOrder}"/>
+			</Toolbar>
+		</headerToolbar>
+		<content>
+			<ScrollContainer width="100%">
+				<table:TreeTable id="TreeTableCO" selectionMode="None" enableSelectAll="false"
+					visibleRowCount="{path : 'jsonmodel>/createModel/rootCO', formatter: '.formatter.countTableRow'}" width="100%"
+					visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" visibleRowCountMode="Fixed"
+					toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+					enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootCO', parameters: {arrayNames:['children']}}">
+					<table:toolbar>
+						<Toolbar>
+							<Title text="{i18n>ClinicalOrder}"/>
+							<ToolbarSpacer/>
+							<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+							<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+						</Toolbar>
+					</table:toolbar>
+					<table:columns>
+						<table:Column width="18%">
+							<Label text="Actions" design="Bold"/>
+							<table:template>
+								<HBox>
+									<common:TriStateCheckBox change="_onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+										enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/COStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+										visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+									<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="40%">
+							<Label text="Order Description" design="Bold"/>
+							<table:template>
+								<HBox>
+									<customData>
+										<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+									</customData>
+									<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"></Text>
+									<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+										<core:Icon class="sapUiTinyMarginBeginEnd" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future"
+											visible="{jsonmodel>continuous}"/>
+										<Text text="{jsonmodel>desc}"/>
+									</HBox>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="15%">
+							<Label text="Date" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text text="{parts : [{path : 'jsonmodel>orderDate'}], formatter: '.formatter.formatShortDateLocal'}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="27%">
+							<Label text="Comment" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text text="{jsonmodel>comment}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+				</table:TreeTable>
+			</ScrollContainer>
+		</content>
+	</Panel>
+	<!-- ###############   Medication Order @@@@@@@@@@@@@@@//-->
+	<Panel id="MOPanel" expandable="true" expanded="true" class="sapUiSizeCompact">
+		<headerToolbar>
+			<Toolbar>
+				<Title text="{i18n>MedicationOrder}"/>
+			</Toolbar>
+		</headerToolbar>
+		<content>
+			<ScrollContainer width="100%">
+				<table:TreeTable id="TreeTableMO" selectionMode="None" enableSelectAll="false"
+					visibleRowCount="{path : 'jsonmodel>/createModel/rootMO', formatter: '.formatter.countTableRow'}" width="100%"
+					visible="{path : 'jsonmodel>/createModel/name', formatter: '.formatter.setVisibleForTreeTable'}" visibleRowCountMode="Fixed"
+					toggleOpenState="onTableTreeToggleState" firstVisibleRowChanged="onFirstVisibleRowChanged" columnResize="onFirstVisibleRowChanged"
+					enableColumnReordering="false" rows="{path:'jsonmodel>/createModel/rootMO', parameters: {arrayNames:['children']}}">
+					<table:toolbar>
+						<Toolbar>
+							<Title text="{i18n>MedicationOrder}"/>
+							<ToolbarSpacer/>
+							<Button text="Collapse All" icon="sap-icon://collapse-group" press="onCollapseAll" tooltip="Collapse All"/>
+							<Button text="Expand All" icon="sap-icon://expand-group" press="onExpandAll" tooltip="Expand All"/>
+						</Toolbar>
+					</table:toolbar>
+					<table:columns>
+						<table:Column width="18%">
+							<Label text="Actions" design="Bold"/>
+							<table:template>
+								<HBox>
+									<common:TriStateCheckBox change="_onTCBSelect" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"
+										enabled="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}, {path : 'jsonmodel>/tempModel/MOStatus'}], formatter: '.formatter.tCheckboxCOEnabled'}"
+										visible="{parts : [{path : 'jsonmodel>isFolder'}, {path : 'jsonmodel>mandatory'}, {path : 'jsonmodel>cardinality'}], formatter: '.formatter.tCheckboxCOVisible'}"/>
+									<core:Icon src="sap-icon://folder" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%">
+							<Label text="Order Description" design="Bold"/>
+							<table:template>
+								<HBox>
+									<customData>
+										<core:CustomData key="mydata" value="{parts : [{path : 'jsonmodel>color'}], formatter: '.formatter.setColor'}" writeToDom="true"></core:CustomData>
+									</customData>
+									<Text text="{jsonmodel>desc}" visible="{jsonmodel>isFolder}"/>
+									<HBox visible="{= !${jsonmodel>isFolder} &amp;&amp; !${jsonmodel>IsNew} }">
+										<core:Icon class="sapUiTinyMarginBeginEnd" tooltip="Continuous Order" color="#4F9EE1" src="sap-icon://future"
+											visible="{jsonmodel>ContinuousOrd}"/>
+										<!--<Text text="{jsonmodel>Motx}"/>-->
+										<Text text="{jsonmodel>DrugName}"/>
+									</HBox>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%">
+							<Label text="Dosage" design="Bold"/>
+							<table:template>
+								<HBox>
+									<!-- For MO Item -->
+									<Text text="{jsonmodel>descrTextDose}" visible="false" maxLines="1" class="boldFont"/>
+									<Text text="{jsonmodel>descrText}" visible="{= !${jsonmodel>isFolder}}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="10%">
+							<Label text="Dur. (Qty.)" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text
+										text="{parts : [{path : 'jsonmodel>Ordur'},{path : 'jsonmodel>Orduru'},{path : 'jsonmodel>Dispquan'},{path : 'jsonmodel>Dispquanu'}], formatter: '.formatter.formatDurationAndIssueQty'}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="12%">
+							<Label text="Check Condition" design="Bold"/>
+							<table:template>
+								<HBox>
+									<Text text="{jsonmodel>Prncstx}"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+				</table:TreeTable>
+			</ScrollContainer>
+		</content>
+	</Panel>
+</core:FragmentDefinition>

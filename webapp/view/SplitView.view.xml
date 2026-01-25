@@ -1,0 +1,6 @@
+<mvc:View controllerName="com.siph.orderset.entry.controller.SplitView"
+	xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<SplitContainer id="splitContainerControl" mode="{=${device>/system/tablet} ? 'HideMode' : 'ShowHideMode'}">
+	</SplitContainer>
+</mvc:View>

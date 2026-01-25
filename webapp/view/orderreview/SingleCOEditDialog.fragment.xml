@@ -1,0 +1,280 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <Dialog id="COItemDialog" 
+			title="Clinical Order Detail" 
+			stretchOnPhone="true" 
+			stretch="{device>/system/tablet}"
+			draggable="false"
+			contentWidth="99%"
+			contentHeight="70%"
+			afterClose="closeCOItemDialog"
+			>
+  	<buttons>
+      <Button  icon="sap-icon://decline" text="Cancel" press="closeCOItemDialogForSingle"/>
+      <Button  icon="sap-icon://accept" text="Add" press="onOKCOItemDialogForSingle" id="coButtonText"/>
+	</buttons>
+	<content>
+		<Input id="hiddenMode" type="Text" visible="false"/>
+		<form:SimpleForm layout="ResponsiveGridLayout" editable="true" columnsL="1">
+			<form:content>
+				
+				<!--Line1: Search-->
+				<!-- No need -->
+				
+				<!--Line2: Order Description-->
+				<Label text="Description">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCODesc" class="bigBlackFont" enabled="false" >
+					<layoutData>
+			          <l:GridData span="L10 M10 S10"/>
+			        </layoutData>
+				</Input>
+
+				<!--Line3: Service Code&Order Type-->
+				<Label text="Service Code">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOServiceCode" maxLength="10" enabled="false">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</Input>
+				<Label text="Order Type">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOOrderTypeDesc" maxLength="30" enabled="false">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</Input>
+				<Input id="inputCOOrderType" visible="false"/>
+				
+				<!--Line4: Hierarchy-->
+				<Label text="Hierarchy" class="sapUiSmallMarginBottom">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" linebreak="true"/>
+			        </layoutData>
+				</Label>
+				<Input class="sapUiSmallMarginBottom" id="inputCOHierarchy" maxLength="512" enabled="false">
+					<layoutData>
+			          <l:GridData span="L10 M10 S10" />
+			        </layoutData>
+				</Input>
+				
+				<!-- Start Date/Time //-->
+				<Label text="Start Date" required="true">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<DatePicker id="inputCOStartDate" displayFormat="dd/MM/yyyy">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</DatePicker>
+				<Label text="Start Time" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<TimePicker id="inputCOStartTime" valueFormat="HH:mm:ss" displayFormat="HH:mm:ss"
+							placeholder="HH:mm:ss"
+							support2400="true">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</TimePicker>
+				
+				<!-- End Date/Time //-->
+				<Label text="End Date" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<DatePicker id="inputCOEndDate" displayFormat="dd/MM/yyyy">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</DatePicker>
+				<Label text="End Time" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<TimePicker id="inputCOEndTime" valueFormat="HH:mm:ss" displayFormat="HH:mm:ss"
+							placeholder="HH:mm:ss"
+							support2400="true">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</TimePicker>
+				
+		        <!--Line5: Qty. and Checkboxes-->
+				<Label text="Order Qty." required="true">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOQty" maxLength="4" liveChange="liveChangeIntegerOnly"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				>
+					<layoutData>
+			          <l:GridData span="L1 M1 S4" />
+			        </layoutData>
+				</Input>
+				<Label text="Date" required="true" visible="false">
+					<layoutData>
+			          <l:GridData span="L1 M1 S1" />
+			        </layoutData>
+				</Label>
+				<DatePicker id="inputCODate" displayFormat="dd/MM/yyyy" visible="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S4" />
+			        </layoutData>
+				</DatePicker>
+			
+				<RadioButton id="inputCOOneDay" text="One Day Order" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S6" />
+			        </layoutData>
+				</RadioButton>
+				<RadioButton id="inputCOCon" text="Continuous Order" >
+					<layoutData>
+			          <l:GridData span="L4 M4 S6" />
+			        </layoutData>
+				</RadioButton>
+				<Label text="Comment">
+				    <layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>				
+				</Label>
+				<Input id="inputCOComment" maxLength="256"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				>
+					<layoutData>
+			          <l:GridData span="L10 M10 S10" />
+			        </layoutData>
+				</Input>
+				
+				<!-- Created By Date Time //-->
+				<Label text="Created By" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOCreatedBy" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Created Date" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOCreatedDate" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Created Time" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOCreatedTime" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				
+				<!-- Off By Date Time //-->
+				<Label text="Off By" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOOffBy" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Off Date" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOOffDate" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Off Time" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOOffTime" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				
+				<!-- Reviewed By Date Time //-->
+				<Label text="Reviewed By" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOReviewedBy" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Reviewed Date" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOReviewedDate" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Reviewed Time" required="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputCOReviewedTime" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+			</form:content>
+		</form:SimpleForm>
+		<MessageStrip
+			id="inputCOMessageStrip"
+			text="Please input all required fields with valid values."
+			type="Error"
+			showIcon="true"
+			showCloseButton="true"
+			visible="false"
+			class="sapUiSmallMargin">
+			<layoutData>
+	          <l:GridData span="L12 M12 S12" />
+	        </layoutData>
+		</MessageStrip>
+	</content>
+  </Dialog>
+</core:FragmentDefinition>

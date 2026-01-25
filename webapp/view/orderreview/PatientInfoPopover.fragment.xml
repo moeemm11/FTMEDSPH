@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Popover id="PaitentInfoPopover" title="Allergy" placement="VerticalPreferredBottom" contentWidth="300px">
+		<footer></footer>
+		<VBox id="PatientInfoPopoverVBox" class="sapUiSmallMargin">
+			<!--class="redFont"-->
+			<Text id="PatientInfoPopoverText"/>
+		</VBox>
+		<VBox id="PatientInfoPopoverVBoxBMI" class="sapUiSmallMargin">
+			<HBox><Label text="BSA: " class="boldFont"/><Text text="{jsonmodel>/patientInfo/Bsa}" class="sapUiTinyMarginBegin"/></HBox>
+			<HBox><Label text="IBW: " class="boldFont"/><Text text="{jsonmodel>/patientInfo/Ibw}" class="sapUiTinyMarginBegin"/></HBox>
+			<HBox><Label text="Adjusted Body Weight: " class="boldFont"/><Text text="{jsonmodel>/patientInfo/Adjbw}" class="sapUiTinyMarginBegin"/></HBox>
+			<HBox><Label text="Total Body Weight: " class="boldFont"/><Text text="{jsonmodel>/patientInfo/Weight}" class="sapUiTinyMarginBegin"/></HBox>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

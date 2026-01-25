@@ -1,0 +1,131 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:tab="sap.ui.table"
+	xmlns:core="sap.ui.core">
+	<Dialog id="CDSCheckDialog" title="{jsonmodel>/messageLogDialog/Title}" stretchOnPhone="true" stretch="true" draggable="false"
+		afterClose="closeCOItemDialog">
+		<buttons>
+			<Button icon="sap-icon://accept" text="Confirm" type="Accept" press="onOKCDSCheckDialog" id="cdsOKButton"
+				visible="{= !${jsonmodel>/isError}}"/>
+			<Button icon="sap-icon://decline" text="Cancel" press="onCloseCDSCheckDialog"/>
+		</buttons>
+		<content>
+			<ToolbarSpacer/>
+			<HBox class="sapUiSmallMarginBeginEnd">
+				<VBox width="50%">
+					<HBox>
+						<SegmentedButton selectedKey="ALL" selectionChange="onMessageServerityFilter">
+							<items>
+								<SegmentedButtonItem text="All ({= ${jsonmodel>/messageListDoctor}.length})" key="ALL"/>
+								<SegmentedButtonItem key="C" icon="sap-icon://SAP-icons-TNT/manual-task" tooltip="{i18n>tooltipCDSCritical}"
+									text="{ path: 'jsonmodel>/messageListDoctor', formatter: '.formatter.countCriticalMessage'}"/>
+								<SegmentedButtonItem key="E" icon="sap-icon://message-error" tooltip="{i18n>tooltipCDSError}"
+									text="{ path: 'jsonmodel>/messageListDoctor', formatter: '.formatter.countErrorMessage'}"/>
+								<SegmentedButtonItem key="W" icon="sap-icon://message-warning" tooltip="{i18n>tooltipCDSWarning}"
+									text="{ path: 'jsonmodel>/messageListDoctor', formatter: '.formatter.countWarningMessage'}"/>
+								<SegmentedButtonItem key="I" icon="sap-icon://message-information" tooltip="{i18n>tooltipCDSInformation}"
+									text="{ path: 'jsonmodel>/messageListDoctor', formatter: '.formatter.countInformationMessage'}"/>
+							</items>
+						</SegmentedButton>
+						<Select id="sIdListPeriodCDS" enabled="true" change="onFilterPeriodCDSChange" selectedKey="{jsonmodel>/SelectedPeriodCDS}"
+							class="sapUiTinyMarginBegin">
+							<core:Item key="new" text="New"/>
+							<core:Item key="0" text="Current Day"/>
+							<core:Item key="3" text="In Past 3 Days"/>
+							<core:Item key="7" text="In Past Week"/>
+							<core:Item key="14" text="In Past 2 Weeks"/>
+							<core:Item key="30" text="In Past Month"/>
+							<core:Item key="90" text="In Past 3 Months"/>
+							<core:Item key="9999" text="Overall"/>
+							<layoutData>
+								<OverflowToolbarLayoutData priority="NeverOverflow"/>
+							</layoutData>
+						</Select>
+					</HBox>
+				</VBox>
+				<VBox width="50%" alignItems="End">
+					<Button icon="sap-icon://message-popup" text="Detial Logs" type="Reject" visible="false"/>
+				</VBox>
+			</HBox>
+			<ToolbarSpacer/>
+			<l:Splitter orientation="Vertical" height="90%">
+				<tab:Table id="CDSCheckList" rows="{jsonmodel>/messageListDoctor}" selectionMode="Single" visibleRowCount="10" selectionBehavior="RowOnly"
+					rowSelectionChange="onCDSRowSelectionChange" class="sapUiSizeCompact">
+					<tab:layoutData><l:SplitterLayoutData size="50%" resizable="false"/></tab:layoutData>
+					<tab:columns>
+						<tab:Column width="4%">
+							<Label text=""/>
+							<tab:template>
+								<Text text='New' class="bigRedFont sapUiTinyMarginBegin marginTop5px" tooltip="New" visible="{= ${jsonmodel>IsNew}}"/>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="8%">
+							<Label text="Date"/>
+							<tab:template>
+								<HBox class="sapUiSmallMarginBeginEnd">
+									<Text text="{jsonmodel>CreateDate}" wrapping="false"/>
+								</HBox>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="6%">
+							<Label text="Time"/>
+							<tab:template>
+								<HBox class="sapUiSmallMarginBeginEnd">
+									<Text text="{jsonmodel>CreateTime}" wrapping="false"/>
+								</HBox>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="4%">
+							<Label text="Severity"/>
+							<tab:template>
+								<HBox class="sapUiSmallMarginBeginEnd">
+									<core:Icon src="{ path: 'jsonmodel>Severity', formatter: '.formatter.formatAvailableToIcon'}"
+										color="{ path: 'jsonmodel>Severity', formatter: '.formatter.formatAvailableToColor'}"/>
+								</HBox>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="10%">
+							<Label text="Message Type"/>
+							<tab:template>
+								<HBox>
+									<Text text="{jsonmodel>type}" wrapping="false"/>
+								</HBox>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="25%">
+							<Label text="Short Message"/>
+							<tab:template>
+								<HBox>
+									<Text text="{jsonmodel>title}" wrapping="true"/>
+								</HBox>
+							</tab:template>
+						</tab:Column>
+						<tab:Column width="15%">
+							<Label text="Reason Text"/>
+							<tab:template>
+								<Select selectedKey="{jsonmodel>Reason}" visible="{= ${jsonmodel>isCDS}}"
+									items="{path:'jsonmodel>/cacheCDSReason', templateShareable:false}"
+									enabled="{ path: 'jsonmodel>InputReasonPhys', formatter: '.formatter.convertABAPFlagToBoolean'}">
+									<core:Item key="{jsonmodel>ReasonID}" text="{jsonmodel>ReasonText}"/>
+									<customData>
+										<core:CustomData key="mydataCDS"
+											value="{parts : [{path : 'jsonmodel>Severity'}, {path : 'jsonmodel>Reason'}], formatter: '.formatter.setCDSMandatory'}" writeToDom="true"></core:CustomData>
+									</customData>
+								</Select>
+							</tab:template>
+						</tab:Column>
+						<tab:Column>
+							<Label text="Reason Description"/>
+							<tab:template>
+								<Input visible="{= ${jsonmodel>isCDS}}" value="{jsonmodel>ReasonText}"
+									enabled="{ path: 'jsonmodel>InputReasonPhys', formatter: '.formatter.convertABAPFlagToBoolean'}"></Input>
+							</tab:template>
+						</tab:Column>
+					</tab:columns>
+				</tab:Table>
+				<Panel headerText="Detail" id="htmlPanelId" backgroundDesign="Solid">
+					<core:HTML id="htmlDetailId" sanitizeContent="true"/>
+					<layoutData><l:SplitterLayoutData size="50%"/></layoutData>
+				</Panel>
+			</l:Splitter>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

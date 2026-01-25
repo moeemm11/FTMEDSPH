@@ -1,0 +1,310 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <Dialog id="POItemDialog" 
+			title="Physician Order Detail" 
+			stretchOnPhone="true" 
+			stretch="{device>/system/tablet}"
+			draggable="false"
+			contentWidth="60%"
+			contentHeight="60%"
+			afterClose="closePOItemDialog"
+			>
+  	<buttons>
+      <Button  icon="sap-icon://decline" text="Cancel" press="closePOItemDialog"/>
+      <Button  icon="sap-icon://accept" text="Add" press="onOKPOItemDialog" id="poButtonText"/>
+	</buttons>
+	<content>
+		<Input id="hiddenMode" type="Text" visible="false"/>
+		<form:SimpleForm layout="ResponsiveGridLayout" editable="true" columnsL="1">
+			<form:content>
+			    
+			    <!--Hidden Fields-->
+				<Label visible="false" text="Case Type" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Select id="filterCaseType" change="onFilterCaseTypeChange" visible="false">
+					<core:Item key="" text="All" />
+            		<core:Item key="1" text="IPD"/>
+            		<core:Item key="2" text="OPD" />
+            		<core:Item key="3" text="IPD/OPD" />
+            		<layoutData>
+				        <l:GridData span="L4 M4 S4" />
+				    </layoutData>
+            	</Select>
+				<Label text="Order Type" visible="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Select id="filterOrderType" items="{/POHelpOrderTypeSet}" visible="false">
+            		<core:Item key="{PorderTypId}" text="{PorderTypTxt}" />
+            		<layoutData>
+				        <l:GridData span="L4 M4 S4" />
+				    </layoutData>
+            	</Select>
+            	<!--Line1: Priorirty-->
+				<Label text="Priorirty">
+					<layoutData>
+						<l:GridData span="L2 M2 S2"/>
+					</layoutData>
+				</Label>
+				<RadioButtonGroup id="inputPOPriority" columns="5"
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}">
+					<buttons>
+						<RadioButton id="RB3-1" text="Elective"/>
+						<RadioButton id="RB3-2" text="Urgent"/>
+						<RadioButton id="RB3-3" text="Emergency"/>
+					</buttons>
+					<layoutData>
+						<l:GridData span="L10 M10 S10"/>
+					</layoutData>
+				</RadioButtonGroup>
+            	<!--Line1: Saerch-->
+				<Label text="Search" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input class="sapUiSmallMarginBottom"
+				       placeholder="Search for Physician Order..."
+				       maxLength="117"
+				       type="Text" 
+				       id="inputPOSearch" startSuggestion="1" 
+				       suggest="handleVHItemDesc"
+				       suggestionItemSelected="handleVHPhysicianOrderSelect"
+				       showSuggestion="true" 
+				       showTableSuggestionValueHelp="false"
+				       filterSuggests="false"
+				       suggestionRows="{/POHelpNameSet}"
+				       maxSuggestionWidth="40%"
+				       visible="false"
+				       >
+					<layoutData>
+			        	<l:GridData span="L10 M10 S10" />
+			        </layoutData>
+			        <suggestionColumns>
+						<!--<Column hAlign="Begin" demandPopin="true">-->
+					 <!--     <Label text="Case Type" />-->
+						<!--</Column>-->
+						<Column hAlign="Begin" demandPopin="true" width="70%">
+							<Label text="Order Description" />
+						</Column>
+						<Column hAlign="Begin" demandPopin="true" width="30%">
+							<Label text="Order Type" />
+						</Column>
+						
+				    </suggestionColumns>
+				    <suggestionRows>
+					    <ColumnListItem class = "sapUiSizeCompact">
+							<cells>
+								<!--<Text text="{parts: [{path: 'CaseType'}], formatter: '.formatter.formatCaseTypeDesc'}"/>-->
+	                            <Text text="{PorderTxt}"/>
+	                            <Text text="{Porder_typ_txt}"/>
+							</cells>
+					    </ColumnListItem>
+				    </suggestionRows>
+				</Input>
+		
+		        <!--Line2: Order Description-->
+				<Label text="Description" required="true">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputPODesc" maxLength="117"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				class="bigBlackFont">
+					<layoutData>
+			          <l:GridData span="L10 M10 S10" />
+			        </layoutData>
+				</Input>
+				
+				<!--Hidden Fields-->
+				<Label visible="false" text="Case Type" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input visible="false" id="inputPOCaseTypeDesc">
+					<layoutData>
+			          <l:GridData span="L4 M4 S8" />
+			        </layoutData>
+				</Input>
+				
+				<!--Line3: Details-->
+				<Label text="Order Type">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Input id="inputPOOrderTypeDesc" maxLength="30" enabled="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Input>
+				<Label text="Order Status" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Select id="inputPOOrderStatus"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				>
+            		<core:Item key="PRE" text="Prepared"/>
+            		<core:Item key="REL" text="Released" />
+            		<layoutData>
+				        <l:GridData span="L2 M2 S2" />
+				    </layoutData>
+            	</Select>
+            	
+            	<!--Line4: Checkboxes-->
+				<Label text="Order To" >
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<Select id="inputPOOrderTo"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				>
+            		<core:Item key="NURS" text="Nurse" />
+            		<core:Item key="ADMN" text="Administration"/>
+            		<core:Item key="DOCT" text="Physician" />
+            		<core:Item key="PHYS" text="Physiotherapy" />
+            		<core:Item key="ZPHA" text="Pharmacist" />
+            		<core:Item key="OTHE" text="Other"/>
+            		<layoutData>
+				        <l:GridData span="L2 M2 S2" />
+				    </layoutData>
+				</Select>
+				
+				<Label text="Date" required="true" visible="false">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" />
+			        </layoutData>
+				</Label>
+				<DatePicker id="inputPODateOld" displayFormat="dd/MM/yyyy" visible="false">
+					<layoutData>
+			          <l:GridData span="L3 M3 S4" />
+			        </layoutData>
+				</DatePicker>
+				
+				<Label text="Duration">
+					<layoutData>
+						<l:GridData span="L2 M2 S2" linebreak="true"/>
+					</layoutData>
+				</Label>
+				<Input id="inputPOOrdur" maxLength="4"
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" liveChange="onLiveChangeIntegerNoZeroOnly"
+					textAlign="Center">
+					<layoutData>
+						<l:GridData span="L1 M1 S1"/>
+					</layoutData>
+				</Input>
+				<Text text="Day(s)">
+					<layoutData>
+						<l:GridData span="L1 M1 S1"/>
+					</layoutData>
+				</Text>
+				<Label text="Start Date" required="true">
+					<layoutData>
+						<l:GridData span="L2 M2 S2" linebreak="true"/>
+					</layoutData>
+				</Label>
+				<DatePicker id="inputPODate" displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date"
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" change="onSubmitDuration">
+					<layoutData>
+						<l:GridData span="L3 M3 S3"/>
+					</layoutData>
+				</DatePicker>
+				<Label text="Start Time" required="true">
+					<layoutData>
+						<l:GridData span="L2 M2 S2"/>
+					</layoutData>
+				</Label>
+				<TimePicker id="inputPOTime"
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}" valueFormat="HH:mm:ss" displayFormat="HH:mm"
+					placeholder="" change="onSubmitDuration">
+					<layoutData>
+						<l:GridData span="L3 M3 S3"/>
+					</layoutData>
+				</TimePicker>
+				<Label text="End Date" required="true">
+					<layoutData>
+						<l:GridData span="L2 M2 S2" linebreak="true"/>
+					</layoutData>
+				</Label>
+				<DatePicker id="inputPOEndDate" displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy"
+					enabled="false">
+					<layoutData>
+						<l:GridData span="L3 M3 S3"/>
+					</layoutData>
+				</DatePicker>
+				<Label text="End Time" required="true">
+					<layoutData>
+						<l:GridData span="L2 M2 S2"/>
+					</layoutData>
+				</Label>
+				<TimePicker id="inputPOEndTime" enabled="false" valueFormat="HH:mm:ss"
+					displayFormat="HH:mm" placeholder="">
+					<layoutData>
+						<l:GridData span="L3 M3 S3"/>
+					</layoutData>
+				</TimePicker>
+				
+				<Label text=" ">
+					<layoutData>
+						<l:GridData span="L2 M2 S2" linebreak="true"/>
+					</layoutData>
+				</Label>
+				<RadioButton id="inputPOOneDay" text="One Day Order" 
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+					select="onChangeRadioOneDay">
+					<layoutData>
+			          <l:GridData span="L3 M3 S6" />
+			        </layoutData>
+				</RadioButton>
+				<RadioButton id="inputPOCon" text="Continuous Order" 
+					enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+					select="onChangeRadioContinuous">
+					<layoutData>
+			          <l:GridData span="L4 M4 S4" />
+			        </layoutData>
+				</RadioButton>
+				
+				<!--Line5: Comment-->
+				<Label text="Comment">
+					<layoutData>
+			          <l:GridData span="L2 M2 S2" linebreak="true"/>
+			        </layoutData>				
+				</Label>
+				<TextArea id="inputPOComment" maxLength="256" rows="3"
+				enabled="{path : 'jsonmodel>/statusModel/mode', formatter: '.formatter.setVisibleForStatus'}"
+				>
+					<layoutData>
+			          <l:GridData span="L10 M10 S10" />
+			        </layoutData>
+				</TextArea>
+			</form:content>
+		</form:SimpleForm>
+		<Input id="inputPOCaseType" visible="false"/>
+		<Input id="inputPOOrderType" visible="false"/>
+		<MessageStrip
+			id="inputPOMessageStrip"
+			text="Please input all required fields."
+			type="Error"
+			showIcon="true"
+			showCloseButton="true"
+			visible="false"
+			class="sapUiSmallMargin">
+			<layoutData>
+	          <l:GridData span="L12 M12 S12" />
+	        </layoutData>
+		</MessageStrip>
+	</content>
+  </Dialog>
+</core:FragmentDefinition>

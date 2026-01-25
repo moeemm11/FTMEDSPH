@@ -1,0 +1,200 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:table="sap.ui.table" xmlns:common="sap.ui.commons"
+	xmlns:layout="sap.ui.layout" xmlns:commons="sap.ui.commons" xmlns:dnd="sap.ui.core.dnd" xmlns="sap.m">
+	<Dialog id="sIdCOSearchHierarchyDialog" title="{i18n>title.COSearchHierarchyDialog}" stretchOnPhone="false" stretch="false"
+		draggable="false" contentWidth="80%" contentHeight="auto" afterClose="fnOnCloseCOSearchHierarchy">
+		<buttons>
+			<Button icon="sap-icon://BusinessSuiteInAppSymbols/icon-target" text="{i18n>btn.Import}" type="Accept" press="fnOnImportCOHierarchyDialog"/>
+			<Button icon="sap-icon://decline" text="{i18n>btn.Cancel}" type="Reject" press="fnOnCloseCOSearchHierarchy"/>
+		</buttons>
+		<content>
+			<Panel></Panel>
+			<layout:Splitter height="100%">
+				<table:TreeTable id="vIdTableCOTree" width="100%"
+					rows="{path:'jsonmodel>/COSearchHierarchy/COHierarchy', parameters: {arrayNames:['children']}}" enableSelectAll="false"
+					class="tableHeaderBlue" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCount="13"
+					rowSelectionChange="fnOnRowSelectionCOHierachyChange" ariaLabelledBy="title" columnResize="fillBGColor"
+					firstVisibleRowChanged="onFirstVisibleRowChanged" toggleOpenState="fnOnToggleOpenStateCOHierachy">
+					<table:extension>
+						<OverflowToolbar>
+							<Title level="H1" text="{i18n>navigate}" class="boldFont"/>
+							<Select id="sIdSelectTypes" visible="{= ${jsonmodel>/COSearchHierarchy/Types}.length > 5 }"
+								items="{ path: 'jsonmodel>/COSearchHierarchy/Types' }" change="fnOnChangeSelectTypeCOHierarchy" enabled="true" forceSelection="false"
+								selectedKey="{jsonmodel>/COSearchHierarchy/TypeSelected}">
+								<core:Item key="{jsonmodel>ContextID}" text="{jsonmodel>ContextDesc}"/>
+							</Select>
+							<Button
+								visible="{parts : [{path : 'jsonmodel>/COSearchHierarchy/Types'},{ value: 0 }, { value: 5 }], formatter: '.formatter.visibleButtonTypeCOHierarchy'}"
+								text="{jsonmodel>/COSearchHierarchy/Types/0/ContextDesc}" tooltip="{jsonmodel>/COSearchHierarchy/Types/0/ContextDesc}"
+								press="fnOnPressTypeCOHierarchy">
+								<customData>
+									<core:CustomData key="Type" value="{jsonmodel>/COSearchHierarchy/Types/0/ContextID}" writeToDom="false"></core:CustomData>
+									<core:CustomData key="TypeText" value="{jsonmodel>/COSearchHierarchy/Types/0/ContextDesc}" writeToDom="false"></core:CustomData>
+								</customData>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button
+								visible="{parts : [{path : 'jsonmodel>/COSearchHierarchy/Types'},{ value: 1 }, { value: 5 }], formatter: '.formatter.visibleButtonTypeCOHierarchy'}"
+								text="{jsonmodel>/COSearchHierarchy/Types/1/ContextDesc}" tooltip="{jsonmodel>/COSearchHierarchy/Types/1/ContextDesc}"
+								press="fnOnPressTypeCOHierarchy">
+								<customData>
+									<core:CustomData key="Type" value="{jsonmodel>/COSearchHierarchy/Types/1/ContextID}" writeToDom="false"></core:CustomData>
+									<core:CustomData key="TypeText" value="{jsonmodel>/COSearchHierarchy/Types/1/ContextDesc}" writeToDom="false"></core:CustomData>
+								</customData>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button
+								visible="{parts : [{path : 'jsonmodel>/COSearchHierarchy/Types'},{ value: 2 }, { value: 5 }], formatter: '.formatter.visibleButtonTypeCOHierarchy'}"
+								text="{jsonmodel>/COSearchHierarchy/Types/2/ContextDesc}" tooltip="{jsonmodel>/COSearchHierarchy/Types/2/ContextDesc}"
+								press="fnOnPressTypeCOHierarchy">
+								<customData>
+									<core:CustomData key="Type" value="{jsonmodel>/COSearchHierarchy/Types/2/ContextID}" writeToDom="false"></core:CustomData>
+									<core:CustomData key="TypeText" value="{jsonmodel>/COSearchHierarchy/Types/2/ContextDesc}" writeToDom="false"></core:CustomData>
+								</customData>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button
+								visible="{parts : [{path : 'jsonmodel>/COSearchHierarchy/Types'},{ value: 3 }, { value: 5 }], formatter: '.formatter.visibleButtonTypeCOHierarchy'}"
+								text="{jsonmodel>/COSearchHierarchy/Types/3/ContextDesc}" tooltip="{jsonmodel>/COSearchHierarchy/Types/3/ContextDesc}"
+								press="fnOnPressTypeCOHierarchy">
+								<customData>
+									<core:CustomData key="Type" value="{jsonmodel>/COSearchHierarchy/Types/3/ContextID}" writeToDom="false"></core:CustomData>
+									<core:CustomData key="TypeText" value="{jsonmodel>/COSearchHierarchy/Types/2/ContextDesc}" writeToDom="false"></core:CustomData>
+								</customData>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button
+								visible="{parts : [{path : 'jsonmodel>/COSearchHierarchy/Types'},{ value: 4 }, { value: 5 }], formatter: '.formatter.visibleButtonTypeCOHierarchy'}"
+								text="{jsonmodel>/COSearchHierarchy/Types/4/ContextDesc}" tooltip="{jsonmodel>/COSearchHierarchy/Types/4/ContextDesc}"
+								press="fnOnPressTypeCOHierarchy">
+								<customData>
+									<core:CustomData key="Type" value="{jsonmodel>/COSearchHierarchy/Types/4/ContextID}" writeToDom="false"></core:CustomData>
+									<core:CustomData key="TypeText" value="{jsonmodel>/COSearchHierarchy/Types/4/ContextDesc}" writeToDom="false"></core:CustomData>
+								</customData>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<ToolbarSpacer/>
+							<HBox>
+								<!--value="{jsonmodel>/COSearchHierarchy/SearchText}"-->
+								<Input id="sIdSearchTextCOHierarchy" submit="fnOnSearchCOHierarchy" class="" width="98%"></Input>
+								<Button text="{i18n>btn.search}" icon="sap-icon://search" press="fnOnSearchCOHierarchy"></Button>
+							</HBox>
+						</OverflowToolbar>
+					</table:extension>
+					<table:columns>
+						<!--<table:Column width="10rem" hAlign="Center">-->
+						<!--	<Label text="Parent Node ID" class="whiteBoldFont"/>-->
+						<!--	<table:template>-->
+						<!--		<Text text="{jsonmodel>ParentNodekey}"></Text>-->
+						<!--	</table:template>-->
+						<!--</table:Column>-->
+						<!--<table:Column width="10rem" hAlign="Center">-->
+						<!--	<Label text="Node ID" class="whiteBoldFont"/>-->
+						<!--	<table:template>-->
+						<!--		<Text text="{jsonmodel>Nodekey}"></Text>-->
+						<!--	</table:template>-->
+						<!--</table:Column>-->
+						<table:Column width="13%">
+							<table:template>
+								<FlexBox width="100%">
+									<HBox justifyContent="Center" visible="{= ${jsonmodel>ParentNodekey} === ''" width="100%">
+										<!--<commons:TriStateCheckBox change="onTCBSelectInCOHierarchy" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"></commons:TriStateCheckBox>-->
+										<core:Icon src="sap-icon://custom/folder-open" color="#F8D775" visible="{= ${jsonmodel>Ltext} !== '***'}" class="sapUiTinyMarginTop"/>
+									</HBox>
+									<HBox justifyContent="End" visible="{= ${jsonmodel>ParentNodekey} !== '' &amp;&amp; ${jsonmodel>Talst} === ''}" width="100%">
+										<!--<commons:TriStateCheckBox change="onTCBSelectInCOHierarchy" class="sapUiTinyMargin" selectionState="{jsonmodel>triCBState}"></commons:TriStateCheckBox>-->
+										<core:Icon src="sap-icon://custom/folder-open" color="#F8D775" visible="{jsonmodel>isFolder}" class="sapUiTinyMarginTop"/>
+									</HBox>
+									<HBox justifyContent="End" visible="{= !${jsonmodel>ParentNodekey} !== '' &amp;&amp; ${jsonmodel>Talst} !== ''}" width="100%">
+										<commons:TriStateCheckBox change="onTCBSelectInCOHierarchy" selectionState="{jsonmodel>triCBState}"></commons:TriStateCheckBox>
+									</HBox>
+									<HBox justifyContent="End" visible="{= !${jsonmodel>ParentNodekey} === '' &amp;&amp; ${jsonmodel>Talst} !== ''}" width="100%">
+										<commons:TriStateCheckBox change="onTCBSelectInCOHierarchy" selectionState="{jsonmodel>triCBState}"></commons:TriStateCheckBox>
+									</HBox>
+								</FlexBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="45%" hAlign="">
+							<Label text="{i18n>clinicalOrderItem}" class="whiteBoldFont"/>
+							<table:template>
+								<VBox>
+									<customData>
+										<core:CustomData key="cosearchtree" value="{jsonmodel>color}" writeToDom="true"></core:CustomData>
+									</customData>
+									<Text text="{jsonmodel>Ktext}" tooltip="{jsonmodel>Ktext}" wrapping="false" maxLines="1"></Text>
+								</VBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="15%" hAlign="Center">
+							<Label text="{i18n>service}" class="whiteBoldFont"/>
+							<table:template>
+								<Text text="{jsonmodel>Talst}" maxLines="1"></Text>
+							</table:template>
+						</table:Column>
+						<table:Column width="15%" hAlign="Center">
+							<Label text="{i18n>treatOU}" class="whiteBoldFont"/>
+							<table:template>
+								<Text text="{jsonmodel>Orgpf}" maxLines="1"></Text>
+							</table:template>
+						</table:Column>
+						<table:Column width="12%" hAlign="Center">
+							<Label text="{i18n>TAT}" class="whiteBoldFont"/>
+							<table:template>
+								<Text text="{jsonmodel>TatRemark}" tooltip="{jsonmodel>TatRemark}" maxLines="1"></Text>
+							</table:template>
+						</table:Column>
+					</table:columns>
+					<table:layoutData><layout:SplitterLayoutData size="70%"/></table:layoutData>
+				</table:TreeTable>
+				<VBox justifyContent="Center" class="sapUiTinyMarginBeginEnd"></VBox>
+				<table:Table id="sIdTableCOHierarchySelected" width="100%" rows="{jsonmodel>/COSearchHierarchy/SelectedOrder}" selectionMode="None"
+					visibleRowCount="15" firstVisibleRowChanged="onFirstVisibleRowChanged" enableColumnReordering="false"
+					class="sapUiSizeCompact tableHeaderBlue" alternateRowColors="false">
+					<table:extension>
+						<OverflowToolbar>
+							<Title level="H1" text="{i18n>selectedOrder} ({jsonmodel>/COSearchHierarchy/SelectedOrderLength})" class="boldFont"/>
+							<Button text="{i18n>btn.SelectAll}" icon="sap-icon://multiselect-all" press="fnOnSelectAllCOHierarchy">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+							<Button text="{i18n>btn.DeSelectAll}" icon="sap-icon://multiselect-none" press="fnOnDeSelectAllCOHierarchy">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow"/>
+								</layoutData>
+							</Button>
+						</OverflowToolbar>
+					</table:extension>
+					<table:columns>
+						<table:Column width="8%">
+							<Label text="{i18n>select}" class="whiteBoldFont"/>
+							<table:template>
+								<HBox>
+									<Checkbox selected="{jsonmodel>Select}" select="fnOnSelectOrderCOHierarchy" enabled="true"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="30%">
+							<Label text="{i18n>orderDescription}" class="whiteBoldFont"/>
+							<table:template>
+								<HBox alignItems="Center">
+									<Text text="{jsonmodel>Ktext}" tooltip="{jsonmodel>Ktext}"></Text>
+								</HBox>
+							</table:template>
+						</table:Column>
+					</table:columns>
+					<table:layoutData><layout:SplitterLayoutData size="30%"/></table:layoutData>
+				</table:Table>
+			</layout:Splitter>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

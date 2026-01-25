@@ -1,0 +1,162 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:tb="sap.ui.table" xmlns:form="sap.ui.layout.form"
+	xmlns:common="sap.ui.commons" xmlns:layout="sap.ui.layout" xmlns:select="sap.m.Select" xmlns="sap.m"
+	controllerName="com.siph.orderset.entry.controller.OrderHistory" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="Standing Order History"
+				showNavButton="{parts : [{path : 'jsonmodel>/patientDetail'}], formatter: '.formatter.isLaunchpadMode'}" navButtonPress="onNavBack">
+				<content>
+					<Panel id="patInfoPanel">
+						<layout:Grid vSpacing="0" hSpacing="0">
+							<layout:content>
+								<HBox>
+									<layout:Grid vSpacing="0">
+										<layout:content>
+											<VBox>
+												<HBox><Text text="Name:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Fullname}"/></HBox>
+												<HBox><Text text="Patient No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Patnr}"/></HBox>
+												<HBox><Text text="Case No.:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Falnr}"/></HBox>
+												<HBox><Text text="DoB:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Dob}"/>
+													<Text text="Age:" class="boldFont sapUiSmallMarginBeginEnd"/><Text text=" {jsonmodel>/patientInfo/Age}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Date:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/CaseDate}"/></HBox>
+												<HBox><Text text="Clinic/Ward:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientDetail/TREAOU}"/></HBox>
+												<HBox>
+													<Text text="Weight:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Weight}" class="sapUiSmallMarginEnd"/>
+													<Text text="Height:" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Height}"/>
+												</HBox>
+												<HBox>
+													<Text text="BMI:" class="boldFont sapUiSmallMarginEnd"/><Text
+														text="{parts : [{path : 'jsonmodel>/patientInfo/Weight'},{path : 'jsonmodel>/patientInfo/Height'}], formatter: '.formatter.calculateBMI'}"/>
+												</HBox>
+												<layoutData>
+													<layout:GridData span="L6 M6 S6"/>
+												</layoutData>
+											</VBox>
+											<VBox>
+												<HBox><Text text="Allergy:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Allergie}" maxLines="2" wrapping="true"/></HBox>
+												<HBox><Text text="Precaution:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/Precaution}"/></HBox>
+												<HBox><Text text="Risk Factor:" width="88px" class="boldFont sapUiSmallMarginEnd"/><Text text=" {jsonmodel>/patientInfo/RiskFactor}"/></HBox>
+												<layoutData>
+													<layout:GridData span="L12 M12 S12"/>
+												</layoutData>
+											</VBox>
+										</layout:content>
+									</layout:Grid>
+									<layoutData>
+										<layout:GridData span="L10 M10 S10"/>
+									</layoutData>
+								</HBox>
+								<Image
+									src="{parts : [{path : 'jsonmodel>/patientInfo/Einri'}, {path : 'jsonmodel>/patientInfo/Patnr'}, {path : 'jsonmodel>/patientInfo/Falnr'}, {path : 'jsonmodel>/patientInfo/Lfdbew'} ], formatter: '.formatter.formatPatientPhotoURL'}"
+									width="125px">
+									<layoutData>
+										<layout:GridData span="L2 M2 S2"/>
+									</layoutData>
+								</Image>
+							</layout:content>
+						</layout:Grid>
+					</Panel>
+					<Panel id="FilterPanel">
+						<headerToolbar>
+							<Toolbar height="3rem">
+								<ToolbarSpacer/>
+								<Select id="listPeriod" change="onFilterPeriodChange" visible="true">
+									<core:Item key="1" text="Since Yesterday"/>
+									<core:Item key="2" text="In Past 3 Days"/>
+									<core:Item key="3" text="In Past Week"/>
+									<core:Item key="4" text="In Past 2 Weeks"/>
+									<core:Item key="5" text="In Past Month"/>
+									<core:Item key="6" text="In Past 3 Months"/>
+									<core:Item key="7" text="In Past 6 Months"/>
+									<core:Item key="8" text="In Past Year"/>
+									<core:Item key="9" text="Overall"/>
+								</Select>
+							</Toolbar>
+						</headerToolbar>
+						<content>
+							<ScrollContainer width="100%">
+								<tb:Table id="table" selectionMode="None" rows="{/StdOrdListSet}" selectionBehavior="RowOnly" width="100%">
+									<tb:columns>
+										<tb:Column id="Falnr" width="8%" sortProperty="Falnr" showSortMenuEntry="false">
+											<Label text="Case No."/>
+											<tb:template>
+												<Text text="{Falnr}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="Falart" width="5%" sortProperty="Falart" showSortMenuEntry="false">
+											<Label text="Type"/>
+											<tb:template>
+												<Text text="{Falart}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="Orgpf" width="8%" sortProperty="Orgpf" showSortMenuEntry="false">
+											<Label text="Clinic/Ward"/>
+											<tb:template>
+												<Text text="{Orgpf}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="CreateDate" width="10%" sortProperty="CreateDate" showSortMenuEntry="false">
+											<Label text="Date / Time"/>
+											<tb:template>
+												<Text text="{parts : [{path : 'CreateDate'}, {path : 'CreateTime/ms'}], formatter: '.formatter.formatDateTimeForOrderHistory'}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="OrdersetName" width="18%" sortProperty="OrdersetName" showSortMenuEntry="false">
+											<Label text="Standing Order Name"/>
+											<tb:template>
+												<HBox>
+													<Text text="{OrdersetName}"/>
+													<core:Icon class="sapUiTinyMarginBeginEnd" color="#FF0000" src="sap-icon://flag" tooltip="Not Yet Printed"
+													visible="{=!${PrintFlag}}"/>
+												</HBox>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="OrdersetDesc" width="18%" sortProperty="OrdersetDesc" showSortMenuEntry="false">
+											<Label text="Standing Order Description"/>
+											<tb:template>
+												<Text text="{OrdersetDesc}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="OrderBy" width="8%" sortProperty="OrdersetBy" showSortMenuEntry="false">
+											<Label text="Ordered By"/>
+											<tb:template>
+												<Text text="{OrderBy}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="CancelFlag" width="6%" sortProperty="CancelFlag" showSortMenuEntry="false"
+											visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}">
+											<Label text="Deleted"/>
+											<tb:template>
+												<Text text="{CancelFlag}"/>
+											</tb:template>
+										</tb:Column>
+										<tb:Column id="tableActions" width="19%">
+											<Label text="Action"/>
+											<tb:template>
+												<HBox>
+													<Button icon="sap-icon://delete" text="" class="sapUiTinyMarginEnd" press="onHistBtnPressDelete" type="Reject"
+														visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}"
+														enabled="{path : 'CancelFlag', formatter: '.formatter.setInactiveColumn'}"/>
+													<Button icon="sap-icon://print" text="Selected" class="sapUiTinyMarginEnd" press="onHistBtnPressActive" type="Emphasized"/>
+													<Button icon="sap-icon://print" text="All" press="onHistBtnPressAll" type="Emphasized"/>
+												</HBox>
+											</tb:template>
+										</tb:Column>
+									</tb:columns>
+								</tb:Table>
+							</ScrollContainer>
+						</content>
+					</Panel>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="com.siph.orderset.entry.view.BusyDialog" type="XML"></core:Fragment>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

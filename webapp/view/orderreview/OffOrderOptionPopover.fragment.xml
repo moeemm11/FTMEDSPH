@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Popover title="Edit Off Order" placement="VerticalPreferredBottom" contentWidth="500px" afterClose="closeOffOrderPopover">
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button text="Confirm" press="onOffOrderConfirm"/>
+				<Button text="Close" press="closeOffOrderPopover"/>
+			</OverflowToolbar>
+		</footer>
+		<VBox class="sapUiSmallMargin">
+			<RadioButton id="RD1" groupName="GroupA" text="Immediately" select="onRadioSelectImmediately"/>
+			<HBox alignItems="Center" id="RD2HBox">
+				<RadioButton id="RD2" groupName="GroupA" text="Other: " select="onRadioSelectOther"/>
+				<HBox alignItems="Center">
+					<Label text="End Date" class="sapUiTinyMarginBeginEnd"/>
+					<DatePicker id="OffOrderDate" enabled="false" displayFormat="dd MMM yyyy" valueFormat="dd/MM/yyyy" placeholder="Enter date"
+						change="onOffOrderDateChange"/>
+					<Label text="End Time" class="sapUiTinyMarginBeginEnd"/>
+					<TimePicker id="OffOrderTime" enabled="false" valueFormat="HH:mm:ss" displayFormat="HH:mm" change="onOffOrderDateChange" width="70%"/>
+				</HBox>
+			</HBox>
+			<Text text="Note to Nurse" class="boldFont"/>
+			<TextArea id="offOrderReason" rows="3" width="430px"></TextArea>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

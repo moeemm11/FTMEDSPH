@@ -1,0 +1,52 @@
+<core:FragmentDefinition 
+		xmlns="sap.m"
+        xmlns:tb="sap.ui.table"
+		xmlns:core="sap.ui.core">
+        >
+
+		<tb:Table id="RevOrdTab" selectionMode="None" rows="{/RevOrderListSet}" selectionBehavior="RowOnly" width="100%">
+			<tb:columns>
+				<tb:Column id="RevOFalnr" width="8%" sortProperty="RevOFalnr" showSortMenuEntry="false">
+					<Label text="Case No."/>
+					<tb:template>
+						<Text text="{Falnr}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="RevOFalart" width="5%" sortProperty="RevOFalart" showSortMenuEntry="false">
+					<Label text="Type"/>
+					<tb:template>
+						<Text text="{Falart}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="RevOOrgpf" width="8%" sortProperty="RevOOrgpf" showSortMenuEntry="false">
+					<Label text="Clinic/Ward"/>
+					<tb:template>
+						<Text text="{Orgpf}"/>
+					</tb:template>
+				</tb:Column>
+				<tb:Column id="RevOReviewedOn" width="8%" sortProperty="RevOReviewedOn" showSortMenuEntry="false">
+					<Label text="Reviewed On"/>
+					<tb:template>
+						<Text text="{parts : [{path : 'CreateDate'}, {path : 'CreateTime/ms'}], formatter: '.formatter.formatDateTimeForOrderHistory'}"/>
+					</tb:template>
+				</tb:Column>			
+				<tb:Column id="RevOReviewedBy" width="8%" sortProperty="RevOReviewedBy" showSortMenuEntry="false">
+					<Label text="Reviewed By"/>
+					<tb:template>
+						<Text text="{ReviewedBy}"/>
+					</tb:template>
+				</tb:Column>	
+				<tb:Column id="RevOtableActions" width="19%">
+					<Label text="Action"/>
+					<tb:template>
+						<HBox>
+							<Button icon="sap-icon://delete" text="" class="sapUiTinyMarginEnd" press="onRevOBtnPressDelete" type="Reject"
+								visible="{path : 'jsonmodel>/userRole/Mode', formatter: '.formatter.setVisibleForButton'}"
+								enabled="{path : 'CancelFlag', formatter: '.formatter.setInactiveColumn'}"/>
+							<Button icon="sap-icon://print" text="Print Preview" class="sapUiTinyMarginEnd" press="onRevOBtnPressPrint" type="Emphasized"/>
+						</HBox>
+					</tb:template>
+				</tb:Column>
+			</tb:columns>	
+		</tb:Table>
+</core:FragmentDefinition>

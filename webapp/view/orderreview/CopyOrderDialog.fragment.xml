@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core">
+	<Dialog id="CopyOrderDialog" stretchOnPhone="false" stretch="true" draggable="false" contentWidth="95%" contentHeight="95%"
+		title="Copy Orders" afterClose="closeImportStdOrdDialog">
+		<buttons>
+			<Button id="importCopyButton" icon="sap-icon://print" text="Import" type="Emphasized" press="onImportCopy" visible="false"/>
+			<Button icon="sap-icon://decline" text="Close" press="closeAddMultipleOrderDialog"/>
+		</buttons>
+		<content>
+			<IconTabBar id="idIconTabBarNoIcons" expandable="false" class="sapUiResponsiveContentPadding"
+			select="_onCopyTabSelect">
+				<items>
+					<IconTabFilter text="Medication Order" id="copyTabMO">
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderMOTop" type="XML"/>
+						<FlexBox height="30px"></FlexBox>
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderMOTreeTable" type="XML"/>
+					</IconTabFilter>
+					<IconTabFilter text="Clinical Order" id="copyTabCO">
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderCOTop" type="XML"/>
+						<FlexBox height="30px"></FlexBox>
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderCOTreeTable" type="XML"/>
+					</IconTabFilter>
+					<IconTabFilter text="Physician Order" id="copyTabPO">
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderPOTop" type="XML"/>
+						<FlexBox height="30px"></FlexBox>
+						<core:Fragment fragmentName="com.siph.orderset.entry.view.orderreview.CopyOrderPOTreeTable" type="XML"/>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>
